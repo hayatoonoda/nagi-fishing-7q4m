@@ -1055,7 +1055,7 @@ function legacy(rows){
  log.sort((a,b)=>b[2]-a[2])
 }
 try{let raw=localStorage.getItem(slots);if(raw)loadGame(JSON.parse(raw));else{let previous=log;log=[];legacy(previous)}storeGame()}catch{saved=false}
-function wallet(){return '<div class=wallet><b>◈ '+money(coins)+'</b>　'+stock.size+' / 131 装備　 ·　'+new Set(log.map(r=>r[0])).size+' / '+fishes.length+' 種'+(saved?'':'　自動保存不可。終了前に書き出してください')+'</div>'}
+function wallet(){return '<div class=wallet><button onclick="go22()">福井共通版へ</button> <b>旧版 ◈ '+money(coins)+'</b>　'+stock.size+' / 131 装備　 ·　'+new Set(log.map(r=>r[0])).size+' / '+fishes.length+' 種'+(saved?'':'　自動保存不可。終了前に書き出してください')+'</div>'}
 function perf(n){
  if(n<100){let b=+(n>=60),f=siteFor(b);return compare(n,b,f)+'ゲーム内の動き　'+swimType(n)[0]+'<br>対応魚　'+targets(n).map(i=>fishes[i][0]).join('・')+'<br>'+report(f,b)+'<br>'+odds(n,f)}
  if(isRod(n)||isReel(n))return tacklePanel(n)
@@ -2278,5 +2278,22 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};enter(compact?2:0)
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html'
+let child22=null
+function transfer22(){
+ child22=window.open(commonURL+'#import','_blank')
+ if(!child22)pop('<h2>共通版へ</h2><p>別タブを開けませんでした。マイルームからデータを書き出し、共通版で読み込んでください。</p>'+btn('マイルームへ','enter(3)')+' <a href="'+commonURL+'">共通版を開く</a>')
+}
+window.addEventListener('message',e=>{
+ if(!child22||e.source!==child22||e.origin!=='https://kankeijinko.jp'||e.data?.kind!=='nagi-ready-22')return
+ const save=snapshot();save.coins=0
+ child22.postMessage({kind:'nagi-transfer-22',save},'https://kankeijinko.jp')
+ child22=null
+})
+function go22(){
+ pop('<small>NAGI　/　福井駅前ジオラマ</small><h2>福井と同じコインで遊べます</h2><p>共通版は釣った魚1匹につき2コイン、1日最大30コイン。福井と同じブラウザで開いてください。</p><p>釣果 '+log.length+' 匹と装備 '+stock.size+' 点を協会サイトにコピーできます。旧版の '+money(coins)+' はこのページに残り、共通残高には加算されません。</p>'+btn('釣果・装備を引き継いで共通版へ','transfer22()','cta')+'<p><a href="'+commonURL+'">共通版をそのまま開く</a></p>'+btn('旧版で遊ぶ','enter(2)'))
+}
+if(!log.length&&stock.size===4&&casts===0&&coins===100&&saved&&location.hash!=='#legacy')location.replace(commonURL)
+else{enter(2);if(location.hash!=='#legacy')go22()}
+
 </script></html>
