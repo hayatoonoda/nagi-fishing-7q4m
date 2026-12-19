@@ -2278,7 +2278,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=23'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
@@ -2291,7 +2291,7 @@ window.addEventListener('message',e=>{
  child22=null
 })
 function go22(){
- pop('<small>NAGI　/　福井駅前ジオラマ</small><h2>福井と同じコインで遊べます</h2><p>共通版は釣った魚1匹につき2コイン、1日最大30コイン。福井と同じブラウザで開いてください。</p><p>釣果 '+log.length+' 匹と装備 '+stock.size+' 点を協会サイトにコピーできます。旧版の '+money(coins)+' はこのページに残り、共通残高には加算されません。</p>'+btn('釣果・装備を引き継いで共通版へ','transfer22()','cta')+'<p><a href="'+commonURL+'">共通版をそのまま開く</a></p>'+btn('旧版で遊ぶ','enter(2)'))
+ pop('<small>NAGI　/　福井駅前ジオラマ</small><h2>福井と同じコインで遊べます</h2><p>共通版は釣った魚1匹につき20コイン。獲得上限なし。福井と同じブラウザで開いてください。</p><p>釣果 '+log.length+' 匹と装備 '+stock.size+' 点を協会サイトにコピーできます。旧版の '+money(coins)+' はこのページに残り、共通残高には加算されません。</p>'+btn('釣果・装備を引き継いで共通版へ','transfer22()','cta')+'<p><a href="'+commonURL+'">共通版をそのまま開く</a></p>'+btn('旧版で遊ぶ（コインは別管理）','enter(2)'))
 }
 if(!log.length&&stock.size===4&&casts===0&&coins===100&&saved&&location.hash!=='#legacy')location.replace(commonURL)
 else{enter(2);if(location.hash!=='#legacy')go22()}
