@@ -2,6 +2,15 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#172d2d;color:ivory;font:14px system-ui;overflow:hidden}canvas{display:block;touch-action:none}header,nav,#pad,#tip{position:fixed;display:flex;align-items:center}header{top:0;width:100%;padding:22px 4%;justify-content:space-between;background:linear-gradient(#081919bb,transparent);pointer-events:none}b{font:700 21px serif;letter-spacing:.11em}small{display:block;letter-spacing:.23em;font:bold 10px system-ui;color:#eabe81;margin-top:5px}button,a{font:600 14px system-ui;color:ivory;border:none;cursor:pointer;background:#132a2bf0;border-radius:40px;padding:13px 20px;pointer-events:auto;text-decoration:none}button:hover,a:hover{background:#34605b}nav{bottom:25px;left:50%;transform:translateX(-50%);background:#132a2bf0;padding:5px;border-radius:40px;white-space:nowrap;box-shadow:0 4px 20px #0004}nav button{background:transparent}nav button.on{background:#ffcf88;color:#142d2e}#pad{left:4%;bottom:26px;width:110px;height:110px;justify-content:center;border-radius:50%;background:#0b252666;border:1px solid #fffa;touch-action:none;user-select:none}i{background:ivory;width:43px;height:43px;border-radius:100%;box-shadow:0 4px 16px #0003}#tip{bottom:92px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;background:#102221bb;padding:7px 14px;border-radius:30px;pointer-events:none}dialog{width:min(440px,94vw);background:#faf6eb;color:#132e2d;border:0;border-radius:18px;padding:24px;max-height:88dvh}dialog::backdrop{background:#081d1dd1}dialog button{margin:3px 0}#close{float:right;padding:7px 13px}h2{margin:6px 0 20px}p{line-height:1.8}.row{width:100%;display:flex;justify-content:space-between;background:#e5e9df;color:#193633;border-radius:9px;padding:13px}.row:hover{color:white}a{display:inline-block;margin:10px 0}em{font:12px system-ui;color:#556962}strong{font-size:19px} @media(max-width:690px){#pad{width:84px;height:84px;bottom:91px}#tip{bottom:115px;left:auto;right:3%;transform:none;font-size:10px}nav{bottom:19px}nav button{padding:12px 17px}b{font-size:17px}header button{font-size:12px;padding:11px 15px}}
  .species19 img{max-height:150px;max-width:100%;object-fit:contain;border-radius:12px}.search19{display:flex;gap:6px;position:sticky;top:0;z-index:3;background:#eee9db;padding:9px;border-radius:12px}.search19>*{color:#163f41;background:white;min-width:0;font-size:16px;padding:9px;border:1px solid #b2c5bd;border-radius:8px}.search19 input{flex:1}.fish19 .row{font-size:12px;line-height:1.7;text-align:left}.fish19 .row b{font-size:16px;color:#115653}.fish19 img{width:86px;height:58px;object-fit:contain}.fish19{border-bottom:1px solid #375c4620;padding:4px 0}
+</style><style>
+#info .advice25{background:#eaf4ef;padding:14px 16px;border-left:4px solid #157267;border-radius:4px 12px 12px 4px;color:#142f30;text-align:left;line-height:1.68;letter-spacing:.01em;margin:12px 0}
+#info .advice25 strong{font:700 16px/1.5 system-ui;color:#0d594f}
+#info .advice25 p{margin:6px 0;color:#193638;font:400 15px/1.65 system-ui}
+#info .advice25 div{border-top:1px solid #bad6ce;padding-top:8px;font:500 14px/1.5 system-ui;color:#215a53}
+#info .tech25{margin:10px 0;text-align:left;overflow-wrap:anywhere}
+#info .tech25 summary{cursor:pointer;padding:9px 0;color:#19544d;font-weight:700}
+#cards .tag25{font:500 12px/1.45 system-ui;letter-spacing:0;color:#305952}
+.wrap .help25{background:#dbf0e6;color:#144a40;font-weight:700;margin:4px 0 12px}
 </style>
 <header><div><b>ふるさと住民釣具店</b><small><span id=portNow>茅ヶ崎漁港　気象取得中</span></small></div><button id=list>売り場　131</button></header>
 <style>
@@ -366,7 +375,7 @@ function removeWear(k){outfit[k]=null;shortcuts=shortcuts.slice(0,capacity());st
 function quick(n){if(phase==='idle'&&shortcuts.includes(n)&&owns(n))equip(n)}
 function kit(){
  let weather=exposure(field,pond).filter(x=>x[2]).map(([n,t,v])=>t+(worn(n)?'対策済み':' −'+v)).join('　')
- return '<div class=kit><div><b>体力 '+energy+' / 100</b>　次の一投 −'+drain(field,pond)+'　'+weather+'</div><progress max=100 value='+energy+'></progress>'+btn('休憩・連続記録リセット','rest()')+'<p>'+outfit.filter(Number.isInteger).map(n=>items[n][0]).join(' ／ ')+(!outfit.some(Number.isInteger)?'ウェア未装備':'')+'</p><strong>最近のルアー　'+shortcuts.length+' / '+capacity()+'</strong>　待機中に交換<br>'+shortcuts.map(n=>btn(items[n][0],'quick('+n+')',n===lure?'cta':'')).join('')+'</div>'
+ return '<div class=kit>'+btn('今のルアーの使い方','show(lure)')+btn('竿の選び方','show(rod)')+btn('リールの使い方','show(reel)')+'<div><b>体力 '+energy+' / 100</b>　次の一投 −'+drain(field,pond)+'　'+weather+'</div><progress max=100 value='+energy+'></progress>'+btn('休憩・連続記録リセット','rest()')+'<p>'+outfit.filter(Number.isInteger).map(n=>items[n][0]).join(' ／ ')+(!outfit.some(Number.isInteger)?'ウェア未装備':'')+'</p><strong>最近のルアー　'+shortcuts.length+' / '+capacity()+'</strong>　待機中に交換<br>'+shortcuts.map(n=>btn(items[n][0],'quick('+n+')',n===lure?'cta':'')).join('')+'</div>'
 }
 function kitRefresh(){let el=$('#equipment');if(el)el.innerHTML=kit()}
 function globalRod(){return rod}
@@ -1056,6 +1065,77 @@ function legacy(rows){
 }
 try{let raw=localStorage.getItem(slots);if(raw)loadGame(JSON.parse(raw));else{let previous=log;log=[];legacy(previous)}storeGame()}catch{saved=false}
 function wallet(){return '<div class=wallet><button onclick="go22()">福井共通版へ</button> <b>旧版 ◈ '+money(coins)+'</b>　'+stock.size+' / 131 装備　 ·　'+new Set(log.map(r=>r[0])).size+' / '+fishes.length+' 種'+(saved?'':'　自動保存不可。終了前に書き出してください')+'</div>'}
+const rodTips25={
+100:'港で近くを探るならこの竿。最初から持っているので、まずは買い足さずに投げてみましょう。',
+101:'河口の向こう側に波紋が見えたら。少し重めのルアーを遠くまで投げやすい竿です。',
+102:'岩や橋脚の近くで、掛かった魚を早く引き離したいときに。専用リールとセットです。',
+103:'大きな魚を重いルアーで狙うときに。軽いルアーを遠くに飛ばすのは苦手です。',
+115:'港の足元で小さな魚を狙うときに。わずかな反応にも気づきやすい代わりに、強い引きには弱い竿です。',
+116:'岩の近くに隠れる魚向き。小さな反応を拾いやすく、軽いルアーも投げられます。',
+117:'魚が岩の隙間に逃げ込む前に寄せたいときに。力の強い竿です。',
+118:'川の対岸近くを狙うときに。遠くまで投げながら、小さな反応も拾いやすい竿です。',
+119:'とても大きく重いルアー向き。引きの強い魚を寄せやすい一方、小さな反応には素早い操作が必要です。',
+120:'岸から離れたスズキを狙うときに。飛距離と魚を寄せる力の両方を重視した竿です。',
+121:'沖の波紋まで届かないときに。重い金属製ルアーを遠くに投げるのが得意です。',
+122:'軽いルアーで少し先の小魚を狙うときに。強さよりも小さな反応の拾いやすさを重視しています。'}
+const reelTips25={
+104:'迷ったら手持ちのこれで十分。ボタンを押し続けて一定の速さで巻く練習に向きます。',
+105:'魚に糸を引かれたときの急な変化を少し抑えます。糸がよく切れる人に。',
+106:'大きめの魚に糸を引き出されても、糸の張りを調整しやすいタイプです。',
+107:'岩のそばで魚をすばやく寄せたいときに。対応する竿とセットです。',
+123:'引きの強い魚を手早く寄せたいときに。急に走られたら巻く手を止めましょう。',
+124:'遠くへ投げた後、短時間で手元まで戻せます。広い場所を何度も探るときに。',
+125:'ゆっくり巻いて、魚の前を長く通したいときに。',
+126:'糸の張りが急に変わりにくく、魚が走っても落ち着いて操作できます。',
+127:'岩や杭の近くで掛けた魚を、すばやく引き離したいときに。',
+128:'巻き取りが遅く、狙った場所をじっくり探れます。糸の張りも安定しやすいタイプです。',
+129:'張りすぎたり緩みすぎたりする人に。糸の張りがゆっくり変化します。',
+130:'大物に何度も逃げられるときに。魚が強く引いても糸を持っていかれにくくなります。'}
+function simple25(n){
+ if(n<100){
+  const [,,k,v,,d]=models[n]
+  return ({T:'水面に浮かせる',F:'巻くと潜る',L:'止めるとゆっくり浮く',P:'止めるとその深さで漂う',J:'速く沈む金属ルアー',W:'柔らかく動く疑似餌',S:d?'巻いて深さを保つ':v>=1?'深い所を探る':'止めて沈める'})[k]
+ }
+ if(isRod(n)){let [p,s,l,h]=rodSpec[n];return l+'〜'+h+' g向き ・ '+(s>=5?'小さな反応に強い':p>=6?'大物向き':n===100?'最初の一本':rodSpec[n][4]>1?'遠投向き':'魚を寄せやすい')}
+ if(isReel(n)){let [d,b,v]=reelSpec[n];return (v>1.12?'速く巻ける':v<1?'ゆっくり巻ける':'標準の巻き速さ')+(b>=2?' ・ 糸が安定':'')}
+ return ['雨の日用','寒い日用','暑い日用','晴れた日用','交換枠を3つ追加','交換枠を1つ追加','交換枠を2つ追加'][n-108]
+}
+function match25(w,r){
+ let [,,lo,hi]=rodSpec[r]
+ return w>hi?'竿の上限（'+hi+' g）を超えます。ゲームでは貸出竿に替わり、飛距離が短くなります。':w<lo?'この竿には軽すぎて遠くへ飛びません。'+lo+' g以上を選ぶと投げやすくなります。':'竿の目安（'+lo+'〜'+hi+' g）に合っています。'
+}
+function advice25(n){
+ let heading=simple25(n),why='',how='',check=''
+ if(n<100){
+  let [mm,w,k,v,m,d]=models[n],b=+(n>=60),f=siteFor(b),pool=fieldPool(n,f).sort((x,y)=>y.p-x.p)
+  let ids=pool.length?pool.map(e=>e.id):targets(n)
+  let fish=[...new Set(ids)].slice(0,3).map(i=>fishes[i][0]).join('・')
+  heading=(b?'淡水':'海')+'用のルアー（魚を誘う疑似餌）'
+  why=(k==='J'?'重い金属でできたルアーです。':'')+(pool.length?'この条件で狙える魚は'+fish+'など。':'今の'+(b?'淡水':'海')+'の条件では対象魚がいません。釣り場を変えると'+fish+'などを狙えます。')
+  how=({T:'水面近くで魚が跳ねているときに。着水したらすぐ巻き始めます。',F:'巻くと約'+v+' mまで潜り、離すと浮きます。',L:'巻いて潜らせ、離してゆっくり浮かせます。',P:'巻いて約'+v+' mまで潜らせると、指を離してもその深さで漂います。',W:'柔らかい素材のワームです。少し沈めてから巻くと浮き上がります。',J:'速く沈みます。深い場所なら少し待ってから巻きます。',S:d?'巻くと約'+d+' mを泳ぎ、離すとさらに沈みます。':'着水後、指を離して沈めます。深く探るほど長く待ち、巻いて浮かせます。'})[k]
+  how+=' '+['まずは「巻く」を押し続け、一定の速さで引きましょう。','「巻く」を2秒押して1秒離す動きを繰り返してみましょう。','巻きながら時々「誘う」を押して、竿先を軽く動かします。'][m]
+  check=w+' g。'+match25(w,rod)
+ }else if(isRod(n)||isReel(n)){
+  let [r,e]=setupFor(n),w=models[lure][1],other=isRod(n)?e:r
+  heading=isRod(n)?'ロッド（釣り竿）':'リール（糸を巻く道具）'
+  why=rodTips25[n]||reelTips25[n]
+  how=isRod(n)?'今のルアーは'+w+' g。'+match25(w,r):'魚が強く引いたら指を離し、落ち着いたら「巻く」を長押しします。'
+  check=(bait(n)?'ベイト式':'スピニング式')+'です。同じ方式の'+(isRod(n)?'リール':'竿')+'「'+items[other][0]+'」と組み合わせます。'
+ }else{
+  heading=parts[clothes[n-108][1]]+'の使い方'
+  why=['雨の日に投げるたびに減る体力を節約します。','気温が12℃を下回る日、寒さで体力を失うのを防ぎます。','気温が25℃以上の日に、暑さによる体力の消耗を抑えます。','晴れた日の昼間に日差しで体力が減るのを抑えます。','ルアーをすぐに交換できる枠が3つ増えます。','ルアーをすぐに交換できる枠が1つ増えます。','ルアーをすぐに交換できる枠が2つ増えます。'][n-108]
+  how=n<112?'釣り場の天気と気温を見て、投げる前に装備しましょう。':'投げる前に「最近のルアー」から使いたいものを選べます。'
+  check='同じ部位に着けているものとは入れ替わります。'
+ }
+ return '<section class="advice25"><strong>'+heading+'</strong><p>'+why+'</p><p>'+how+'</p><div>'+check+'</div></section>'
+}
+function first25(){
+ pop('<h2>初めての道具選び</h2><p>最初の一匹は手持ちの道具で狙えます。買い足す必要はありません。</p><h3>① 釣り場に合う疑似餌を選ぶ</h3><p>魚に餌だと思わせて食いつかせるのがルアーです。海と淡水で使い分けます。</p>'+[0,61].map(n=>btn((n?'淡水':'海')+'用　'+items[n][0]+'を見る','show('+n+')')).join('')+'<h3>② 竿とリールを組む</h3><p>ロッドは釣り竿、リールは糸を巻く道具です。最初はどちらもスピニング式。竿に合う重さのルアーなら、狙った場所に投げやすくなります。</p>'+btn('最初の竿を見る','show(100)')+btn('最初のリールを見る','show(104)')+'<h3>③ 一匹釣ってみる</h3><p>波紋をタップし、投げるボタンを短く押します。着水したら巻き、「コツッ」ときたら指を離します。「合わせる！」が出たら押し直して、針を魚の口に掛けます。</p>'+btn('釣り場を選ぶ','plan()','cta'))
+}
+
+function explain25(n){
+ return advice25(n)+'<details class="tech25"><summary>詳しい性能と比較を見る</summary>'+(isRod(n)||isReel(n)?'<p>感度が高いほど、魚が食いついた後にボタンを押せる時間が長くなります。ドラグは強い引きに合わせて糸を送り出す仕組みです。張りの安定が高いと糸の張りが急に変わりにくくなります。</p>':'')+perf(n)+'</details>'
+}
 function perf(n){
  if(n<100){let b=+(n>=60),f=siteFor(b);return compare(n,b,f)+'ゲーム内の動き　'+swimType(n)[0]+'<br>対応魚　'+targets(n).map(i=>fishes[i][0]).join('・')+'<br>'+report(f,b)+'<br>'+odds(n,f)}
  if(isRod(n)||isReel(n))return tacklePanel(n)
@@ -1065,10 +1145,10 @@ function perf(n){
  }
 }
 function offer(n){
- if(worn(n))return '<p>'+perf(n)+'</p>'+btn('装備を外す','removeWear('+clothes[n-108][1]+')')
- if(n>=115&&bait(n)&&!owns(102))return '<p>'+perf(n)+'</p>'+btn('先にベイト入門セットを見る','show(102)','cta')
+ if(worn(n))return explain25(n)+btn('装備を外す','removeWear('+clothes[n-108][1]+')')
+ if(n>=115&&bait(n)&&!owns(102))return explain25(n)+btn('先にベイト入門セットを見る','show(102)','cta')
  let cost=price(n),say=owns(n)?btn('装備して釣る','equip('+n+')','cta'):coins>=cost?btn(money(cost)+' で購入して装備','purchase('+n+')','cta'):btn('あと '+money(cost-coins)+'　釣りに行く','enter(2)','cta')
- return '<div class=deal>'+(luxury(n)?'<strong style="color:#915819">◆　店長おすすめ　◆</strong>':'')+wallet()+'<p>'+perf(n)+'</p>'+(pair(n).length===2?'<p>CK-810MC と MONOBLOCK SPECIALE のセット</p>':'')+'<small>ゲーム内設定　／　'+(owns(n)?'所有済み':money(cost))+'</small><br>'+say+'</div>'
+ return '<div class=deal>'+(luxury(n)?'<strong style="color:#915819">◆　店長おすすめ　◆</strong>':'')+wallet()+explain25(n)+(pair(n).length===2?'<p>CK-810MC と MONOBLOCK SPECIALE のセット</p>':'')+'<small>ゲーム内設定　／　'+(owns(n)?'所有済み':money(cost))+'</small><br>'+say+'</div>'
 }
 function purchase(n){if(!Number.isInteger(n)||n<0||n>=items.length||(n>=115&&bait(n)&&!owns(102))||owns(n)||coins<price(n))return;coins-=price(n);pair(n).forEach(x=>stock.add(x));equip(n)}
 function equip(n){if(!owns(n))return
@@ -1079,7 +1159,7 @@ function equip(n){if(!owns(n))return
 }
 function wardrobeView(){pop('<h2>装備を整える</h2>'+wallet()+wardrobe()+btn('所持品へ','bag()'))}
 function bag(){
- pop('<h2>タックルボックス</h2>'+wallet()+btn('ウェア・収納を見る','wardrobeView()')+[0,1,2,3].map((k)=>'<h3>'+['海用ルアー','淡水用ルアー','ロッド','リール'][k]+'</h3>'+[...stock].filter(n=>k===2?isRod(n):k===3?isReel(n):k===0?n<60:n>=60&&n<100).map(n=>btn(pic(n)+items[n][0]+([rod,lure,reel].includes(n)?'　✓':'')+'<br>'+perf(n),'equip('+n+')','row')).join('')).join('')+btn('売り場へ','floor=0;onlyMine=false;enter(1)','cta'))
+ pop('<h2>手持ちの道具</h2>'+btn('初めての道具選び','first25()')+wallet()+btn('ウェア・収納を見る','wardrobeView()')+[0,1,2,3].map((k)=>'<h3>'+['海用ルアー','淡水用ルアー','ロッド','リール'][k]+'</h3>'+[...stock].filter(n=>k===2?isRod(n):k===3?isReel(n):k===0?n<60:n>=60&&n<100).map(n=>btn(pic(n)+items[n][0]+([rod,lure,reel].includes(n)?'　✓':'')+'<br>'+simple25(n),'equip('+n+')','row')).join('')).join('')+btn('売り場へ','floor=0;onlyMine=false;enter(1)','cta'))
 }
 function difficulty(id,cm,r=rod,e=reel){
  let [power,sense]=rodSpec[r],[drag,brake]=reelSpec[e],strain=Math.max(0,cm/22+([5,7,15,17,21,24,25].includes(id)?1.6:0)-power-drag)
@@ -1147,7 +1227,7 @@ function showcase18(z){
 function lake(){
  keep(lure);field=safeSpot(field,pond)
  field=liveAt(field,pond);requestWeather(field,pond)
- app.innerHTML='<div class="wrap trip">'+head('FISHING FIELD',siteName(field,pond),'<button type=button aria-pressed="'+soundOn+'" onclick="soundSwitch(this)">効果音 '+(soundOn?'ON':'OFF')+'</button>'+btn('装備変更','bag()'))+'<div id=nowField>'+fieldStatus()+'</div>'+wallet()+pane+'<div id=guide aria-live=polite></div><div class=reelbar><button id=side onclick="sideAction()">遊び方</button><button class="cta play" id=play>投げる</button><button id=cut onclick="lose(&quot;回収しました。次の一投を狙おう&quot;)">回収</button></div><div class=baseline>ルアーの基本比率　／　深さと誘い方で変動</div><div class=chances>'+odds(lure)+'</div>'+'<div class=kit><b>'+items[lure][0]+'</b><br>'+modelLabel(lure)+'　／　目安 <span id=metres>'+reach(lure,field,pond)+'</span> m'+(models[lure][1]>rodSpec[rod][3]?'<br>重量上限超過・ゲーム用貸出竿で距離短縮':'')+'</div><div id=equipment>'+kit()+'</div>'+btn('ウェア・収納','wardrobeView()')+gearstrip([lure,rod,reel])+challenge()+'<div class=note>短押しで距離アシスト。長押しで波紋に正確に投げると +25 C。素早い合わせで +15 C。<br>初発見 +100 C　自己ベスト更新 +50 C　連続成功 最大 +50 C</div></div>'
+ app.innerHTML='<div class="wrap trip">'+head('FISHING FIELD',siteName(field,pond),'<button type=button aria-pressed="'+soundOn+'" onclick="soundSwitch(this)">効果音 '+(soundOn?'ON':'OFF')+'</button>'+btn('装備変更','bag()'))+'<div id=nowField>'+fieldStatus()+'</div>'+wallet()+pane+'<div id=guide aria-live=polite></div><div class=reelbar><button id=side onclick="sideAction()">遊び方</button><button class="cta play" id=play>投げる</button><button id=cut onclick="lose(&quot;回収しました。次の一投を狙おう&quot;)">回収</button></div><div class=baseline>ルアーの基本比率　／　深さと誘い方で変動</div><div class=chances>'+odds(lure)+'</div>'+'<div class=kit><b>'+items[lure][0]+'</b><br>'+simple25(lure)+' ・ '+['押し続けて巻く','巻いて、ときどき離す','時々「誘う」を押す'][models[lure][4]]+'<br>'+modelLabel(lure)+'　／　目安 <span id=metres>'+reach(lure,field,pond)+'</span> m'+(models[lure][1]>rodSpec[rod][3]?'<br>重量上限超過・ゲーム用貸出竿で距離短縮':'')+'</div><div id=equipment>'+kit()+'</div>'+btn('ウェア・収納','wardrobeView()')+gearstrip([lure,rod,reel])+challenge()+'<div class=note>短押しで距離アシスト。長押しで波紋に正確に投げると +25 C。素早い合わせで +15 C。<br>初発見 +100 C　自己ベスト更新 +50 C　連続成功 最大 +50 C</div></div>'
  surface();rigSetup();bindRod();ready();waves(performance.now())
 }
 // Normalized depth, preferred retrieve: steady / pause / twitch.
@@ -1360,7 +1440,7 @@ function challenge(){
  return '<div class=quest>'+btn('魚図鑑・攻略','book()')+'<div><b>'+(next?'図鑑 '+next+' 種で +'+money(next*40):'全'+fishes.length+'種コンプリート！')+'</b><progress max='+fishes.length+' value='+unique.size+'></progress></div></div>'
 }
 
-function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド12本（新入荷8本）・リール12台（新入荷8台）　／　購入した道具で初めて釣ると各 +80 C。ベイトは入門セットから。','気温と天気で着替えよう。バッグとポーチで即時交換枠を最大7枠に拡張。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div class=note>メガバス公式の商品写真115点を収録。写真の拡大もオフラインで楽しめます。公式ページを開くには通信が必要です。</div></div>';shelves('');app.scrollTop=0}
+function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+btn('初めての道具選び　／　手持ちで一匹釣る','first25()','help25')+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド12本（新入荷8本）・リール12台（新入荷8台）　／　購入した道具で初めて釣ると各 +80 C。ベイトは入門セットから。','気温と天気で着替えよう。バッグとポーチで即時交換枠を最大7枠に拡張。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div class=note>メガバス公式の商品写真115点を収録。写真の拡大もオフラインで楽しめます。公式ページを開くには通信が必要です。</div></div>';shelves('');app.scrollTop=0}
 function luxury(n){return price(n)>=(n<100?350:900)}
 function cabinet(n){
  let high=luxury(n),pole=false
@@ -1372,7 +1452,7 @@ return '<div class="pack t'+(n%4)+(luxury(n)?' ltd':'')+(c==='SOFT BAIT'?' soft'
 }
 function retail(n,year){
 let [name,c]=items[n],pole=n>=100&&n<104
-return btn((n<100?'<div class=unit>'+packet(n,true)+'</div>':pole?pic(n,true):'<div class=plain>'+pic(n,true)+'</div>')+'<span class=tagline>'+(n>=115?'<b style="color:#ab311c">NEW　</b>':'')+(year?year+'　':n<100?(n<60?'海用　':'淡水用　'):'')+name+(isRod(n)?'<br>'+rodSpec[n][2]+'–'+rodSpec[n][3]+'g　感度 '+rodSpec[n][1]:isReel(n)?'<br>巻速 '+Math.round(reelSpec[n][2]*100)+'%　安定 '+reelSpec[n][1]:'')+'<strong>'+(owns(n)?(worn(n)||[lure,rod,reel].includes(n)?'装備中':'所持済み'):money(price(n)))+'</strong></span>','show('+n+')',(pole?'peg rod':'peg')+(luxury(n)?' high':''))
+return btn((n<100?'<div class=unit>'+packet(n,true)+'</div>':pole?pic(n,true):'<div class=plain>'+pic(n,true)+'</div>')+'<span class=tagline>'+(n>=115?'<b style="color:#ab311c">NEW　</b>':'')+(year?year+'　':n<100?(n<60?'海用　':'淡水用　'):'')+name+'<br><span class=tag25>'+simple25(n)+'</span>'+'<strong>'+(owns(n)?(worn(n)||[lure,rod,reel].includes(n)?'装備中':'所持済み'):money(price(n)))+'</strong></span>','show('+n+')',(pole?'peg rod':'peg')+(luxury(n)?' high':''))
 }
 function shelves(q){let history={61:1997,66:1999,82:1999,79:2001,62:2003};$('#cards').innerHTML=items.map((_,i)=>i).sort((a,b)=>floor===1?Number(isRod(b))-Number(isRod(a)):0).map(i=>{let [n,c]=items[i];if(!(floor===0?i<100&&(filter<0||(filter===2?c==='SOFT BAIT':+(i>=60)===filter))&&(n+' '+c).toLowerCase().includes(q.toLowerCase()):floor===1?isRod(i)||isReel(i):floor===2?i>=108&&i<115:history[i]))return '';return retail(i,floor===3?history[i]:0)}).join('')||'該当する商品がありません'}
 let ctx,W,H
@@ -1602,12 +1682,182 @@ function scene21(im,base,id){
 const aquaBase={}
 aquaBase.src='img/7c4a2534ffdad8b8f491.webp'
 let tankGL,tankScene,tankCamera,animals=[],lastTank=0
+// Length, girth, tail and markings are independent of catch size.
+function anatomy25(id){
+ const name=fishes[id][0],style=detail19[id].style
+ const ray=/アカエイ|サカタザメ|カスザメ/.test(name),flat=/ガレイ|ビラメ/.test(name),eel=/アナゴ|ウツボ|タチウオ|アカタチ|ゴンズイ/.test(name),needle=/サヨリ|ダツ|ヤガラ/.test(name)
+ const box=/フグ|キタマクラ|ハギ|ヨソギ/.test(name),fast=/マグロ|キハダ|ソウダ|ハガツオ|スマ$|ヒラマサ|サバ$|サワラ|ツムブリ/.test(name)
+ const deep=/タイ$|ダイ$|タナゴ|タビラ|マブナ|カネヒラ|メジナ|イスズミ|アイゴ|ガツオ|アブラボテ|カイワリ|キントキ|ニザダイ|ブダイ|ナンヨウ|スズメダイ/.test(name)&&!fast
+ const reef=/メバル|ソイ|ゾイ|ハタ|クエ|カサゴ|アラ$|カジカ|オコゼ|メヌケ|アコウダイ|アイナメ|ナメ|ハゼ|チチブ|オオサガ/.test(name)
+ const tiny=/キス|ギス|イワシ|ワカサギ|チカ$|モロコ|シビカマス/.test(name)
+ const bottom=flat||ray||/ハゼ|カジカ|チチブ|アナゴ|ウツボ|ゴンズイ|カマツカ|オコゼ/.test(name)
+ const h=ray?.255:eel?.046:flat?.185:needle?.047:box?.167:deep?.19:tiny?.074:reef?.135:fast?.104:style==='s'?.086:.116
+ let palette=ray||flat?1:fast?2:reef?1:fresh(id)?3:0
+ if(/ダイ|イトヨリ|ヒメジ|アカ|キンメ|スジアラ|ユメカサゴ|ホウボウ|カナガシラ|オオサガ|キントキ|ネンブツ|ヤナギノマイ/.test(name)&&!ray&&!/イシ|クロ|ハコ|メダイ|キンチャク|カゴカキ|ニザ|ハマフエ|ヘダイ|タカノハ/.test(name))palette=4
+ if(/ブダイ|タカベ|アオダイ|カスミアジ|キンチャク|ウメイロ|キュウセン/.test(name))palette=5
+ if(/イシダイ|コショウダイ|ガツオ|ニザダイ|メジナ|クロ|キタマクラ|ゴンズイ|イズスミ/.test(name))palette=6
+ if(/ハコフグ|カゴカキ|アオハタ|ウツボ|マトウダイ|キンチャク/.test(name))palette=7
+ if(/タチウオ|ワカサギ|サヨリ|イワシ|チカ$/.test(name))palette=0
+ const [back,mid,belly,fin]=['234961 8fbac4 f4fcf3 b9a468','392c27 987048 edd6ac a96034','071e45 216c96 e4f9fc f9c340','293c31 8f9367 e9dcb9 b68041','831e32 e56750 ffe5c4 e63d2d','104476 2ba6b0 c1ecd0 f6d041','121d2b 5d7280 c6d6d8 37485b','775029 e7ae38 ffe69e e7a226'][palette].split(' ').map(s=>'#'+s)
+ let bars=/イシダイ|カゴカキ|シマゾイ|キンチャク|マハタ|タカノハ|オヤニラミ|クラカケ|キュウセン|ヨロイ/.test(name)
+ let spots=flat||reef||/サバ|ソウダ|ウツボ|イシガキ|フグ|サワラ|マス|トラウト|オショロ|アメマス|コショウ/.test(name)
+ let line=/ヒラマサ|シマアジ|タカベ|イトヨリ|ウメイロ|ゴンズイ|ツムブリ|タナゴ|イワシ|キュウセン|アユ/.test(name)
+ return {id,name,h:h*(.96+.015*(id%7)),ray,flat,eel,needle,box,fast,deep,reef,bottom,bars,spots,line,back,mid,belly,fin,round:box||reef||flat||/ハゼ|トラギス|アマダイ|ギギ/.test(name),style}
+}
+function animate25(a,p,x,y,len,t,q,seed,depth){
+ const {id,h,ray,flat,eel,needle,box,fast,deep,reef,round,back,mid,belly,fin}=p
+ const {sin,cos,abs,sqrt,PI}=Math
+ const speed=(fast?7.9:box?3.6:eel?4.8:5.6)+seed%7*.17
+ const beat=t*speed+seed+.72*sin(t*1.46+seed),flutter=sin(beat*1.43),cruise=.67+.33*sin(t*1.46+seed)
+ const yaw=Math.atan2(.31*sin(q),cos(q)),sx=cos(yaw),sz=sin(yaw),side=abs(sx),turn=abs(sz)
+ // Project a jointed spine with constant-length segments. Sample ellipses normal to each joint.
+ const count=eel?32:20,P=[],end=ray?.51:eel?1:.825
+ let X=0,Z=0
+ for(let i=0;i<=count;i++){
+  let u=i/count,r=u/end,phase=beat-(eel?10.8:fast?4.4:5.9)*u
+  let bend=(eel?.16+.56*u:ray?.05+.24*u:box?.017+.42*u**7:fast?.032+.55*u**4:.04+.68*u**3)*sin(phase)*cruise
+  let c=cos(yaw+bend),s=sin(yaw+bend)
+  if(i){X-=c/count;Z+=s/count}
+  let girth=0
+  if(r<=1.001){
+   if(ray)girth=Math.max(0,1-Math.pow(abs(r-.48)*2,1.15))
+   else if(eel)girth=(.38+.62*Math.min(1,r*10))*Math.pow(1-r,.55)
+   else if(flat)girth=.97*Math.pow(Math.max(0,sin(PI*r)),.79)
+   else if(needle&&r<.26)girth=.15
+   else{
+    let z=needle?(r-.26)/.74:r
+    girth=(.11+.91*Math.pow(Math.max(0,sin(PI*Math.pow(z,box?.68:.81))),box?.52:.82))*(1-.38*z)+.045*z
+   }
+  }
+  let flap=(ray?.13:flat?.16:.028)*h*sin(beat*.79-u*6)
+  let cy=(eel?.085*sin(phase)*u:(.011+.041*u**3)*sin(phase)*u)+flap*(ray||flat?1:.22)
+  let ry=h*girth*(flat?.64:ray?.44:1),rz=h*girth*(flat?1:ray?1.3:box?.74:deep?.38:needle?.75:.63)
+  P.push({x:X,z:Z,y:cy-Z*.115,ry,rz,s,c,flap})
+ }
+ const center=P[count/2]
+ a.save();a.translate(x,y);a.scale(len,len);a.rotate(-sx*(.066*sin(q*2+seed)+.028*cos(beat*.45)));a.translate(-center.x,-center.y)
+ const poly=(pts,color,edge,width=.003)=>{
+  a.beginPath();a.moveTo(...pts[0]);for(let k=1;k<pts.length;k++)a.lineTo(...pts[k])
+  if(color){a.closePath();a.fillStyle=color;a.fill()}
+  if(edge){a.strokeStyle=edge;a.lineWidth=width;a.stroke()}
+ }
+ const oval=(x,y,w,h,c,angle=0)=>{a.beginPath();a.ellipse(x,y,w,h,angle,0,PI*2);a.fillStyle=c;a.fill()}
+ const at=u=>{
+ let n=count*u,j=Math.floor(n),k=n-j,l=P[j],r=P[j+1]
+ if(!r||k===0)return l
+ return {x:l.x+k*(r.x-l.x),y:l.y+k*(r.y-l.y),ry:l.ry+k*(r.ry-l.ry),rz:l.rz+k*(r.rz-l.rz),c:l.c,s:l.s}
+ }
+ function fan(root,tip,end,color){
+  let [x0,y0]=root,[x1,y1]=tip,[x2,y2]=end
+  poly([root,tip,end],color,'#14283077')
+  for(let i=1;i<7;i++)poly([root,[x1+(x2-x1)*i/7,y1+(y2-y1)*i/7]],null,'#ffeabe64',.0024)
+ }
+ if(ray){
+  let root=at(.5),whip=p.name==='アカエイ'
+  for(let k=count;k>count/2;k--){
+   let b=P[k],c=P[k-1];poly([[b.x,b.y],[c.x,c.y]],null,mid,(whip?.022:.063)*(1.08-k/count))
+  }
+  if(!whip)fan([at(.85).x,0],[at(1).x,-.077],[at(.97).x,.026],fin)
+  for(let sign of [-1,1]){
+   let tip=at(.25),A=sign*tip.rz
+   let edge=[]
+   for(let i=0;i<=18;i++){
+    let v=i/18,b=at(.50*v),span=sin(PI*v)**1.36
+    edge.push([b.x+b.s*A*span,b.y+((A*.59+sign*.044*sin(beat*.82-4*v))*side+.035*sin(beat*.9+sign*2-v*3))*span])
+   }
+   poly(edge,sign>0?mid:back,'#f6e7ae85')
+   for(let v=4;v<16;v++)poly([[tip.x,tip.y],edge[v]],null,'#fef6cc22',.003)
+  }
+ }else if(!eel){
+  let b=at(.8),d=at(1),c=at(.9),s=(deep?.143:box?.092:fast?.144:.112)*(1+.07*flutter)
+  let tail=[[b.x,b.y-.019],[d.x,d.y-s],[d.x-.018*d.c,d.y-s*.74],[round?d.x-.031*d.c:c.x,d.y],[d.x-.018*d.c,d.y+s*.74],[d.x,d.y+s],[b.x,b.y+.019]]
+  poly(tail,fin+'dc','#183b4866')
+  for(let i=0;i<=10;i++){let k=i/5-1;poly([[b.x,b.y+.018*k],[d.x+d.c*(round?-.025:.096)*(1-abs(k)),d.y+s*k]],null,'#fff7c968',.002)}
+ }
+ if(!ray){
+  let start=eel?.12:box?.55:reef||flat?.2:fast?.28:.35,stop=eel?.99:.77
+  for(let sign of [-1,1]){
+   let verts=[],base=[]
+   for(let k=0;k<=14;k++){
+    let v=k/14,b=at(start+(stop-start)*v)
+    let ny=b.y+sign*b.ry*.82,amp=eel?.016:flat?.052:sign>0?.047:reef?.094:box?.06:.087
+    let dy=amp*(sign>0&&!flat&&!eel?Math.max(0,1-abs(v-.75)*4):flat||eel?sin(v*PI):(.2+.8*Math.max(0,1-abs(v-.26)*2)))*(reef&&k%2?.71:1)
+    if(fast&&sign<0)dy=.098*Math.max(0,1-Math.abs(v-.14)*5)+.056*Math.max(0,1-Math.abs(v-.72)*4)
+    base.push([b.x,ny]);verts.push([b.x-b.c*.025,ny+sign*dy])
+   }
+   poly(verts.concat(base.slice().reverse()),fin+'bd','#18374377')
+   for(let k=1;k<14;k++)poly([base[k],verts[k]],null,'#ffeec769',.002)
+  }
+ }
+ const B=P.slice(0,Math.round(end*count)+1)
+ // Project front and rear arcs of the body. Thickness remains visible during a turn.
+ let top=[],bottom=[]
+ for(let b of B){
+  let dx=b.rz*abs(b.s),dy=b.ry
+  top.push([b.x,b.y-dy]);bottom.push([b.x,b.y+dy])
+  if(turn>.14&&!eel&&dx>.002) {
+    top.push([b.x+dx,b.y],[b.x-dx,b.y],[b.x,b.y+dy])
+    if(turn>.65)for(let j of [-1,1])top.push([b.x+j*dx*.71,b.y-dy*.71],[b.x+j*dx*.71,b.y+dy*.71])
+  }
+ }
+ let contour
+ if(turn>.14&&!eel){
+  let pts=top.concat(bottom).sort((u,v)=>u[0]-v[0]),chain=arr=>{let res=[];for(let c of arr){while(res.length>1){let b=res[res.length-1],u=res[res.length-2];if((b[0]-u[0])*(c[1]-u[1])>(b[1]-u[1])*(c[0]-u[0]))break;res.pop()}res.push(c)}return res}
+  contour=chain(pts).concat(chain(pts.reverse()))
+ }else contour=B.map(b=>[b.x,b.y-b.ry]).concat(bottom.reverse())
+ let g=a.createLinearGradient(0,center.y-h,0,center.y+h)
+ for(let [s,c] of [[0,back],[.19,back],[.42,mid],[.57,mid],[.81,flat||ray?mid:belly],[1,back]])g.addColorStop(s,c)
+ poly(contour,g,'#0e2e3755');a.save();a.clip()
+ if(side>.18&&(p.bars||p.spots||p.line||p.name==='マトウダイ')){
+  if(p.bars)for(let i=0;i<7;i++){
+   let b=at(.15+i*.1),w=.027*side
+   poly([[b.x-w,-h],[b.x+w,-h],[b.x+w*.45,h],[b.x-w*.75,h]],p.name==='キンチャクダイ'?'#1457bddd':'#081728d6')
+  }
+  if(p.spots)for(let i=0;i<(compact?27:52);i++){
+   let b=at(.12+.66*((i*37+id)%59)/59),s=.005+.01*((i*17)%13)/13
+   oval(b.x+.016*sin(i*37),b.y+b.ry*(sin(i*17+id)*.7-.15),s*(.5+side*.6),s,i%4?'#240f1299':'#ffdeb79e')
+  }
+  if(p.line)for(let k=0;k<(p.name==='イトヨリダイ'?4:1);k++)poly(B.slice(4).map(b=>[b.x,b.y+b.ry*(k*.36-.4)]),null,'#ffe270df',.014)
+  if(p.name==='マトウダイ')oval(at(.4).x,0,.046*side,.047,'#152331')
+ }
+ if(side>.48&&!eel&&!ray&&len>(compact?98:78)){
+  a.beginPath()
+  for(let i=5;i<B.length-1;i++){let b=B[i];for(let j=-3;j<=3;j++){
+   let xx=b.x+(j%2)*.012*sx,yy=b.y+b.ry*j*.21
+   a.moveTo(xx,yy);a.lineTo(xx-.007*sx,yy+.008);a.lineTo(xx,yy+.016)
+  }}
+  a.strokeStyle='#fffac136';a.lineWidth=.002;a.stroke()
+ }
+ poly(B.map(b=>[b.x,b.y-b.ry*.55]),null,'#d4ffff47',.009)
+ let shine=a.createLinearGradient(0,-h,0,h);shine.addColorStop(0,'#6be1ff57');shine.addColorStop(.37,'#deffff11');shine.addColorStop(.61,'#ffffff00');shine.addColorStop(1,'#00232c44')
+ a.fillStyle=shine;a.fillRect(-1.4,-.5,2.8,1)
+ a.restore()
+ let eye=at(needle?.25:eel?.05:flat?.15:.1),gill=at(needle?.35:.2),sign=sx>0?1:-1
+ if(fast)for(let k=0;k<5;k++)for(let d of [-1,1]){
+  let b=at(.65+k*.034)
+  poly([[b.x,b.y+d*b.ry*.84],[b.x-.018*sx,b.y+d*(b.ry+.013)],[b.x-.028*sx,b.y+d*b.ry*.66]],fin)
+ }
+ if(!ray&&!flat){
+  let b=at(needle?.4:.25),dx=(eel?.052:box?.082:.135)*(.79+.21*flutter),dy=(eel?.009:.045)+.033*sin(beat*1.4)*(eel?.18:1)
+  let base=[b.x+b.s*b.rz*sign,b.y+.004]
+  fan(base,[base[0]-dx*sx+b.s*.065*flutter,base[1]+dy],[base[0]-dx*.65*sx,base[1]+dy+(eel?.009:.027)],fin+'ce')
+  if(side>.32&&!eel)poly([[gill.x,-gill.ry*.64],[gill.x-.029*sx,gill.ry*.12],[gill.x,gill.ry*.65]],null,'#26132196',.007)
+ }
+ if(sz<.7){
+  let radius=(1-.29*turn**6)*(ray?.014:flat?.015:Math.min(.028,h*(/メバル|キンメ|キントキ/.test(p.name)?.255:.183)))
+  for(let d of (ray||flat||sz<-.86?[-1,1]:[sign])){
+   let ex=eye.x+eye.s*eye.rz*d*.81,ey=eye.y-eye.ry*(flat||ray?.36+.36*d:.28)+(ray?d*.021:0)
+   oval(ex,ey,radius*1.17,radius*1.17,'#142129');oval(ex,ey,radius,radius,'#edca77');oval(ex+.002*sx,ey,radius*.71,radius*.75,'#071422');oval(ex+radius*.27,ey-radius*.35,radius*.26,radius*.23,'white')
+  }
+  let b=at(.1)
+  poly([[0,0],[b.x*.7,b.y+b.ry*.32+.003*flutter]],null,'#1e2532c9',.005)
+ }
+ a.restore()
+}
+
 function buildBody(id){
  if(id>=31){
- let skin={plate:true},im=new Image();skins.set(id,skin)
- im.onload=()=>{if(skins.get(id)!==skin)return
- if(!compact){skin.image=im;return}
- let c=document.createElement('canvas');c.width=Math.min(320,im.naturalWidth);c.height=Math.max(1,Math.round(c.width*im.naturalHeight/im.naturalWidth));c.getContext('2d').drawImage(im,0,0,c.width,c.height);skin.image=c};im.referrerPolicy='no-referrer';im.src=specimens[id][0];return skin
+ let skin={anatomy:anatomy25(id)};skins.set(id,skin);return skin
  }
  let source=new Image(),xy=outlines[id].split(' ').map(v=>v.split(',').map(Number)),xs=xy.map(v=>v[0]),ys=xy.map(v=>v[1]),min=Math.min(...xs),max=Math.max(...xs),low=Math.min(...ys),high=Math.max(...ys),flip=[7,11,14].includes(id)
  let skin={min,max,low,high,flip};skins.set(id,skin)
@@ -1694,17 +1944,22 @@ function paintTank(now,zone){
  tankCamera.right=W;tankCamera.top=H;tankCamera.updateProjectionMatrix()
  }
  for(let an of animals){
- let {j,i,id,skin,seed}=an,cm=log[j][1],q=t*(.24+.021*(seed%5))+i*2.39+seed*.17,dir=Math.cos(q),turn=Math.atan2(.24*Math.sin(q),dir),depth=.5+.5*Math.sin(q+.47)
+ let {j,i,id,skin,seed}=an,cm=log[j][1],q=t*(.24+.021*(seed%5))*(skin.anatomy?.fast?1.38:skin.anatomy?.bottom?.62:skin.anatomy?.box?.69:1)+i*2.39+seed*.17+.13*Math.sin(t*.84+seed),dir=Math.cos(q),turn=Math.atan2(.24*Math.sin(q),dir),depth=.5+.5*Math.sin(q+.47)
  let l=Math.min(W*(animals.length>5?.24:.42),H*(animals.length>5?.49:.81),H*(.42+.0042*cm))*(.78+depth*.24)
  let x=W*.5+(W*.41-l*.26)*Math.sin(q),y=H*((animals.length===1?.49:.245+.48*((i*5)%12)/12)+.055*Math.sin(q*2.03+seed)+.036*Math.cos(t*.62+i))
  if(id===14||id===6)y=H*.73+H*.04*Math.sin(q*2)
  let projected=l*(.24+.76*Math.abs(Math.cos(turn)))
  seen.push([x,y,projected,j])
- if(skin.plate){
- let w=Math.min(l,W*.27),h=skin.image?Math.min(w*skin.image.height/skin.image.width,H*.24):0
- a.save();a.fillStyle='#072f38cb';a.fillRect(x-w/2-2,y-h/2-2,w+4,h+22)
- if(skin.image){let iw=h*skin.image.width/skin.image.height;a.drawImage(skin.image,x-iw/2,y-h/2,iw,h)}
- a.fillStyle='white';a.textAlign='center';a.font='12px system-ui';a.fillText(fishes[id][0],x,y+h/2+14,w);a.restore();continue
+ if(skin.anatomy){
+ let p=skin.anatomy
+ if(p.bottom)y=H*(.764+.067*Math.sin(1.7*q+seed)+.018*Math.cos(t*1.23+i))
+ else if(p.fast)y+=H*.035*Math.sin(t*1.24+seed)
+ y=bound(y,l*p.h+4,H-l*p.h-4)
+ seen[seen.length-1]=[x,y,Math.max(projected,l*p.h*1.3),j]
+ dot(x,H*(.895+.034*depth),projected*.42,H*.015,p.bottom?'#001b2c62':'#00232a34',-.02)
+ a.save();a.globalAlpha=.77+.23*depth
+ animate25(a,p,x,y,l,t,q,seed,depth)
+ a.restore();continue
  }
  if(!skin.image)continue
  let beat=t*(4.1+seed%4*.45)+seed,angle=.048*Math.sin(q*2.03+seed)+.022*Math.cos(beat*.5)
@@ -1738,12 +1993,12 @@ function paintTank(now,zone){
  }
  for(let i=0;i<(compact?24:90);i++)dot((i*113+t*(i%7+1))%W,H*(.5+.44*Math.sin(i*12+t*.09)),.4+i%4*.22,.7,'#dafaff66')
  if(theme){a.fillStyle=grad(0,H,'#103e9677','#071347aa','#020821d1');a.fillRect(0,0,W,H)}
- if(visible.length&&zone===halls[centerBay].z&&visible===halls[centerBay].ids){
+ if(visible.length===1&&zone===halls[centerBay].z&&visible===halls[centerBay].ids){
  let top=seen.reduce((best,p)=>!best||log[p[3]][1]>log[best[3]][1]?p:best,null)
  if(top){
   let [cx,cy,len,j]=top,r=log[j],text=fishes[r[0]][0]+'  '+r[1]+' cm'
   a.save();a.font='bold 24px system-ui';let w=a.measureText(text).width+40
-  let x=bound(cx,w/2+10,W-w/2-10),y=bound(cy-len*.24-29,36,H-36)
+  let x=w/2+10,y=36
   a.fillStyle='#04202dcc';a.fillRect(x-w/2,y-27,w,40);a.fillStyle='#ffe4a3';a.textAlign='center';a.fillText(text,x,y+2);a.restore()
  }
 }
@@ -2278,7 +2533,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=24'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=25'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
