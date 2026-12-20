@@ -85,7 +85,7 @@ body{font-family:system-ui,sans-serif}button{touch-action:manipulation}nav{z-ind
 @media(max-width:1260px){body #focus{top:75px}}
 @media(max-width:780px){body #focus{width:96vw;flex-wrap:wrap;border-radius:17px;justify-content:center}body #focus button{font-size:11px;padding:7px 8px}}
 @media(max-height:540px){body #focus{top:51px}}
-</style><div id=focus><div id=rooms29 aria-label="海を正面にした配置・部屋へ直接移動"><button data-room="6" onclick="jump30(6)">ロッド・リール室</button><button data-room="1" onclick="jump30(1)">ルアー室</button><button data-room="5" onclick="jump30(5)">ウェア室</button></div><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button></div>
+</style><div id=focus><div id=rooms29 aria-label="海を正面にした配置・部屋へ直接移動"><button data-room="6" onclick="jump30(6)">ロッド・リール室</button><button data-room="1" onclick="jump30(1)">ルアー室</button><button data-room="5" onclick="jump30(5)">ウェア室</button></div><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="9" onclick="viewShop(9)">帽子・バッグ</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button></div>
 <style>#focus{position:fixed;top:91px;left:50%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap}#focus button{padding:9px 13px;font-size:12px;background:#112729cd}@media(max-height:560px){#focus{top:68px}}#app .grid [hidden]{display:none}</style>
 <style>
 #exhibits{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}header,#focus,#pad,#tip{z-index:2}
@@ -262,14 +262,7 @@ body #focus button[hidden]{display:none}
 #exhibits .feature32 span{top:0;color:white;background:var(--depth);font:750 5cqw/1.85 system-ui}
 #exhibits .feature32 img{width:90%;height:62%}
 #exhibits .feature32 b{bottom:0;background:#102529;color:#f3d59c;font:700 4.7cqw/1.95 system-ui}
-#exhibits .outfit32{background:radial-gradient(ellipse at 50% 10%,#fffef4,#efebe1 65%,#cabca6);box-shadow:inset 0 0 7cqw #53321733}
-#exhibits .outfit32 span{top:0;font:750 8cqw/2.55 system-ui;color:#fff6df;letter-spacing:.08em;background:var(--depth)}
-#exhibits .outfit32 b{bottom:0;font:750 6.6cqw/1.7 system-ui;background:#182a29;color:white;padding:3cqw 0}
-#exhibits .outfit32 em{display:block;font:700 7cqw/1.65 system-ui;color:#f5ca84}
-#exhibits .outfit32 img{width:96%;height:66%;top:-7%}
-#exhibits .hanging32 img{width:129%;max-width:none;height:68%;left:-14.5%;right:auto;top:-5%}
-#exhibits .hanging32 b{font-size:7.3cqw}
-#exhibits .hanger32{position:absolute;left:30%;right:30%;top:10%;height:24%;background:linear-gradient(90deg,#754024,#d69c59,#814627);clip-path:polygon(48% 0,52% 0,52% 66%,100% 92%,98% 100%,50% 74%,2% 100%,0 92%,48% 66%)}
+body.island33 #tip{display:none}
 </style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
@@ -419,7 +412,7 @@ function list27(rack,selected=-1){
 }
 function panel27(){
  let c=catalog27
- pop('<section class="catalog27"><h2>'+sections27[c.rack]+'一覧</h2><div class="find27"><input type="search" id="search27" aria-label="商品名や特徴で検索" placeholder="商品名や特徴で検索" oninput="catalog27.query=this.value;rows27(0)"><button type="button" onclick="dialog.close()">棚を見る</button></div><div id="result27"></div></section>')
+ pop('<section class="catalog27"><h2>'+sections27[c.rack]+'一覧</h2>'+(c.rack===5?'<p>店内のマネキンと小物は展示用のイメージです。商品写真と効果は下の一覧で確認できます。</p>':'')+'<div class="find27"><input type="search" id="search27" aria-label="商品名や特徴で検索" placeholder="商品名や特徴で検索" oninput="catalog27.query=this.value;rows27(0)"><button type="button" onclick="dialog.close()">棚を見る</button></div><div id="result27"></div></section>')
  $('#search27').value=c.query
  rows27(c.offset)
 }
@@ -1610,9 +1603,6 @@ function showcase32(n,featured){
   const band=depth===0?'水面':depth<=1?'浅い層':depth<=2.5?'中層':'深い層'
   return '<div class="case32 '+(featured?'feature32':'sample32')+'" style="--depth:'+tone+'">'+(featured?'<span>'+band+'　/　'+depth+' m</span>':'')+pic(n,compact)+'<b>'+(featured?name+'　'+grams+' g':(depth===0?'水面':depth+' m'))+'</b></div>'
  }
- const [use,tone]=[['雨の日','#1c605e'],['寒さ対策  /  12℃未満','#30465c'],['暑さ対策  /  25℃以上','#994322'],['日差し対策','#754330'],['交換枠 ＋3','#425640'],['交換枠 ＋1','#425640'],['交換枠 ＋2','#425640']][n-108]
- const title=name.replace(/^megabass /i,'').replace('MOBILE POUCH II','MOBILE POUCH Ⅱ')
- return '<div class="case32 outfit32 '+(n<111?'hanging32':'')+'" style="--depth:'+tone+'"><span>'+use+'</span>'+(n<111?'<div class="hanger32"></div>':'')+pic(n,compact)+'<b>'+title+'<em>'+money(price(n))+'</em></b></div>'
 }
 function packet(n,lazy=false){
 let [name,c]=items[n]
@@ -2414,6 +2404,7 @@ clearRoom29=()=>{
  for(const {el} of plates)el.remove()
  plates.length=hits.length=0
  for(const k of departments[active29])delete racks[k]
+ delete racks[9]
  S.remove(display29)
  const assets=new Set()
  display29.traverse(o=>{
@@ -2692,28 +2683,180 @@ box(featured,.714,.515,.399,1.39,.398,.42,wood)
 box(featured,.714,.709,.416,1.415,.022,.464,brass)
 glassCase(insetCase,[123,128,130],-.767,.767,1)
 }else{
-const p=wall32(5,4.48,1.83,-Math.PI/2,'天候で選ぶ   /   FIELD WEAR','帽子・収納')
-const trim=light(0xdab26a)
-box(p,.8,2.51,.36,2.94,.035,.043,trim)
-for(let j=0;j<3;j++){
- const x=.8+(j-1)*.986
- box(p,x,2.46,.363,.02,.11,.025,trim)
- exhibit(p,108+j,x,1.441,.932,1.904)
- box(p,x,.448,.26,.985,.066,.59,wood)
- box(p,x,.461,.566,.97,.016,.025,trim)
+// The three figures and the reverse side of the island share one local frame.
+const island=add(display29,new T.Group(),0,0,-.12)
+island.rotation.y=-Math.PI/4;island.userData.rack=5;racks[5]=island
+const pearl=0xe7dfcd,coal=0x172127,sole=0x101516,brass=0xb08b52,glint=light(0xffda91)
+const sphere33=new T.SphereGeometry(1,compact?12:20,compact?8:12)
+function oval(p,x,y,z,w,h,d,c){
+ const o=mesh(p,sphere33,c,x,y,z);o.scale.set(w,h,d);return o
 }
+function disk(p,y,r,h,c){
+ return mesh(p,new T.CylinderGeometry(r,r,h,compact?28:44),c,0,y,0)
+}
+// Profile rows run upward: height, half width, half depth, fore/aft, lateral shift.
+function form(p,color,rows){
+ const pts=[],ix=[],N=compact?14:22
+ rows.forEach(([y,w,d,z=0,x=0],j)=>{
+  for(let i=0;i<N;i++){
+   const a=i*2*Math.PI/N,k=j*N+i,l=j*N+(i+1)%N
+   pts.push(x+w*Math.sin(a),y,z+d*Math.cos(a))
+   if(j)ix.push(k-N,l-N,k,k,l-N,l)
+  }
+ })
+ const top=(rows.length-1)*N
+ for(let i=1;i<N-1;i++)ix.push(0,i+1,i,top,top+i,top+i+1)
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setIndex(ix);g.computeVertexNormals()
+ return mesh(p,g,color,0,0,0)
+}
+function seam(p,a,b,r,c){
+ const start=new T.Vector3(...a),end=new T.Vector3(...b),dir=end.clone().sub(start),mid=start.lerp(end,.5)
+ const m=cyl(p,mid.x,mid.y,mid.z,r,dir.length(),c)
+ m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());return m
+}
+// Bake the static cloth, shoes and head into one vertex-coloured mesh per look.
+function bake(p,n){
+ p.updateWorldMatrix(true,true)
+ const inv=p.matrixWorld.clone().invert(),pos=[],normal=[],colors=[],indices=[],garbage=new Set()
+ p.traverse(o=>{
+  if(!o.isMesh)return
+  const g=o.geometry,a=g.attributes.position,b=g.attributes.normal,base=pos.length/3
+  const mat=inv.clone().multiply(o.matrixWorld),nm=new T.Matrix3().getNormalMatrix(mat),v=new T.Vector3(),c=o.material.color
+  for(let i=0;i<a.count;i++){
+   v.fromBufferAttribute(a,i).applyMatrix4(mat);pos.push(v.x,v.y,v.z)
+   v.fromBufferAttribute(b,i).applyNormalMatrix(nm);normal.push(v.x,v.y,v.z);colors.push(c.r,c.g,c.b)
+  }
+  for(let i=0;i<(g.index?g.index.count:a.count);i++)indices.push(base+(g.index?g.index.getX(i):i))
+  if(g!==cube&&g!==sphere33)garbage.add(g)
+  garbage.add(o.material)
+ })
+ p.clear();garbage.forEach(a=>a.dispose())
+ const g=new T.BufferGeometry()
+ for(const [key,arr] of [['position',pos],['normal',normal],['color',colors]])g.setAttribute(key,new T.Float32BufferAttribute(arr,3))
+ g.setIndex(indices)
+ const model=mesh(p,g,new T.MeshStandardMaterial({vertexColors:true,roughness:.76}),0,0,0)
+ model.userData.n=n;model.userData.allSides=true;hits.push(model)
+}
+function cap33(p,x,y,z){
+ const h=add(p,new T.Group(),x,y,z)
+ form(h,0x182f35,[[0,.112,.125],[.04,.113,.132],[.088,.087,.101],[.107,.046,.051],[.11,.01,.012]])
+ oval(h,0,.001,.128,.108,.012,.088,0x203939).rotation.x=.11
+ box(h,0,.05,.129,.072,.034,.006,brass)
+ box(h,0,.05,.134,.057,.022,.006,0x103334)
+}
+function dress(j){
+ const rain=j===0,winter=j===1,tee=j===2,n=108+j
+ const cloth=[0xe55418,0x63713a,0x142a44][j],shadow=[0xa7300a,0x3c4823,0x101d32][j],pant=[0x263136,0x292e2b,0xb59b72][j]
+ const stand=add(island,new T.Group(),(j-1)*1.13,0,winter?-.09:.08)
+ const h=winter?.39:.27
+ disk(stand,.034,.557,.066,sole)
+ disk(stand,h/2,.53,h-.04,0x243431)
+ disk(stand,.074,.537,.013,glint)
+ disk(stand,h-.025,.544,.052,brass)
+ disk(stand,h,.536,.02,0x534133)
+ const plaque=label(stand,0,h*.52,.54,.82,.151,['雨の日   /   SHELL','防寒   /   12℃未満','暑さ対策   /   25℃以上'][j],'#102325','#ffe8b0')
+ plaque.userData.n=n;plaque.userData.allSides=true;hits.push(plaque)
+ const body=add(stand,new T.Group(),0,h+.012,0)
+ body.rotation.y=(1-j)*.21;body.scale.setScalar(1.075)
+ for(const s of [-1,1]){
+  const x=s*(winter?.135:.158),z=s*(j===0?.078:j===1?-.038:.065)
+  const boot=add(body,new T.Group(),x,0,z);boot.rotation.y=s*.14
+  oval(boot,0,.038,.045,.077,.039,.156,sole)
+  oval(boot,0,.067,.05,.076,.052,.147,tee?0xdcd5c3:coal)
+  cyl(boot,0,.124,-.008,.069,.11,tee?0xe7e0cd:sole)
+  for(let i=0;i<3;i++)box(boot,0,.122-i*.007,.064+i*.018,.087,.007,.008,tee?0x927c62:0x69706a)
+  form(body,pant,[[.145,.071,.076,z,x],[.18,.078,.081,z,x],[.215,.074,.079,z,x],[.36,.084,.094,z*.86,x*.92],[.486,.079,.087,z*.76+.018,x*.84],[.52,.084,.098,z*.7+.025,x*.84],[.555,.081,.091,z*.62+.018,x*.81],[.75,.101,.114,z*.28,x*.7],[.836,.098,.113,0,s*.095],[.899,.081,.091,0,s*.084]])
+  if(!tee)box(body,s*.202,.708,z*.28,.029,.135,.123,0x20272a)
+ }
+ oval(body,0,.865,0,.182,.107,.113,pant)
+ cyl(body,0,1.53,0,.071,.19,pearl,.066)
+ const head=add(body,new T.Group(),0,1.56,.008);head.rotation.y=(j-1)*.34
+ form(head,pearl,[[0,.035,.042,.054],[.021,.062,.074,.035],[.083,.092,.101,.014],[.142,.102,.116],[.198,.096,.11,-.004],[.236,.064,.078,-.007],[.249,.024,.032,-.01],[.25,.004,.01,-.01]])
+ if(tee)cap33(head,0,.163,0)
+ if(winter||rain){
+  oval(body,0,1.453,-.117,.185,.132,.113,shadow)
+  oval(body,0,1.48,-.108,.164,.108,.112,cloth)
+ }
+ const w=winter?1.13:1
+ const torso=add(body,new T.Group(),0,0,0);torso.scale.set(w,1,w)
+ form(torso,cloth,[[.869,.208,.143],[.892,.215,.144],[.924,.204,.139],[.95,.21,.145],[1.04,.194,.131],[1.138,.193,.126],[1.245,.211,.141],[1.36,.237,.15],[1.415,.236,.137],[1.452,.207,.12],[1.49,.103,.092]])
+ form(torso,shadow,[[.855,.207,.144],[.877,.21,.147],[.884,.211,.146]])
+ if(tee){
+  cyl(body,0,1.489,0,.106,.026,shadow,.094)
+  for(let i=0;i<3;i++)box(body,(i-1)*.043,1.329,.15,.033,.015,.006,0xdcb46e).rotation.z=.27
+  box(body,0,1.332,-.149,.171,.018,.005,0xe3b570)
+ }else{
+  form(torso,shadow,[[1.429,.14,.119],[1.486,.132,.124],[1.545,.118,.111]])
+  form(torso,cloth,[[1.444,.142,.124],[1.534,.124,.115]])
+  if(winter)for(let i=0;i<5;i++){
+   const y=.91+i*.099,rad=[.212,.199,.197,.206,.227][i],d=[.144,.136,.13,.141,.149][i]
+   form(torso,cloth,[[y,rad-.006,d-.006],[y+.043,rad+.008,d+.008],[y+.093,rad-.003,d-.004]])
+  }
+  for(const s of [-1,1]){
+   seam(torso,[s*.117,.978,.124],[s*.172,1.122,.084],.009,sole)
+   seam(torso,[s*.032,1.374,.157],[s*.187,1.374,.098],.006,rain?0xffdfaa:shadow)
+  }
+  for(const z of [-1,1])box(torso,0,1.393,z*.15,.085,.011,.007,0xe0c393)
+  for(const [y,y2,d,d2] of [[.87,1.1,.15,.141],[1.1,1.36,.141,.161],[1.36,1.53,.161,.12]])seam(torso,[0,y,d],[0,y2,d2],.01,sole)
+  box(torso,0,1.47,.146,.019,.055,.014,brass)
+ }
+ for(const s of [-1,1]){
+  const x=.217*w*s,bend=(j===2?.12:.085)+(s===1?.024:0),arm=add(body,new T.Group(),x,1.36,0)
+  arm.rotation.z=s*(winter?.18:.145)
+  const r=winter?.093:.082
+  oval(arm,0,0,0,r,r*.99,r*1.06,cloth)
+  if(tee){
+   form(arm,cloth,[[-.17,.085,.09],[-.153,.086,.092],[0,r,.087],[.034,r*.88,.081]])
+   form(arm,pearl,[[-.536,.038,.041,bend],[-.42,.05,.053,bend*.55],[-.33,.057,.06,.022],[-.285,.049,.057],[-.13,.06,.065]])
+  }else{
+   form(arm,cloth,[[-.535,.056,.056,bend],[-.489,.067,.069,bend*.82],[-.395,.072,.078,bend*.46],[-.309,.075,.079,.013],[-.285,.069,.074,.009],[-.231,r*.92,r*.96],[0,r,r*1.06],[.03,r*.9,r]])
+   cyl(arm,0,-.528,bend,.057,.054,coal)
+   cyl(arm,0,-.178,0,r+.001,.016,rain?0xf5c191:shadow)
+  }
+  oval(arm,0,-.605,bend+.009,.037,.089,.048,pearl)
+  oval(arm,-s*.028,-.59,bend+.041,.019,.046,.02,pearl).rotation.x=-.38
+ }
+ bake(body,n)
+}
+for(let j=0;j<3;j++)dress(j)
+const reverse=add(display29,new T.Group(),1.25*Math.SQRT1_2,0,-.12-1.25*Math.SQRT1_2);reverse.rotation.y=Math.PI*.75
+racks[9]=reverse
+box(reverse,0,.44,0,2.78,.77,.58,0x1b2928)
+box(reverse,0,.86,0,2.92,.1,.74,wood)
+box(reverse,0,.816,0,2.93,.014,.75,glint)
 for(let j=0;j<4;j++){
- const x=-1.54+(j%2-.5)*.733,y=2.032-Math.floor(j/2)*1.078
- exhibit(p,111+j,x,y,.683,1.016)
+ const x=(j-1.5)*.708,n=111+j
+ const pl=label(reverse,x,.702,.31,.653,.155,['キャップ','バッグ   ＋3','ポーチ   ＋1','透明ポーチ   ＋2'][j],'#18302e','#ffe7ad')
+ pl.userData.n=n;pl.userData.allSides=true;hits.push(pl)
+ const stand=add(reverse,new T.Group(),x,.916,0)
+ disk(stand,.025,.284,.05,brass);disk(stand,.055,.282,.02,coal)
+ const bag=add(stand,new T.Group(),0,.068,0)
+ if(!j){
+  bag.scale.setScalar(1.58)
+  cyl(bag,0,.06,0,.026,.11,brass)
+  oval(bag,0,.114,0,.09,.06,.103,pearl)
+  cap33(bag,0,.123,0)
+ }else{
+  const c=[0,0x5f6242,0x28343c,0xb1c4be][j],w=[0,.48,.28,.41][j],h=[0,.32,.34,.26][j]
+  box(bag,0,h/2,0,w,h,.207,c)
+  for(const s of [-1,1]){
+   box(bag,s*w*.44,h*.5,.107,.024,h,.015,sole)
+   seam(bag,[s*w*.25,h,0],[s*w*.155,h+.082,0],.014,sole)
+  }
+  box(bag,0,h+.082,0,w*.33,.025,.026,sole)
+  box(bag,0,h*.52,.115,w*.77,h*.61,.047,j===3?0xd7d8bd:c)
+  box(bag,0,h*.7,.141,w*.77,.014,.012,sole)
+  box(bag,0,h*.46,.142,.078,.034,.007,brass)
+ }
+ bake(bag,n)
 }
-for(const y of [1.49,.414]){
- box(p,-1.54,y,.26,1.51,.046,.56,wood)
- box(p,-1.54,y,.56,1.5,.014,.016,trim)
-}
+sphere33.dispose()
 }
 
 // Include shelf signs and empty gaps, behind the individual product hit areas.
 for(const k of departments[id]){
+ if(k===5)continue
  const plane=box(racks[k],0,1.55,.20,[1,4,5].includes(k)?4.72:3.08,3.08,.01,new T.MeshBasicMaterial({visible:false}))
  plane.userData.section27=k;hits.push(plane)
 }
@@ -2766,11 +2909,11 @@ function go(i){
    b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected))
   }else{
    const k=+b.dataset.rack
-   b.hidden=(k===8&&active29!==1)||!!roomOf(k)&&roomOf(k)!==active29
+   b.hidden=(k===9&&active29!==5)||(k===8&&active29!==1)||!!roomOf(k)&&roomOf(k)!==active29
    if(k===3)b.textContent=active29===1?'出入口':'中央の出入口'
   }
  }
- cameraMode=i;lastDoor=null;document.body.classList.toggle("inspect",[2,6,7].includes(i))
+ cameraMode=i;lastDoor=null;document.body.classList.toggle("inspect",[2,6,7].includes(i));document.body.classList.toggle("island33",active29===5)
  let asp=C.aspect,small=asp<1
  C.fov=small?(i===0?Math.min(120,Math.max(76,Math.atan(.78/asp)*360/Math.PI)):76):61
  C.updateProjectionMatrix()
@@ -2778,12 +2921,14 @@ function go(i){
  if(i===0||i===3){C.position.set(0,1.56,i===3?-3.05:4.03);yaw=0;pitch=i===3?-.045:-.055}
  else{
  let p=racks[i],d=Math.max(small?2.78:3.38,.45+1.57/(asp*Math.tan(C.fov*Math.PI/360)))
- if([1,4,5].includes(i))d=Math.max(3.96,.43+2.46/(asp*Math.tan(C.fov*Math.PI/360)))
+ if([1,4].includes(i))d=Math.max(3.96,.43+2.46/(asp*Math.tan(C.fov*Math.PI/360)))
+ if(i===5)d=Math.min(5.68,Math.max(3.51,.48+1.74/(asp*Math.tan(C.fov*Math.PI/360))))
+ if(i===9)d=Math.min(4.47,Math.max(2.38,.26+1.5/(asp*Math.tan(C.fov*Math.PI/360))))
  if(i===8)d=Math.max(1.24,.25+.36/(asp*Math.tan(C.fov*Math.PI/360)))
  if(i===7)d=Math.max(small?2:innerWidth<=1120?2.46:2.27,.49+.94/(asp*Math.tan(C.fov*Math.PI/360)))
  if([2,6].includes(i))d=Math.max(small?3.45:(innerWidth<=1120?4.3:4.02),.84+1.64/(asp*Math.tan(C.fov*Math.PI/360)))
- yaw=p.rotation.y;pitch=0
- d=Math.min(d,7.54);C.position.set(p.position.x+Math.sin(yaw)*d,i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
+ yaw=p.rotation.y;pitch=i===9?-.14:0
+ d=Math.min(d,7.54);C.position.set(p.position.x+Math.sin(yaw)*d,i===5?1.27:i===9?1.25:i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
  }
  dirty=true
 }
@@ -2804,7 +2949,7 @@ function cross30(id,walking){
 }
 jump30=id=>{
  if(page!==0||!active29)return
- if(id===active29){go(id);return}
+ if(id===active29||id===5){go(id);return}
  const dir=Math.sign(world30(id)-world30(active29))
  land30(id,dir,passage30,-dir*Math.PI/2,0)
  if(id===1)yaw=-dir*.70
@@ -2817,7 +2962,7 @@ function walkDoor30(x,z){
 }
 screen3.onpointerdown=e=>{screen3.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
 screen3.onpointermove=e=>{if(!drag)return;approach30=null;walk30=0;yaw=drag[2]+(e.clientX-drag[0])*.005;pitch=Math.max(-1,Math.min(1,drag[3]+(e.clientY-drag[1])*.005));dirty=true}
-screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=active29===1&&ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m?.object.userData.to29){drag=null
+screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.userData.allSides||hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=active29===1&&ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m?.object.userData.to29){drag=null
  const to=m.object.userData.to29,dir=Math.sign(world30(to)-world30(active29))
  if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
   const turn=-dir*Math.PI/2-yaw
@@ -2847,6 +2992,11 @@ function ok(x,z){
  if(z< -4.87&&(Math.abs(x)>1.04||slide<.86&&C.position.z>=-4.87))return false
  for(let i of departments[active29]){
  let rack=racks[i],a=rack.rotation.y,u=x-rack.position.x,v=z-rack.position.z
+ if(i===5){
+  const side=u*Math.cos(a)-v*Math.sin(a),front=u*Math.sin(a)+v*Math.cos(a)
+  if(Math.abs(side)<1.92&&front> -1.86&&front<.88)return false
+  continue
+ }
  if(i===7){
  if(Math.abs(u*Math.cos(a)-v*Math.sin(a))<1.12&&Math.abs(u*Math.sin(a)+v*Math.cos(a)-.17)<.53)return false
  continue
@@ -2903,7 +3053,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=32'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=33'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
