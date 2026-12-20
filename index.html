@@ -85,7 +85,7 @@ body{font-family:system-ui,sans-serif}button{touch-action:manipulation}nav{z-ind
 @media(max-width:1260px){body #focus{top:75px}}
 @media(max-width:780px){body #focus{width:96vw;flex-wrap:wrap;border-radius:17px;justify-content:center}body #focus button{font-size:11px;padding:7px 8px}}
 @media(max-height:540px){body #focus{top:51px}}
-</style><div id=focus><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button></div>
+</style><div id=focus><div id=rooms29><button data-room="1" onclick="viewShop(1)">ルアー室</button><button data-room="6" onclick="viewShop(6)">ロッド・リール室</button><button data-room="5" onclick="viewShop(5)">ウェア室</button></div><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button></div>
 <style>#focus{position:fixed;top:91px;left:50%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap}#focus button{padding:9px 13px;font-size:12px;background:#112729cd}@media(max-height:560px){#focus{top:68px}}#app .grid [hidden]{display:none}</style>
 <style>
 #exhibits{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}header,#focus,#pad,#tip{z-index:2}
@@ -244,6 +244,15 @@ body #focus button[data-rack]{font-size:14px;padding:9px 10px;font-weight:650}
 @media(max-width:1160px){body #focus{top:70px;width:max-content;flex-wrap:wrap;justify-content:center;border-radius:18px}}
 @media(max-width:650px){body #focus{top:66px;width:96vw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px}body #focus button[data-rack]{font-size:14px;min-height:39px;padding:7px 1px}}
 @media(max-height:520px){body #focus{top:52px}body #focus button[data-rack]{font-size:13px;padding:6px 4px}}
+body #focus{display:flex;flex-wrap:wrap;width:min(96vw,430px);justify-content:center;border-radius:16px;gap:2px;background:#071b1dfa}
+#rooms29{display:grid;grid-template-columns:1fr 1.45fr 1fr;width:100%;gap:3px}
+body #rooms29 button{font-size:14px;padding:10px 0;border-radius:12px;background:#224041;color:#fff}
+body #rooms29 button.on{background:#ecc889;color:#172725}
+body #focus button[data-rack]{font-size:13px;padding:7px 5px;min-height:34px;flex:1}
+body #focus button[data-rack].on{background:#294746;color:#ffe3ab}
+body #focus button[hidden]{display:none}
+@media(max-width:360px){body #focus button[data-rack]{padding:6px 2px;font-size:12px}}
+@media(max-height:520px){body #focus{width:96vw;flex-wrap:nowrap}body #rooms29{width:44%}body #rooms29 button,body #focus button[data-rack]{font-size:12px;padding:6px 2px}}
 </style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
@@ -329,6 +338,7 @@ $('#zoomView').addEventListener('close',()=>$('#zoomView img')?.removeAttribute(
 function pop(h){info.innerHTML=h;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 $('#close').onclick=()=>dialog.close()
 function head(k,t,right=''){return '<div class=bar><div><small>ふるさと住民釣具店 / '+k+'</small><h2>'+t+'</h2></div>'+right+'</div>'}
+let clearRoom29
 function enter(i){
  if(i===0&&shopFailed18)i=1
  const serial=++route18
@@ -340,8 +350,8 @@ function enter(i){
   releaseCanvas26()
   if(i!==3){skins.clear();animals=[];visible=[];for(const im of tanks21)clearScene26(im)}
   if(i!==2)for(const im of [landscape,riverScene,coastScene])clearScene26(im)
-  if(i!==0&&shopReady)for(let el of document.querySelectorAll('#exhibits .plate'))el.replaceChildren()
  }
+ if(i!==0&&shopReady)clearRoom29()
  cancelAnimationFrame(frame);if(dialog.open)dialog.close();page=i;if(i)$('#portActions').hidden=true;if(i!==3){roomPanes=[];wideBay=false;centerBay=0}$('#exhibits').hidden=!!i;phase='idle';tabs.forEach((t,j)=>t.classList.toggle('on',j===i));app.hidden=!i;app.scrollTop=0;if(!i){if(shopReady)viewShop(0);else enter(1)}else if(i===1)storefront();else if(i===2)lake();else room()}
 tabs.forEach((t,i)=>t.onclick=()=>enter(i));$('#list').onclick=()=>enter(1)
 const specimens=[["https://kotobank.jp/image/dictionary/zkneosakana/media/16016.png","https://kotobank.jp/word/%E3%81%BE%E3%81%82%E3%81%98-3170880"],["https://minna-museum.jp/files/1/231206-2.jpg","https://minna-museum.jp/data/1708"],["https://tokyogrown.jp/resource/0/thm2/20190327144003000000474.jpg","https://tokyogrown.jp/product/detail?id=571333"],["https://media.delishkitchen.tv/article/1861/1ycwi44nvyn.jpeg?version=1749117274","https://delishkitchen.tv/articles/1861"],["https://www.pref.kanagawa.jp/images/59775/madai.jpg","https://www.pref.kanagawa.jp/docs/mx7/cnt/f430693/zukan-madai.html"],["https://kotobank.jp/image/dictionary/zkneosakana/media/16003.png","https://kotobank.jp/word/%E3%81%B6%E3%82%8A-2861008"],["https://totomon.fish/wp-content/uploads/2024/08/kasago_thumbnail_square.jpg","https://totomon.fish/info/kasago/"],["https://a-z-animals.com/media/2022/04/Mahi-Mahi-on-white-background-1536x1024.jpg","https://a-z-animals.com/animals/mahi-mahi-dolphin-fish/"],["https://static.wixstatic.com/media/030e1a_e0ad3555051b43d9b9b95b60bb55105a~mv2.jpeg/v1/fill/w_980%2Ch_551%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/030e1a_e0ad3555051b43d9b9b95b60bb55105a~mv2.jpeg","https://www.fukui-naisuimen.com/oikawa"],["https://www.env.go.jp/nature/intro/4document/asimg/blue_gill01.jpg","https://www.env.go.jp/nature/intro/4document/asimg.html"],["https://zukan.com/media/leaf/original/168157.jpg","https://zukan.com/fish/leaf167951"],["https://kotobank.jp/image/dictionary/zkneosakana/media/15563.png","https://kotobank.jp/word/%E3%81%AB%E3%81%98%E3%81%BE%E3%81%99-3162298"],["https://cdn.funq.jp/contents/uploads/2020/11/16174949/yamame_eyecatch.jpg","https://funq.jp/buono/article/648181/"],["https://cdn.funq.jp/contents/uploads/2020/11/16174057/iwana_eyecatch.jpg","https://funq.jp/buono/article/648170/"],["https://web.tsuribito.co.jp/hs-fs/hubfs/6-Jun-10-2022-08-59-34-05-AM.jpg?name=6-Jun-10-2022-08-59-34-05-AM.jpg&width=728","https://web.tsuribito.co.jp/beginner/namazu-seitai2107-01"],["https://ainugo.nam.go.jp/siror/pl/A0077_itou.jpg","https://ainugo.nam.go.jp/siror/book/detail.php?book_id=A0077"]]
@@ -2182,7 +2192,7 @@ for(let j=k;j<32;j+=8)for(let t=-1;t<=1;t++)box(S,t*5+(j%3-1)*1.2,-.06,j*.38-5.8
 box(S,0,4.2,0,12,.2,12,0x332b25)
 for(let i=-5;i<=5;i++)box(S,0,4,i,11,.25,.17,0x211b19)
 for(let s of [-1,1]){box(S,s*5.1,2,0,.2,4,12,dark);for(let i=-20;i<=20;i++)box(S,s*4.97,2,i*.29,.12,4,.245,wood)}
-box(S,0,2,5.9,11,4,.2,dark);label(S,0,1.9,5.75,4,.6,'N A G I    /    TACKLE HOUSE').rotation.y=Math.PI
+box(S,0,2,5.9,11,4,.2,dark);
 const homePoint=moveToSpot(fieldDefault,spots.find(s=>s.label==='茅ヶ崎漁港'))
 let coast=liveAt(homePoint,0),lastUpdate=-1e6,lastOcean=-1e6,slide=0
 const skyUniform={tm:{value:0},daylight:{value:0},dusk:{value:0},cloud:{value:.55},rain:{value:0},snow:{value:0},sunX:{value:.5},sunY:{value:.3},foggy:{value:0}}
@@ -2328,12 +2338,52 @@ if(!hide){
  let ax=e[12]/z,bx=(e[12]+width*e[0])/end
  hide=Math.max(ax,bx)<0||Math.min(ax,bx)>innerWidth
 }
-if(compact&&hide&&el.firstChild)el.replaceChildren();el.style.display=hide?'none':'grid'
+if(hide){if(el.style.display!=='none')el.style.display='none';continue}
+el.style.display='grid'
 if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=n<100?packet(n,compact):cabinet(n)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
 }}
-const racks=[]
+const racks=[],departments={1:[1,4],6:[6,7,2],5:[5]},names29={1:'ルアー室',6:'ロッド・リール室',5:'ウェア室'}
+const roomOf=k=>[1,6,5].find(id=>departments[id].includes(k))
+let active29=0,display29=null,pending29=[]
+clearRoom29=()=>{
+ if(!display29)return
+ for(const im of pending29){im.onload=null;im.removeAttribute('src')}
+ pending29.length=0
+ for(const {el} of plates)el.remove()
+ plates.length=hits.length=0
+ for(const k of departments[active29])delete racks[k]
+ S.remove(display29)
+ const assets=new Set()
+ display29.traverse(o=>{
+  if(o.geometry&&o.geometry!==cube)assets.add(o.geometry)
+  if(o.material){assets.add(o.material);if(o.material.map)assets.add(o.material.map)}
+ })
+ for(const asset of assets)asset.dispose()
+ R.renderLists.dispose()
+ display29=null;active29=0;drag=null;dx=dz=0;keys={}
+}
+function loadRoom29(id){
+ if(active29===id)return
+ clearRoom29()
+ active29=id;display29=add(S,new T.Group(),0,0,0)
+ const tone={1:0x123f48,6:0x402c21,5:0x283e31}[id]
+ box(display29,0,2,5.79,9.92,4,.02,tone)
+ label(display29,0,3.53,5.74,3.9,.39,'NAGI   /   '+names29[id]).rotation.y=Math.PI
+ const links=[1,6,5].filter(k=>k!==id)
+ links.forEach((to,j)=>{
+  const door=add(display29,new T.Group(),j?-3.28:3.28,0,5.69);door.rotation.y=Math.PI
+  box(door,0,1.46,0,1.98,2.92,.12,wood)
+  box(door,0,1.4,.08,1.75,2.8,.07,dark)
+  for(const side of [-1,1])box(door,side*.88,1.42,.14,.025,2.84,.035,gold)
+  box(door,.65,1.13,.21,.055,.52,.1,gold)
+  label(door,0,1.85,.15,1.7,.34,names29[to])
+  label(door,0,1.49,.15,1.22,.24,'入室する  ›','#122228','#ffdb90')
+  const portal=box(door,0,1.48,.28,2,2.96,.01,new T.MeshBasicMaterial({visible:false}))
+  portal.userData.to29=to;hits.push(portal)
+ })
+
 function frameRack(index,x,z,angle,caption){
- const p=add(S,new T.Group(),x,0,z);p.rotation.y=angle;racks[index]=p;p.userData.rack=index
+ const p=add(display29,new T.Group(),x,0,z);p.rotation.y=angle;racks[index]=p;p.userData.rack=index
  let elite=index===2||index>=6
  box(p,0,1.55,0,3.07,3.1,.32,0x0e1818)
  for(let j=0;j<26;j++)box(p,0,.12+j*.11,.18,2.89,.102,.05,elite?0x151216:0x203539)
@@ -2362,12 +2412,13 @@ function packed(p,start,cols,rows){
  exhibit(p,n,x,y,w,h)
  }}
 }
-packed(frameRack(1,-4.48,1.98,1.34,'01    /    SALTWATER     •     海水  60'),0,12,5)
-packed(frameRack(4,-4.48,-1.87,1.34,'03    /    FRESHWATER     •     淡水  40'),60,10,4)
-{
+if(id===1){
+packed(frameRack(1,-4.48,0,Math.PI/2,'01    /    SALTWATER     •     海水  60'),0,12,5)
+packed(frameRack(4,4.48,0,-Math.PI/2,'03    /    FRESHWATER     •     淡水  40'),60,10,4)
+}else if(id===6){
 const brass=light(0xc89a56),glow=light(0xffedbd),ebony=0x131617
 function fixture(id,x,z,angle,heading){
- const p=add(S,new T.Group(),x,0,z);racks[id]=p;p.userData.rack=id;p.rotation.y=angle
+ const p=add(display29,new T.Group(),x,0,z);racks[id]=p;p.userData.rack=id;p.rotation.y=angle
  const timber=tex(1024,512,(a,w,h)=>{
  let g=a.createLinearGradient(0,0,0,h);g.addColorStop(0,'#865337');g.addColorStop(.46,'#573625');g.addColorStop(1,'#2a1a14');a.fillStyle=g;a.fillRect(0,0,w,h)
  for(let i=0;i<2400;i++){a.fillStyle=i%2?'#12060416':'#ffd7920f';a.fillRect(Math.random()*w,Math.random()*h,Math.random()*260,.7)}
@@ -2476,7 +2527,7 @@ function glassCase(p,ids,left,right,cols){
  cyl(p,x,y+.113,.49,.168,.012,hi?brass:ebony)
  cyl(p,x,y+.125,.49,.161,.014,base)
  cyl(p,x,y+.209,.49,.017,.182,brass);box(p,x,y+.298,.49,.15,.022,.07,base)
- let photo=new Image()
+ let photo=new Image();pending29.push(photo)
  photo.onload=()=>{
  const side26=compact?192:640;let canvas=document.createElement('canvas');canvas.width=canvas.height=side26
  let ctx=canvas.getContext('2d'),W=photo.naturalWidth,H=photo.naturalHeight
@@ -2533,10 +2584,10 @@ function glassCase(p,ids,left,right,cols){
  if(cols>1)box(p,mid,1.48,.824,.013,2.34,.016,light(0xd3e3dc))
  for(let s of (cols===1?[1]:[-1,1])){let lock=cols===1?right-.15:mid;box(p,lock+s*.04,1.47,.856,.018,.25,.03,brass);for(let y of [1.36,1.58])box(p,lock+s*.04,y,.841,.017,.017,.055,ebony)}
 }
-let rodsWall=fixture(6,4.48,1.98,-1.34,'RODS     /     ロッド 12本      ·      PREMIUM  4')
+let rodsWall=fixture(6,-4.48,0,Math.PI/2,'RODS     /     ロッド 12本      ·      PREMIUM  4')
 rodBank(rodsWall,[115,122,116,118,100,101,117,102],-1.51,.13,false)
 rodBank(rodsWall,[120,103,119,121],.13,1.51,true)
-const reelWall=fixture(7,4.48,-1.87,-1.34,'REELS     /     リール 12台')
+const reelWall=fixture(7,4.48,0,-Math.PI/2,'REELS     /     リール 12台')
 reelWall.scale.setScalar(.56);reelWall.position.y=.56
 box(reelWall,0,-.5,.28,3.17,1,.75,wood)
 box(reelWall,0,-.925,.3,3.19,.15,.76,ebony)
@@ -2546,7 +2597,7 @@ for(let i=0;i<4;i++){
  box(reelWall,x,-.176,.705,.18,.016,.045,brass)
 }
 glassCase(reelWall,[123,128,130,127,124,126,129,107,104,105,106,125],-1.51,1.51,4)
-let featured=fixture(2,1.72,5.61,Math.PI,'N A G I     /     PRIVATE  SELECTION')
+let featured=fixture(2,0,5.61,Math.PI,'N A G I     /     PRIVATE  SELECTION')
 rodBank(featured,[119,121,103],-1.51,-.09,true)
 const insetCase=add(featured,new T.Group(),.714,.595,.145)
 insetCase.scale.setScalar(.56);insetCase.userData.rack=2
@@ -2556,15 +2607,21 @@ label(featured,.714,2.357,.23,1.18,.14,'S E L E C T    /    REELS','#111717','#e
 box(featured,.714,.515,.399,1.39,.398,.42,wood)
 box(featured,.714,.709,.416,1.415,.022,.464,brass)
 glassCase(insetCase,[123,128,130],-.767,.767,1)
-}
-{
-let p=frameRack(5,-1.72,5.61,Math.PI,'04    /    WEAR    &    BAGS')
+}else{
+let p=frameRack(5,0,5.61,Math.PI,'04    /    WEAR    &    BAGS')
 for(let j=0;j<3;j++)exhibit(p,108+j,(j-1)*.95,1.988,.89,1.08)
 for(let j=0;j<4;j++)exhibit(p,111+j,(j-1.5)*.71,.86,.66,1.02)
 box(p,0,1.414,.35,2.89,.055,.38,wood)
 box(p,0,1.412,.55,2.89,.015,.017,light(0xffde95))
 }
 
+// Include shelf signs and empty gaps, behind the individual product hit areas.
+for(const k of departments[id]){
+ const plane=box(racks[k],0,1.55,.20,3.08,3.08,.01,new T.MeshBasicMaterial({visible:false}))
+ plane.userData.section27=k;hits.push(plane)
+}
+
+}
 const magazineStand=add(S,new T.Group(),-2.22,0,-4.54)
 magazineStand.rotation.y=.225;racks[8]=magazineStand
 const rackInk=0x101d20
@@ -2602,11 +2659,20 @@ let yaw=0,pitch=0,drag,dx=0,dz=0,keys={},last=0,dirty=true
 const pad=$('#pad'),buttons=[...document.querySelectorAll('#focus button')],screen3=R.domElement
 let cameraMode=0
 function go(i){
+ if(page!==0&&shopReady)return
+ if(!i)i=active29||1
+ loadRoom29(roomOf(i)||active29||1)
+ for(const b of buttons){
+  if(b.dataset.room){
+   const selected=+b.dataset.room===active29
+   b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected))
+  }else b.hidden=!!roomOf(+b.dataset.rack)&&roomOf(+b.dataset.rack)!==active29
+ }
  cameraMode=i;lastDoor=null;document.body.classList.toggle("inspect",[2,6,7].includes(i))
  let asp=C.aspect,small=asp<1
  C.fov=small?(i===0?Math.min(120,Math.max(76,Math.atan(.78/asp)*360/Math.PI)):76):61
  C.updateProjectionMatrix()
- buttons.forEach(b=>b.classList.toggle('on',Number(b.dataset?.rack)===i))
+ buttons.forEach(b=>{if(b.dataset.rack)b.classList.toggle('on',Number(b.dataset.rack)===i)})
  if(i===0||i===3){C.position.set(0,1.56,i===3?-3.05:4.03);yaw=0;pitch=i===3?-.045:-.055}
  else{
  let p=racks[i],d=Math.max(small?2.78:3.38,.45+1.57/(asp*Math.tan(C.fov*Math.PI/360)))
@@ -2614,19 +2680,14 @@ function go(i){
  if(i===7)d=Math.max(small?2:innerWidth<=1120?2.46:2.27,.49+.94/(asp*Math.tan(C.fov*Math.PI/360)))
  if([2,6].includes(i))d=Math.max(small?3.45:(innerWidth<=1120?4.3:4.02),.84+1.64/(asp*Math.tan(C.fov*Math.PI/360)))
  yaw=p.rotation.y;pitch=0
- C.position.set(p.position.x+Math.sin(yaw)*d,i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
+ d=Math.min(d,6.9);C.position.set(p.position.x+Math.sin(yaw)*d,i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
  }
  dirty=true
 }
 viewShop=go;
-// Include shelf signs and empty gaps, behind the individual product hit areas.
-for(const k of [1,4,6,7,2,5]){
- const plane=box(racks[k],0,1.55,.20,3.08,3.08,.01,new T.MeshBasicMaterial({visible:false}))
- plane.userData.section27=k;hits.push(plane)
-}
 screen3.onpointerdown=e=>{screen3.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
 screen3.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.005;pitch=Math.max(-1,Math.min(1,drag[3]+(e.clientY-drag[1])*.005));dirty=true}
-screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m){let {n,section27}=m.object.userData;if(section27)list27(section27);else list27(category27(n),n)}}drag=null}
+screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m?.object.userData.to29){drag=null;go(m.object.userData.to29);return}if(m){let {n,section27}=m.object.userData;if(section27)list27(section27);else list27(category27(n),n)}}drag=null}
 screen3.onpointercancel=()=>drag=null
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
 pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;let r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.max(r.width*.28,Math.hypot(x,y));dx=x/d;dz=y/d;$('i').style.transform='translate('+dx*25+'px,'+dz*25+'px)'}
@@ -2645,7 +2706,7 @@ function ok(x,z){
  if(Math.abs(x+2.22)<.52&&Math.abs(z+4.50)<.46)return false
  if(z>4.22||z< -7.16||Math.abs(x)>4.61)return false
  if(z< -4.87&&(Math.abs(x)>1.04||slide<.86&&C.position.z>=-4.87))return false
- for(let i of [1,2,4,5,6,7]){
+ for(let i of departments[active29]){
  let rack=racks[i],a=rack.rotation.y,u=x-rack.position.x,v=z-rack.position.z
  if(i===7){
  if(Math.abs(u*Math.cos(a)-v*Math.sin(a))<1.12&&Math.abs(u*Math.sin(a)+v*Math.cos(a)-.17)<.53)return false
@@ -2680,7 +2741,7 @@ if(!page&&!document.hidden&&!dialog.open){
  }
 }
 requestAnimationFrame(draw)}
-onresize=()=>{resize();go(cameraMode);dirty=true};draw(0);shopReady=true
+onresize=()=>{resize();if(!page)go(cameraMode);dirty=true};draw(0);shopReady=true
 }
 let resize26
 window.addEventListener('resize',()=>{clearTimeout(resize26);resize26=setTimeout(()=>{if(page===2)surface();else if(page===3)sizeBays()},compact?150:30)})
@@ -2690,7 +2751,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=27'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=29'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
