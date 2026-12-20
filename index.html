@@ -267,6 +267,26 @@ body.island33 #tip{display:none}
 #info .entry27.chosen27 img{grid-column:1/-1;height:clamp(142px,25dvh,255px)}
 #exhibits .sample32 b{font-size:15cqw;line-height:1.35}
 #exhibits .feature32 b,#exhibits .feature32 span{font-size:5.3cqw;line-height:1.8}
+</style><style>
+#info .learn37{font-size:15px;line-height:1.65;color:#173435;text-align:left;overflow-wrap:anywhere}
+#info .learn37 h2{font-size:22px;margin:6px 0 12px;line-height:1.4}
+#info .learn37 p{margin:6px 0 12px;font-size:15px;line-height:1.6}
+#info .learn37 small{color:#47615e;font-size:13px;display:block}
+.learn37 article{background:#e6f0ea;padding:14px;border-radius:14px;margin:12px 0}
+#info .learn37 button{margin:5px 0;width:100%;padding:12px;font-size:15px;line-height:1.45;border-radius:10px;background:#d9e7e3;color:#143938;white-space:normal}
+#info .learn37 button.cta{background:#07695c;color:white}
+#info .learn37 details{border-top:1px solid #a9bfb7;padding:12px 0}
+.learn37 summary{font-weight:750;cursor:pointer;color:#11594c}
+.pick37{display:flex;align-items:center;gap:12px;margin:10px 0}
+#info .pick37 img{width:34%;height:76px;object-fit:contain;background:white;border-radius:8px}
+.water37,.line37,.demo37{border-radius:10px;overflow:hidden;margin:10px 0;font-size:13px;font-weight:700}
+.water37{background:linear-gradient(#16777e,#102d43);color:white}
+.water37 div{padding:9px;border-bottom:1px dashed #ffffff66}
+.line37{padding:8px 0;color:#072635;text-align:center;background:linear-gradient(90deg,#9bd6ff 30%,#93e3bc 30% 68%,#ffa289 68%)}
+.demo37{padding:24px 16px;background:linear-gradient(#328991,#092a3a);text-align:center}
+#info .demo37 #try37{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:#142e32;background:#ffda90;min-height:64px;font-size:19px}
+#info #try37:active{background:#8ef4ce}
+#guide{overflow-wrap:anywhere}
 </style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
@@ -652,7 +672,7 @@ function refreshTime(){
  }
  requestWeather(field,pond)
 }
-function castLabel(){return field.live&&field.air===null&&!field.failed?'気象取得中…':fieldPool(lure).length?'長押しで投げる':'条件を見直す'}
+function castLabel(){return field.live&&field.air===null&&!field.failed?'気象取得中…':fieldPool(lure).length?'投げる':'条件を見直す'}
 function syncField(f,b){return liveAt(f,b)}
 setInterval(()=>{if(!document.hidden)refreshTime()},5000)
 window.addEventListener('focus',()=>refreshTime())
@@ -1315,11 +1335,11 @@ function advice25(n){
  return '<section class="advice25"><strong>'+heading+'</strong><p>'+why+'</p><p>'+how+'</p><div>'+check+'</div></section>'
 }
 function first25(){
- pop('<h2>初めての道具選び</h2><p>最初の一匹は手持ちの道具で狙えます。買い足す必要はありません。</p><h3>① 釣り場に合う疑似餌を選ぶ</h3><p>魚に餌だと思わせて食いつかせるのがルアーです。海と淡水で使い分けます。</p>'+[0,61].map(n=>btn((n?'淡水':'海')+'用　'+items[n][0]+'を見る','show('+n+')')).join('')+'<h3>② 竿とリールを組む</h3><p>ロッドは釣り竿、リールは糸を巻く道具です。最初はどちらもスピニング式。竿に合う重さのルアーなら、狙った場所に投げやすくなります。</p>'+btn('最初の竿を見る','show(100)')+btn('最初のリールを見る','show(104)')+'<h3>③ 一匹釣ってみる</h3><p>波紋をタップし、投げるボタンを短く押します。着水したら巻き、「コツッ」ときたら指を離します。「合わせる！」が出たら押し直して、針を魚の口に掛けます。</p>'+btn('釣り場を選ぶ','plan()','cta'))
+ pop('<h2>初めての道具選び</h2>'+btn('手持ちからおすすめを選ぶ','coach37()','cta')+btn('投げ方を練習する','practice37(0)')+'<p>最初の一匹は手持ちの道具で狙えます。買い足す必要はありません。</p><h3>① 釣り場に合う疑似餌を選ぶ</h3><p>魚に餌だと思わせて食いつかせるのがルアーです。海と淡水で使い分けます。</p>'+[0,61].map(n=>btn((n?'淡水':'海')+'用　'+items[n][0]+'を見る','show('+n+')')).join('')+'<h3>② 竿とリールを組む</h3><p>ロッドは釣り竿、リールは糸を巻く道具です。最初はどちらもスピニング式。竿に合う重さのルアーなら、狙った場所に投げやすくなります。</p>'+btn('最初の竿を見る','show(100)')+btn('最初のリールを見る','show(104)')+'<h3>③ 一匹釣ってみる</h3><p>波紋をタップし、投げるボタンを短く押します。着水したら巻き、「コツッ」ときたら指を離します。「合わせる！」が出たら押し直して、針を魚の口に掛けます。</p>'+btn('釣り場を選ぶ','plan()','cta'))
 }
 
 function explain25(n){
- return advice25(n)+'<details class="tech25"><summary>詳しい性能と比較を見る</summary>'+(isRod(n)||isReel(n)?'<p>感度が高いほど、魚が食いついた後にボタンを押せる時間が長くなります。ドラグは強い引きに合わせて糸を送り出す仕組みです。張りの安定が高いと糸の張りが急に変わりにくくなります。</p>':'')+perf(n)+'</details>'
+ return advice25(n)+(n<100?'<section class=learn37>'+basics37()+'</section>':'')+'<details class="tech25"><summary>詳しい性能と比較を見る</summary>'+(isRod(n)||isReel(n)?'<p>感度が高いほど、魚が食いついた後にボタンを押せる時間が長くなります。ドラグは強い引きに合わせて糸を送り出す仕組みです。張りの安定が高いと糸の張りが急に変わりにくくなります。</p>':'')+perf(n)+'</details>'
 }
 function perf(n){
  if(n<100){let b=+(n>=60),f=siteFor(b);return compare(n,b,f)+'ゲーム内の動き　'+swimType(n)[0]+'<br>対応魚　'+targets(n).map(i=>fishes[i][0]).join('・')+'<br>'+report(f,b)+'<br>'+odds(n,f)}
@@ -1412,7 +1432,7 @@ function showcase18(z){
 function lake(){
  keep(lure);field=safeSpot(field,pond)
  field=liveAt(field,pond);requestWeather(field,pond)
- app.innerHTML='<div class="wrap trip">'+head('FISHING FIELD',siteName(field,pond),'<button type=button aria-pressed="'+soundOn+'" onclick="soundSwitch(this)">効果音 '+(soundOn?'ON':'OFF')+'</button>'+btn('装備変更','bag()'))+'<div id=nowField>'+fieldStatus()+'</div>'+wallet()+pane+'<div id=guide aria-live=polite></div><div class=reelbar><button id=side onclick="sideAction()">遊び方</button><button class="cta play" id=play>投げる</button><button id=cut onclick="lose(&quot;回収しました。次の一投を狙おう&quot;)">回収</button></div><div class=baseline>ルアーの基本比率　／　深さと誘い方で変動</div><div class=chances>'+odds(lure)+'</div>'+'<div class=kit><b>'+items[lure][0]+'</b><br>'+simple25(lure)+' ・ '+['押し続けて巻く','巻いて、ときどき離す','時々「誘う」を押す'][models[lure][4]]+'<br>'+modelLabel(lure)+'　／　目安 <span id=metres>'+reach(lure,field,pond)+'</span> m'+(models[lure][1]>rodSpec[rod][3]?'<br>重量上限超過・ゲーム用貸出竿で距離短縮':'')+'</div><div id=equipment>'+kit()+'</div>'+btn('ウェア・収納','wardrobeView()')+gearstrip([lure,rod,reel])+challenge()+'<div class=note>短押しで距離アシスト。長押しで波紋に正確に投げると +25 C。素早い合わせで +15 C。<br>初発見 +100 C　自己ベスト更新 +50 C　連続成功 最大 +50 C</div></div>'
+ app.innerHTML='<div class="wrap trip">'+head('FISHING FIELD',siteName(field,pond),'<button type=button aria-pressed="'+soundOn+'" onclick="soundSwitch(this)">効果音 '+(soundOn?'ON':'OFF')+'</button>'+btn('装備変更','bag()'))+'<div id=nowField>'+fieldStatus()+'</div>'+wallet()+pane+'<div id=guide aria-live=polite></div><div class=reelbar><button id=side onclick="sideAction()">遊び方</button><button class="cta play" id=play>投げる</button><button id=cut onclick="if(phase===&quot;idle&quot;){coach37();return}lose(&quot;回収しました。次の一投を狙おう&quot;)">回収</button></div><div class=baseline>魚の内訳の目安（一投の成功率ではありません）</div><div class=chances>'+odds(lure)+'</div>'+'<div class=kit><b>'+items[lure][0]+'</b><br>'+simple25(lure)+' ・ '+['押し続けて巻く','巻いて、ときどき離す','時々「誘う」を押す'][models[lure][4]]+'<br>'+modelLabel(lure)+'　／　目安 <span id=metres>'+reach(lure,field,pond)+'</span> m'+(models[lure][1]>rodSpec[rod][3]?'<br>重量上限超過・ゲーム用貸出竿で距離短縮':'')+'</div><div id=equipment>'+kit()+'</div>'+btn('ウェア・収納','wardrobeView()')+gearstrip([lure,rod,reel])+challenge()+'<div class=note>短押しで距離アシスト。長押しで波紋に正確に投げると +25 C。素早い合わせで +15 C。<br>初発見 +100 C　自己ベスト更新 +50 C　連続成功 最大 +50 C</div></div>'
  surface();rigSetup();bindRod();ready();waves(performance.now())
 }
 // Normalized depth, preferred retrieve: steady / pause / twitch.
@@ -1444,7 +1464,7 @@ function rigSetup(){
  let max=reach(lure,field,pond)
  let wind=(Math.random()-.5)*(pond?5:9),flow=(pond&&field.z!==1?.019:.009)*(Math.random()<.5?-1:1)
  let hot=.22+Math.random()*.47,range=bound((.52+Math.random()*.28)*(pond?(field.z===3?22:field.z===2?37:49):field.z===3?68:49)/max,.36,.97)
- rig={wind,flow,hot,range,aim:.45,dest:.65,max,depthMax:pond?[0,6,3,1.6][field.z]:[0,5,8,16][field.z],held:false,age:0,drag:1,elapsed:0}
+ rig={wind,flow,hot,range,aim:.45,dest:.65,max,depthMax:depth37(pond,field.z),held:false,age:0,drag:1,elapsed:0}
  let metres=$('#metres');if(metres)metres.textContent=max;activePointer=null;lastFrame=performance.now()
 }
 function stage(mode,msg,label){
@@ -1452,14 +1472,89 @@ function stage(mode,msg,label){
  $('#tag').textContent=field.m+'月 '+hours[field.h]+'・'+skyOf(field,pond)
  $('#side').textContent=mode==='fight'?'ドラグ '+['弱','中','強'][rig.drag]:mode==='retrieve'?'誘う':mode==='idle'?'遊び方':'—'
  $('#side').disabled=!['fight','retrieve','idle'].includes(mode)
- $('#cut').disabled=mode==='idle';$('#play').disabled=mode==='flight'||mode==='nibble'
+ $('#cut').textContent=mode==='idle'?'ルアー選び':'回収';$('#play').disabled=mode==='flight'||mode==='nibble'
 }
 function ready(msg){
- rig.held=false;stage('idle',msg||'水面をタップして狙い、長押しして金色で離す',castLabel())
+ rig.held=false;stage('idle',msg||(!fieldPool(lure).length?'対象魚なし。右の「ルアー選び」を開こう':!log.length?'初めてなら「遊び方」で練習。迷ったら「ルアー選び」':'「魚影」の波紋をタップ → 中央を短く押す'),castLabel())
 }
 function lose(msg){streak=0;rigSetup();ready(msg)}
+function depth37(b,z){return b?[0,6,3,1.6][z]:[0,5,8,16][z]}
+function lesson37(n,f){
+ const [,,kind,v,m,d]=models[n],k=swimType(n)[1],max=depth37(+(n>=60),f.z)
+ const [,,lo,hi]=rodSpec[rod],g=models[n][1]
+ const fit=g>hi?.42:g<lo?.78:1
+ return fieldPool(n,f).map(({id,p})=>{
+  const [z,a]=feeding[id],goal=z*max
+  const limit=k===0?0:k===3?max:Math.min(v,max)
+  const gap=Math.max(0,goal-limit)/max
+  const style=k===0&&z>.3?2:a
+  const score=fit*p*(style===m?1.32:.9)*(style===a?1.65:.72)*(.13+(k===0&&style===2?Math.max(.68,Math.exp(-7*gap*gap)):Math.exp(-7*gap*gap)))*(style===0?1.18:1)
+  const wait=k===3&&(!d||goal>d)?Math.min(8,goal/v):0
+  const action=['押し続けて巻く','巻いて時々1秒離す','2秒巻いて左の「誘う」を押す'][style]
+  const start=wait>=.5?'約'+(+wait.toFixed(1))+'秒沈めて':'着水したら'
+  return {n,id,score,goal,limit,action,start,wait,style,z,kind,max}
+ }).sort((a,b)=>b.score-a.score)
+}
+function choices37(f,b){
+ return [...stock].filter(n=>n<100&&+(n>=60)===b).map(n=>lesson37(n,f)[0]).filter(Boolean).sort((a,b)=>b.score-a.score)
+}
+function method37(o){
+ const {n,start,action,limit,goal,max,style,wait}=o,k=swimType(n)[1],d=models[n][5]
+ const line=k===0?'水面に浮いたままです。':k===3?(d?'巻くと約'+Math.min(d,max)+' mに近づき、離すと沈みます。':'離すと沈み、巻くと浮き上がります。'):'巻くと約'+(+limit.toFixed(2))+' mまで潜り、離すと'+(k===2?'その深さにとどまります。':'浮きます。')
+ return line+'<br><b>'+start+'、'+action+'。</b>'+(goal>limit+.12?' 魚の好む深さより浅いので、波紋の近くで動かして気づかせましょう。':wait>=.5?' 水深の数字を見ながら、浅くなったらまた指を離しましょう。':'')
+}
+function basics37(){
+ return '<details><summary>ルアーは何を見て選ぶ？</summary><p>ルアーは小魚や虫に似せた作り物のエサ。糸を巻いて動かすと、魚が追いかけてきます。</p><b>① どこで何を狙うか</b><p>海と川・湖では道具が違います。場所や季節、水温が変わると狙える魚も変わります。まずは「手持ちのおすすめ」で魚の名前を確認しましょう。</p><b>② 魚がいる深さまで届くか</b><div class="water37"><div>表層　水面を探るなら浮くタイプ</div><div>中層　巻いて潜り、止めると漂うタイプ</div><div>底層　金属のジグなど、沈むタイプ</div></div><p>例として水深5 mの場所で、底近くの4 mにいる魚を狙うなら、毎秒1 m沈むルアーを約4秒待ってから巻き始めます。水面に浮くタイプは待っても沈みません。</p><b>③ 竿で投げやすい重さか</b><p>ロッドは竿、リールは糸を巻く道具。今の竿の目安は'+rodSpec[rod][2]+'〜'+rodSpec[rod][3]+' gです。商品名の数字より、重さ（g）と泳ぐ深さ（m）を見ましょう。高価なものから揃える必要はありません。</p></details><details><summary>巻き方を変えるとどうなる？</summary><p><b>ただ巻き</b>　中央のボタンを長押し。一定の速さで泳がせます。</p><p><b>ストップ</b>　2秒巻いて1秒離すのを繰り返します。止めた瞬間に食いつく魚もいます。</p><p><b>軽い誘い</b>　少し巻き、左の「誘う」を押します。逃げる小魚のようにルアーが跳ね上がります。</p></details>'
+}
+function coach37(){
+ const f=siteFor(pond),list=choices37(f,pond),o=list[0]
+ let html='<section class="learn37"><small>はじめての釣り　／　道具編</small><h2>どのルアーを使う？</h2><small>'+report(f,pond)+'</small>'
+ if(o){
+  const {n,id,z,goal}=o
+  html+='<article><strong>手持ちのおすすめ　<br>'+fishes[id][0]+'狙い</strong><div class="pick37">'+pic(n)+'<b>'+items[n][0]+'<br>'+models[n][1]+' g ・ '+(n===lure?'装備中':'所持済み')+'</b></div>この魚は'+band(z)+'（水面から約'+goal.toFixed(1)+' m）を好みます。'+method37(o)+'<p>'+match25(models[n][1],rod)+'</p>'+btn('このルアーで魚影を狙う','aim37('+n+')','cta')+'<small>風に合わせて狙いを調整します。次は「投げる」をタップ。</small></article>'
+  if(list.length>1)html+='<details><summary>ほかの手持ちと比べる</summary>'+list.slice(1).map(x=>'<p><b>'+items[x.n][0]+'　'+models[x.n][1]+' g</b><br>'+fishes[x.id][0]+'・'+band(x.z)+'向き。'+method37(x)+'</p>'+btn('これで狙う','aim37('+x.n+')')).join('')+'</details>'
+ }else html+='<article>今の条件では手持ちのルアーで狙える魚がいません。場所を変えてみましょう。'+btn('手持ちで釣れる場所を探す','draft={...field,b:pond};rescue()','cta')+'</article>'
+ pop(html+basics37()+btn('投げ方から練習する','practice37(0)')+btn('釣り場を選ぶ','plan()')+'</section>')
+}
+function aim37(n){
+ if(!owns(n)||!fieldPool(n,siteFor(pond)).length)return coach37()
+ equip(n)
+ rig.dest=rig.range;rig.aim=bound(rig.hot-rig.wind*.017*rig.range,.05,.95)
+ $('#guide').textContent='魚影に照準を合わせました。中央を短くタップ！'
+}
 function instructions(){
- pop('<h2>一投の流れ</h2><p><b>1　魚の居場所を探す</b><br>水面の波紋が小魚の群れ。風上に少しずらしてタップ。長押しし、金色で離すと狙った距離へ。短いタップなら距離を自動調整します。</p><p><b>2　泳がせる</b><br>押すと巻き、離すと止まります。水面に浮くタイプや沈むタイプがあります。「誘う」で竿先を動かします。食い気がある層やアクションは魚ごとに違います。</p><p><b>3　合わせる</b><br>「コツッ…」は前アタリ。いったん指を離し、「合わせる！」で押し直します。</p><p><b>4　寄せる</b><br>魚が走ったら離し、落ち着いたら長押し。張りすぎると糸が切れ、緩むと針が外れます。ドラグを弱めると切れにくい分、糸が出やすくなります。</p><p><b>5　取り込む</b><br>足元まで来たら指を離し「タモですくう」をタップ。</p><small>風・流れ・水深はゲーム内の設定です。PCはスペースキーでも投げる・巻く・合わせる操作ができます。</small>'+btn('釣りに戻る','dialog.close()','cta'))
+ pop('<section class="learn37"><small>はじめての釣り　／　操作編</small><h2>最初の一匹を釣ろう</h2>'+btn('練習する　投げてからすくうまで','practice37(0)','cta')+btn('今の釣り場でルアーを選ぶ','coach37()')+'<article><b>1　魚を探す</b><p>「魚影」の下の白い波紋をタップ。金色の照準が動いたら「投げる」を短く押します。距離は自動です。</p><b>2　エサを動かす</b><p>中央を長押しすると、糸が巻かれてルアーが泳ぎます。着水後の案内を見て、巻き方を変えてみましょう。</p><b>3　魚に針を掛ける</b><p>「コツッ」は魚がつついた合図。指を離して待ち、「合わせる！」が出た瞬間に中央を押し直します。</p><b>4　糸を切らずに引き寄せる</b><div class="line37">青・巻く　　 緑・保つ　　 赤・離す</div><p>魚が走ったら離し、落ち着いたら長押し。下のゲージが緑に収まるよう調整します。足元まで来たら指を離し、4秒以内に「タモですくう」で網に入れます。</p></article>'+basics37()+'<details><summary>逃げられたらどうする？</summary><p>反応がない → 波紋の近くへ投げ、次は巻く途中で1秒止めてみましょう。魚の％は魚種の基本比率で、一投で釣れる確率とは違います。</p><p>糸が切れる → 魚が走る間は離します。左のドラグ（強く引かれると糸を出す仕組み）を「弱」にすると切れにくくなります。最初は「中」で十分です。</p><p>針が外れる → 青に入りそうなら短く巻きます。魚が走っていても、糸の緩みに注意しましょう。</p></details><details><summary>慣れたら遠くまで投げたい</summary><p>風向きの矢印と反対側に少しずらして狙い、中央を長押し。飛距離の白い線が金色に重なったら離します。PCではスペースキーでも操作できます。</p></details>'+btn('釣りに戻る','dialog.close()')+'</section>')
+}
+function practice37(i){
+ const steps=[
+ ['白い波紋をタップ','水面に広がる輪が魚のいる目印です。','◎　魚影'],
+ ['狙いが決まった！','短くタップすると、狙った距離に合わせて投げられます。','投げる'],
+ ['ルアーが水に落ちました','下のボタンを押し続けて糸を巻きます。「コツッ」が出たら指を離しましょう。','長押しで巻く'],
+ ['コツッ…　まだ待つ','次に「合わせる！」が出たら、もう一度押して針を掛けます。','まだ待つ…'],
+ ['針が掛かった！','魚が落ち着いている間に長押し。魚が走りだしたらすぐに離します。','長押しで巻く'],
+ ['足元まで来ました','タモは魚をすくう網です。本番では4秒以内に押しましょう。','タモですくう'],
+ ['練習成功！','本番も「コツッ」で離し、「合わせる！」で押し直しましょう。','手持ちのルアーを選ぶ']]
+ const [title,hint,label]=steps[i]
+ pop('<section class="learn37"><small>操作練習　'+Math.min(i+1,6)+' / 6　・　体力消費、報酬、記録なし</small><h2 id="say37" aria-live="polite">'+title+'</h2><p>'+hint+'</p><div class="demo37">'+(i===4?'<div class="line37">青　　 緑　　 赤</div>':'')+'<button id="try37" class="cta">'+label+'</button></div><p id="help37">練習では時間切れになりません。</p>'+btn('遊び方へ','instructions()')+'</section>')
+ const b=$('#try37'),say=$('#say37'),help=$('#help37')
+ if(i===3){b.disabled=true;setTimeout(()=>{if(!b.isConnected)return;b.disabled=false;b.textContent='合わせる！';say.textContent='グッ！　今、押し直そう'},950)}
+ if(i!==2&&i!==4){b.onclick=()=>i===6?coach37():practice37(i+1);return}
+ let timer=null,ok=false
+ function start(){
+  if(timer!==null)return
+  say.textContent='巻いています…';help.textContent='そのまま押し続けてください'
+  timer=setTimeout(()=>{ok=true;say.textContent=i===2?'コツッ…　指を離す！':'魚が走った！　指を離す！';b.textContent='離す！';help.textContent='今、ボタンから指を離します'},900)
+ }
+ function end(){
+  if(timer===null)return
+  clearTimeout(timer);timer=null
+  if(ok)return practice37(i+1)
+  say.textContent=title;help.textContent='もう少し長く、合図が出るまで押してみよう'
+ }
+ b.onpointerdown=e=>{if(e.isPrimary){b.setPointerCapture(e.pointerId);start()}}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(e.isPrimary)end()}
+ b.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();start()}}
+ b.onkeyup=e=>{if([' ','Enter'].includes(e.key))end()}
 }
 function sideAction(){
  let r=rig
@@ -1506,7 +1601,7 @@ function bindRod(){
  let rect=e.currentTarget.getBoundingClientRect()
  rig.aim=bound((e.clientX-rect.left)/rect.width,.05,.95)
  rig.dest=bound((.855-(e.clientY-rect.top)/rect.height)/.335,.26,.98)
- $('#guide').textContent='目標 '+Math.round(rig.dest*rig.max)+' m　｜　長押しして金色で離す'
+ $('#guide').textContent='目標 '+Math.round(rig.dest*rig.max)+' m　｜　中央を短く押すと距離は自動です'
  }
 }
 window.addEventListener('keydown',e=>{
@@ -1538,8 +1633,8 @@ function fishingTick(dt){
  let r=rig;r.age+=dt
  if(phase==='charge')r.power=.5-.5*Math.cos(r.age*2.35)
  if(phase==='flight'&&r.age>.68){
- let pref=[0,models[lure][4]]
- stage('retrieve',swimType(lure)[0]+'　｜　'+(styles[pref[1]]),'長押しで巻く')
+ const tip=lesson37(lure,castSite)[0]
+ stage('retrieve',tip?fishes[tip.id][0]+'狙い　'+(tip.wait>=.5?tip.start+'、':'')+tip.action:swimType(lure)[0],'長押しで巻く')
  }else if(phase==='retrieve'){
  r.pause=r.held||r.jerk>0?0:r.pause+dt;r.jerk=Math.max(0,r.jerk-dt)
  r.distance-=dt*(r.held?r.max*(.087*reelSpec[reel][2]):.06)
@@ -1593,7 +1688,7 @@ function dial(a,t){
  else if(duel){a.fillStyle='#57a9ef';a.fillRect(left,y,w*.16,9);a.fillStyle='#58c7a1';a.fillRect(left+w*.16,y,w*.63,9);a.fillStyle='#f36e53';a.fillRect(left+w*.79,y,w*.21,9)}
  else{a.fillStyle='#86dcd9';a.fillRect(left,y,w*r.depth,9)}
  a.fillStyle='white';a.fillRect(left+w*val-2,y-4,4,17)
- a.fillText(hold?'飛距離 '+Math.round(r.power*r.max)+' m　／　目標 '+Math.round(r.dest*r.max)+' m':duel?'残り '+r.distance.toFixed(1)+' m　　糸の張り '+Math.round(val*100)+'%　　魚の体力 '+Math.ceil(r.vigor*100)+'%':r.distance.toFixed(1)+' m　｜　'+band(r.depth)+' '+(r.depth*r.depthMax).toFixed(1)+' m　｜　'+(r.jerk>0?'誘い':r.held?'巻き取り':'沈下中'),center,H-34)
+ a.fillText(hold?'飛距離 '+Math.round(r.power*r.max)+' m　／　目標 '+Math.round(r.dest*r.max)+' m':duel?'残り '+r.distance.toFixed(1)+' m　　糸の張り '+Math.round(val*100)+'%　　魚の体力 '+Math.ceil(r.vigor*100)+'%':r.distance.toFixed(1)+' m　｜　'+band(r.depth)+' '+(r.depth*r.depthMax).toFixed(1)+' m　｜　'+(r.jerk>0?'誘い':r.held?'巻き取り':['水面','浮上・水面','漂い','沈下・底'][swimType(lure)[1]]),center,H-34)
  }
  if(phase==='nibble')label(center,H*.36,'コツッ…')
  if(phase==='net')label(center,H*.47,'取り込み　'+Math.ceil(4-r.age)+' 秒')
@@ -3164,7 +3259,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=36'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=37'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
