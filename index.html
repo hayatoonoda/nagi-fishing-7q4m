@@ -253,6 +253,23 @@ body #focus button[data-rack].on{background:#294746;color:#ffe3ab}
 body #focus button[hidden]{display:none}
 @media(max-width:360px){body #focus button[data-rack]{padding:6px 2px;font-size:12px}}
 @media(max-height:520px){body #focus{width:96vw;flex-wrap:nowrap}body #rooms29{width:44%}body #rooms29 button,body #focus button[data-rack]{font-size:12px;padding:6px 2px}body #rooms29{width:51%}}
+#exhibits .case32{height:100%;overflow:hidden;position:relative;color:#192b2e;background:radial-gradient(ellipse at 52% 8%,#fffef6,#eee9d9 67%,#c7b79e);box-shadow:inset 0 0 4cqw #4f2b1844}
+#exhibits .case32 img{position:absolute;object-fit:contain;mix-blend-mode:multiply;inset:0;margin:auto;width:94%;height:86%}
+#exhibits .case32 b,#exhibits .case32 span{position:absolute;display:block;left:0;right:0;white-space:nowrap;text-align:center;letter-spacing:.025em}
+#exhibits .sample32{border-top:3cqw solid var(--depth)}
+#exhibits .sample32 img{height:78%;width:96%;top:-12%}
+#exhibits .sample32 b{bottom:0;background:#142a2d;color:#ffedc5;font:700 10cqw/1.65 system-ui}
+#exhibits .feature32 span{top:0;color:white;background:var(--depth);font:750 5cqw/1.85 system-ui}
+#exhibits .feature32 img{width:90%;height:62%}
+#exhibits .feature32 b{bottom:0;background:#102529;color:#f3d59c;font:700 4.7cqw/1.95 system-ui}
+#exhibits .outfit32{background:radial-gradient(ellipse at 50% 10%,#fffef4,#efebe1 65%,#cabca6);box-shadow:inset 0 0 7cqw #53321733}
+#exhibits .outfit32 span{top:0;font:750 8cqw/2.55 system-ui;color:#fff6df;letter-spacing:.08em;background:var(--depth)}
+#exhibits .outfit32 b{bottom:0;font:750 6.6cqw/1.7 system-ui;background:#182a29;color:white;padding:3cqw 0}
+#exhibits .outfit32 em{display:block;font:700 7cqw/1.65 system-ui;color:#f5ca84}
+#exhibits .outfit32 img{width:96%;height:66%;top:-7%}
+#exhibits .hanging32 img{width:98%;height:66%;top:0}
+#exhibits .hanging32 b{font-size:7.3cqw}
+#exhibits .hanger32{position:absolute;left:15%;right:15%;top:13%;height:14%;background:linear-gradient(90deg,#754024,#d69c59,#814627);clip-path:polygon(48% 0,52% 0,52% 25%,100% 82%,98% 100%,50% 42%,2% 100%,0 82%,48% 25%)}
 </style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
@@ -1586,9 +1603,16 @@ function challenge(){
 
 function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+btn('初めての道具選び　／　手持ちで一匹釣る','first25()','help25')+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド12本（新入荷8本）・リール12台（新入荷8台）　／　購入した道具で初めて釣ると各 +80 C。ベイトは入門セットから。','気温と天気で着替えよう。バッグとポーチで即時交換枠を最大7枠に拡張。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div id=pager26 style="text-align:center;padding:10px"></div><div class=note>メガバス公式の商品写真115点を収録。写真の拡大もオフラインで楽しめます。公式ページを開くには通信が必要です。</div></div>';shelves('');app.scrollTop=0}
 function luxury(n){return price(n)>=(n<100?350:900)}
-function cabinet(n){
- let high=luxury(n),pole=false
- return '<div class="cabinet '+(high?'elite ':'')+(pole?'pole':'')+'">'+(n>=115?'<span class=arrival>NEW</span>':'')+(high?'<span class=crest>◆ SELECT ◆</span>':'')+pic(n,compact)+'<i class=pedestal></i><span class=plaque>'+items[n][0]+'<b>'+(initial.includes(n)?'STARTER':money(price(n)))+'</b></span></div>'
+function showcase32(n,featured){
+ const [name]=items[n]
+ if(n<100){
+  const [,grams,,depth]=models[n],tone=depth===0?'#117975':depth<=1?'#196589':depth<=2.5?'#34538a':'#483f70'
+  const band=depth===0?'水面':depth<=1?'浅い層':depth<=2.5?'中層':'深い層'
+  return '<div class="case32 '+(featured?'feature32':'sample32')+'" style="--depth:'+tone+'">'+(featured?'<span>'+band+'　/　'+depth+' m</span>':'')+pic(n,compact)+'<b>'+(featured?name+'　'+grams+' g':(depth===0?'水面':depth+' m'))+'</b></div>'
+ }
+ const [use,tone]=[['雨の日','#1c605e'],['寒さ対策  /  12℃未満','#30465c'],['暑さ対策  /  25℃以上','#994322'],['日差し対策','#754330'],['交換枠 ＋3','#425640'],['交換枠 ＋1','#425640'],['交換枠 ＋2','#425640']][n-108]
+ const title=name.replace(/^megabass /i,'').replace('MOBILE POUCH II','MOBILE POUCH Ⅱ')
+ return '<div class="case32 outfit32 '+(n<111?'hanging32':'')+'" style="--depth:'+tone+'"><span>'+use+'</span>'+(n<111?'<div class="hanger32"></div>':'')+pic(n,compact)+'<b>'+title+'<em>'+money(price(n))+'</em></b></div>'
 }
 function packet(n,lazy=false){
 let [name,c]=items[n]
@@ -2351,20 +2375,20 @@ box(S,0,.009,1.2,2.38,.01,5.2,dark);for(let x of [-1.12,1.12])box(S,x,.018,1.2,.
 label(S,0,.022,.36,1.98,.52,'N  A  G  I').rotation.x=-Math.PI/2
 function hit(p,x,y,z,w,h,n){let m=box(p,x,y,z,w,h,.012,new T.MeshBasicMaterial({visible:false}));m.userData.n=n;hits.push(m)}
 const plates=[]
-function exhibit(p,n,x,y,w,h){
-let el=document.createElement('div'),width=n<100?224:448,height=width*h/w
+function exhibit(p,n,x,y,w,h,featured=false){
+let el=document.createElement('div'),width=featured?448:n<100?146:400,height=width*h/w
 el.className='plate';el.style.width=width+'px';el.style.height=height+'px';el.style.fontSize=(n<4?54:28)+'px'
 el.dataset.item=n
 if(isRod(n)||isReel(n))el.className+=' tackle'
 $('#exhibits').appendChild(el)
 let local=new T.Matrix4().makeScale(w/width,-h/height,1);local.setPosition(x-w/2,y+h/2,.39)
-plates.push({n,p,el,local,w,h,x,y,width})
+plates.push({n,p,el,local,w,h,x,y,width,featured})
 box(p,x,y,.345,w+.012,h+.012,.068,luxury(n)?0xce9b52:0x282e2e);hit(p,x,y,.39,w,h,n)
 }
 function alignPhotos(){
 let f=innerWidth/2,g=innerHeight/2,screen=new T.Matrix4().set(f,0,0,f,0,-g,0,g,0,0,0,0,0,0,0,1)
 let view=screen.multiply(C.projectionMatrix).multiply(C.matrixWorldInverse)
-for(let {el,p,local,w,h,x,y,width} of plates){
+for(let {el,p,local,w,h,x,y,width,featured} of plates){
 let eye=p.worldToLocal(C.position.clone()),m=view.clone().multiply(p.matrixWorld).multiply(local),e=m.elements
 e[10]=1;let z=e[15],end=z+e[3]*width,dy=e[7]*width*h/w
 let hide=eye.z<.4||Math.min(z,end,z+dy,end+dy)<.025
@@ -2374,7 +2398,7 @@ if(!hide){
 }
 if(hide){if(el.style.display!=='none')el.style.display='none';continue}
 el.style.display='grid'
-if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=n<100?packet(n,compact):cabinet(n)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
+if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=showcase32(n,featured)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
 }}
 // World X grows to the right when facing the sea. Each room uses local coordinates.
 const plan30=[6,1,5],span30=10.2,passage30=3.12
@@ -2433,41 +2457,48 @@ function loadRoom29(id){
   portal.userData.to29=to;hits.push(portal)
  })
 
-function frameRack(index,x,z,angle,caption){
- const p=add(display29,new T.Group(),x,0,z);p.rotation.y=angle;racks[index]=p;p.userData.rack=index
- let elite=index===2||index>=6
- box(p,0,1.55,0,3.07,3.1,.32,0x0e1818)
- for(let j=0;j<26;j++)box(p,0,.12+j*.11,.18,2.89,.102,.05,elite?0x151216:0x203539)
- for(let u of [-1.49,1.49]){
- box(p,u,1.56,.18,.1,3.12,.36,wood)
- box(p,u,1.44,.372,.018,2.32,.026,light(elite?0xffcd77:0xfcecc5))}
- for(let y of [.19,2.99])box(p,0,y,.23,3.1,.17,.61,wood)
- label(p,0,2.79,.29,2.86,.31,caption,elite?'#1c1512':'#0c2326',elite?'#ffe0a0':'#ebf4e2')
- box(p,0,2.6,.31,2.86,.025,.08,light(0xffdb88))
- if(index<3)add(p,new T.PointLight(0xffdfb5,2,4),0,2.38,1.08)
- for(let y of [.11,3.075,.206])box(p,0,y,.544,3.07,.022,.024,light(elite?0xe3b264:0x9f7950))
- for(let k=0;k<6;k++){let u=(k-2.5)*.48;box(p,u,3.184,0,.465,.19,.42,k%2?0x132c2e:0x22201d);box(p,u,3.19,.223,.19,.036,.01,gold)}
+function wall32(k,x,z,a,heading,sideTitle){
+ const p=add(display29,new T.Group(),x,0,z);p.rotation.y=a;racks[k]=p;p.userData.rack=k
+ const trim=light(0xc89958),led=light(0xffdf9c),oak=0x523220,ink=k===1?0x122e39:k===4?0x163630:0x2d2923
+ box(p,0,1.57,0,4.72,3.14,.32,ink)
+ for(const u of [-2.34,-.74,2.34]){
+  box(p,u,1.56,.235,.095,3.14,.47,oak);box(p,u,1.56,.478,.015,3.08,.012,trim)
+ }
+ for(const y of [.12,3.09]){
+  box(p,0,y,.22,4.83,.16,.66,oak);box(p,0,y,.56,4.82,.019,.018,trim)
+ }
+ label(p,-1.54,2.811,.26,1.46,.29,sideTitle,'#182326','#f5d194')
+ label(p,.8,2.811,.26,2.92,.29,heading,k===4?'#133f38':'#12282f','#fff2ce')
+ box(p,0,2.621,.34,4.57,.025,.29,led)
+ for(let j=0;j<6;j++){
+  const u=(j-2.5)*.766
+  box(p,u,.283,.32,.748,.197,.36,oak);box(p,u,.281,.513,.184,.026,.031,trim)
+ }
  return p
 }
-function packed(p,start,cols,rows){
- const dx=2.84/cols,dy=2.26/rows,w=Math.min(dx*.91,dy*.54),h=dy*.894
+function lures32(k){
+ const sea=k===1,start=sea?0:60,rows=sea?6:4
+ const p=wall32(k,sea?-4.48:4.48,-.73,sea?Math.PI/2:-Math.PI/2,sea?'海水  60   /   SALTWATER':'淡水  40   /   FRESHWATER','泳ぐ深さの目安')
+ const picks=sea?[10,0,51]:[61,79,89]
+ const ids=Array.from({length:rows*10},(_,i)=>start+i).sort((a,b)=>models[a][3]-models[b][3]||a-b)
+ for(let r=0;r<3;r++){
+  const y=2.22-r*.723
+  exhibit(p,picks[r],-1.54,y,1.41,.663,true)
+  box(p,-1.54,y-.35,.30,1.51,.038,.41,wood)
+  box(p,-1.54,y-.34,.516,1.49,.013,.018,light(0xd3a25a))
+ }
+ const dy=2.18/rows
  for(let r=0;r<rows;r++){
- let y=2.568-(r+.5)*dy
- box(p,0,y+h*.5,.276,2.86,.018,.086,0x99998c)
- box(p,0,y-dy*.5,.27,2.86,.022,.28,wood)
- box(p,0,y-dy*.5,.416,2.86,.009,.014,light(0xffe5ad))
- for(let j=0;j<cols;j++){
- let x=(j-(cols-1)/2)*dx,n=start+r*cols+j
- box(p,x,y+h*.49,.333,.017,.017,.215,0xb7afa1)
- box(p,x,y,.263,w,h,.11,0x415559)
- exhibit(p,n,x,y,w,h)
- }}
+  const y=2.58-(r+.5)*dy
+  box(p,.798,y-dy/2,.262,3,.022,.37,wood)
+  box(p,.798,y-dy/2,.46,3,.009,.01,light(0xe4b574))
+  for(let j=0;j<10;j++)exhibit(p,ids[r*10+j],.798+(j-4.5)*.296,y,.269,dy-.038)
+ }
 }
 if(id===1){
  label(display29,0,1.9,5.72,5.6,.46,'‹  ウェア室　　　|　　　ロッド・リール室  ›').rotation.y=Math.PI
  label(display29,0,1.35,5.72,3.1,.27,'振り返ると桟橋への出入口').rotation.y=Math.PI
-packed(frameRack(1,-4.48,0,Math.PI/2,'01    /    SALTWATER     •     海水  60'),0,12,5)
-packed(frameRack(4,4.48,0,-Math.PI/2,'03    /    FRESHWATER     •     淡水  40'),60,10,4)
+ lures32(1);lures32(4)
 }else if(id===6){
 const brass=light(0xc89a56),glow=light(0xffedbd),ebony=0x131617
 function fixture(id,x,z,angle,heading){
@@ -2661,16 +2692,29 @@ box(featured,.714,.515,.399,1.39,.398,.42,wood)
 box(featured,.714,.709,.416,1.415,.022,.464,brass)
 glassCase(insetCase,[123,128,130],-.767,.767,1)
 }else{
-let p=frameRack(5,4.48,2.78,-Math.PI/2,'04    /    WEAR    &    BAGS')
-for(let j=0;j<3;j++)exhibit(p,108+j,(j-1)*.95,1.988,.89,1.08)
-for(let j=0;j<4;j++)exhibit(p,111+j,(j-1.5)*.71,.86,.66,1.02)
-box(p,0,1.414,.35,2.89,.055,.38,wood)
-box(p,0,1.412,.55,2.89,.015,.017,light(0xffde95))
+const p=wall32(5,4.48,1.83,-Math.PI/2,'天候で選ぶ   /   FIELD WEAR','帽子・収納')
+const trim=light(0xdab26a)
+box(p,.8,2.51,.36,2.94,.035,.043,trim)
+for(let j=0;j<3;j++){
+ const x=.8+(j-1)*.986
+ box(p,x,2.46,.363,.02,.11,.025,trim)
+ exhibit(p,108+j,x,1.441,.932,1.904)
+ box(p,x,.448,.26,.985,.066,.59,wood)
+ box(p,x,.461,.566,.97,.016,.025,trim)
+}
+for(let j=0;j<4;j++){
+ const x=-1.54+(j%2-.5)*.733,y=2.032-Math.floor(j/2)*1.078
+ exhibit(p,111+j,x,y,.683,1.016)
+}
+for(const y of [1.49,.414]){
+ box(p,-1.54,y,.26,1.51,.046,.56,wood)
+ box(p,-1.54,y,.56,1.5,.014,.016,trim)
+}
 }
 
 // Include shelf signs and empty gaps, behind the individual product hit areas.
 for(const k of departments[id]){
- const plane=box(racks[k],0,1.55,.20,3.08,3.08,.01,new T.MeshBasicMaterial({visible:false}))
+ const plane=box(racks[k],0,1.55,.20,[1,4,5].includes(k)?4.72:3.08,3.08,.01,new T.MeshBasicMaterial({visible:false}))
  plane.userData.section27=k;hits.push(plane)
 }
 
@@ -2734,11 +2778,12 @@ function go(i){
  if(i===0||i===3){C.position.set(0,1.56,i===3?-3.05:4.03);yaw=0;pitch=i===3?-.045:-.055}
  else{
  let p=racks[i],d=Math.max(small?2.78:3.38,.45+1.57/(asp*Math.tan(C.fov*Math.PI/360)))
+ if([1,4,5].includes(i))d=Math.max(3.96,.43+2.46/(asp*Math.tan(C.fov*Math.PI/360)))
  if(i===8)d=Math.max(1.24,.25+.36/(asp*Math.tan(C.fov*Math.PI/360)))
  if(i===7)d=Math.max(small?2:innerWidth<=1120?2.46:2.27,.49+.94/(asp*Math.tan(C.fov*Math.PI/360)))
  if([2,6].includes(i))d=Math.max(small?3.45:(innerWidth<=1120?4.3:4.02),.84+1.64/(asp*Math.tan(C.fov*Math.PI/360)))
  yaw=p.rotation.y;pitch=0
- d=Math.min(d,6.9);C.position.set(p.position.x+Math.sin(yaw)*d,i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
+ d=Math.min(d,7.54);C.position.set(p.position.x+Math.sin(yaw)*d,i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
  }
  dirty=true
 }
@@ -2806,7 +2851,7 @@ function ok(x,z){
  if(Math.abs(u*Math.cos(a)-v*Math.sin(a))<1.12&&Math.abs(u*Math.sin(a)+v*Math.cos(a)-.17)<.53)return false
  continue
  }
- if(Math.abs(u*Math.cos(a)-v*Math.sin(a))<1.77&&Math.abs(u*Math.sin(a)+v*Math.cos(a)-.31)<.78)return false
+ if(Math.abs(u*Math.cos(a)-v*Math.sin(a))<([1,4,5].includes(i)?2.53:1.77)&&Math.abs(u*Math.sin(a)+v*Math.cos(a)-.31)<.78)return false
  }
  return true
 }
@@ -2858,7 +2903,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=31'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=32'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
