@@ -329,7 +329,6 @@ $('#zoomView').addEventListener('close',()=>$('#zoomView img')?.removeAttribute(
 function pop(h){info.innerHTML=h;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 $('#close').onclick=()=>dialog.close()
 function head(k,t,right=''){return '<div class=bar><div><small>ふるさと住民釣具店 / '+k+'</small><h2>'+t+'</h2></div>'+right+'</div>'}
-let unload28=null
 function enter(i){
  if(i===0&&shopFailed18)i=1
  const serial=++route18
@@ -341,7 +340,7 @@ function enter(i){
   releaseCanvas26()
   if(i!==3){skins.clear();animals=[];visible=[];for(const im of tanks21)clearScene26(im)}
   if(i!==2)for(const im of [landscape,riverScene,coastScene])clearScene26(im)
-  if(i!==0)unload28?.()
+  if(i!==0&&shopReady)for(let el of document.querySelectorAll('#exhibits .plate'))el.replaceChildren()
  }
  cancelAnimationFrame(frame);if(dialog.open)dialog.close();page=i;if(i)$('#portActions').hidden=true;if(i!==3){roomPanes=[];wideBay=false;centerBay=0}$('#exhibits').hidden=!!i;phase='idle';tabs.forEach((t,j)=>t.classList.toggle('on',j===i));app.hidden=!i;app.scrollTop=0;if(!i){if(shopReady)viewShop(0);else enter(1)}else if(i===1)storefront();else if(i===2)lake();else room()}
 tabs.forEach((t,i)=>t.onclick=()=>enter(i));$('#list').onclick=()=>enter(1)
@@ -2161,9 +2160,7 @@ function issue16(){
 }
 function startShop(){
 let R=new T.WebGLRenderer({antialias:!compact,powerPreference:compact?'low-power':'default'})
-let retired=false,raf28=0,posters=[]
 R.domElement.addEventListener('webglcontextlost',()=>{
- if(retired)return
  shopFailed18=true;tabs[0].style.display='none'
  if(page===0){enter(1);pop('<h2>軽量の売り場に切り替えました</h2><p>3D表示が中断されました。釣果と装備はそのままです。売り場で同じ商品を選べます。</p>')}
 })
@@ -2365,31 +2362,6 @@ function packed(p,start,cols,rows){
  exhibit(p,n,x,y,w,h)
  }}
 }
-if(compact){
- // Fixed signs use one local thumbnail per department. Camera motion never creates photo layers.
- for(const [id,x,z,a,n,count] of [[1,-4.48,1.98,1.34,0,60],[4,-4.48,-1.87,1.34,60,40],[6,4.48,1.98,-1.34,100,12],[7,4.48,-1.87,-1.34,123,12],[2,1.72,5.61,Math.PI,128,6],[5,-1.72,5.61,Math.PI,108,7]]){
-  const p=add(S,new T.Group(),x,0,z);p.rotation.y=a;racks[id]=p;p.userData.rack=id
-  box(p,0,1.54,0,3.06,3.08,.28,wood)
-  const sign=tex(640,620,(ctx,w,h)=>{
-   ctx.fillStyle=id===2?'#35251f':'#113236';ctx.fillRect(0,0,w,h)
-   ctx.strokeStyle='#d7ad6b';ctx.lineWidth=3;ctx.strokeRect(12,12,w-24,h-24)
-   ctx.textAlign='center';ctx.fillStyle='#efce95';ctx.font='bold 26px sans-serif'
-   ctx.fillText('N A G I    /    '+String(id).padStart(2,'0'),320,69)
-   ctx.fillStyle='#fffaf0';ctx.font='bold 68px sans-serif';ctx.fillText(sections27[id],320,162,565)
-   ctx.fillStyle='#fff';ctx.fillRect(40,206,560,260)
-   ctx.fillStyle='#efce95';ctx.font='bold 40px sans-serif';ctx.fillText('商品一覧を見る　'+count+'点  ›',320,556,560)
-  },true)
-  mesh(p,new T.PlaneGeometry(2.94,2.86),sign,0,1.55,.15)
-  const im=new Image();posters.push(im)
-  im.onload=()=>{
-   if(retired)return
-   const canvas=sign.map.image,ctx=canvas.getContext('2d'),k=Math.min(514/im.width,226/im.height)
-   ctx.drawImage(im,320-im.width*k/2,336-im.height*k/2,im.width*k,im.height*k)
-   sign.map.needsUpdate=true;dirty=true
-  }
-  im.src=preview18(localPhoto(photos[items[n][2]]))
- }
-}else{
 packed(frameRack(1,-4.48,1.98,1.34,'01    /    SALTWATER     •     海水  60'),0,12,5)
 packed(frameRack(4,-4.48,-1.87,1.34,'03    /    FRESHWATER     •     淡水  40'),60,10,4)
 {
@@ -2593,7 +2565,6 @@ box(p,0,1.414,.35,2.89,.055,.38,wood)
 box(p,0,1.412,.55,2.89,.015,.017,light(0xffde95))
 }
 
-}
 const magazineStand=add(S,new T.Group(),-2.22,0,-4.54)
 magazineStand.rotation.y=.225;racks[8]=magazineStand
 const rackInk=0x101d20
@@ -2640,7 +2611,7 @@ function go(i){
  else{
  let p=racks[i],d=Math.max(small?2.78:3.38,.45+1.57/(asp*Math.tan(C.fov*Math.PI/360)))
  if(i===8)d=Math.max(1.24,.25+.36/(asp*Math.tan(C.fov*Math.PI/360)))
- if(!compact&&i===7)d=Math.max(small?2:innerWidth<=1120?2.46:2.27,.49+.94/(asp*Math.tan(C.fov*Math.PI/360)))
+ if(i===7)d=Math.max(small?2:innerWidth<=1120?2.46:2.27,.49+.94/(asp*Math.tan(C.fov*Math.PI/360)))
  if([2,6].includes(i))d=Math.max(small?3.45:(innerWidth<=1120?4.3:4.02),.84+1.64/(asp*Math.tan(C.fov*Math.PI/360)))
  yaw=p.rotation.y;pitch=0
  C.position.set(p.position.x+Math.sin(yaw)*d,i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
@@ -2676,7 +2647,7 @@ function ok(x,z){
  if(z< -4.87&&(Math.abs(x)>1.04||slide<.86&&C.position.z>=-4.87))return false
  for(let i of [1,2,4,5,6,7]){
  let rack=racks[i],a=rack.rotation.y,u=x-rack.position.x,v=z-rack.position.z
- if(!compact&&i===7){
+ if(i===7){
  if(Math.abs(u*Math.cos(a)-v*Math.sin(a))<1.12&&Math.abs(u*Math.sin(a)+v*Math.cos(a)-.17)<.53)return false
  continue
  }
@@ -2698,33 +2669,17 @@ function entrance(dt){
 }
 
 go(0)
-function draw(t){if(retired||shopFailed18)return;let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
+function draw(t){if(shopFailed18)return;let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
 if(!page&&(a||b)&&!dialog.open){let p=C.position,x=p.x+(a*Math.cos(yaw)+b*Math.sin(yaw))*dt*2.3,z=p.z+(b*Math.cos(yaw)-a*Math.sin(yaw))*dt*2.3;if(ok(x,p.z))p.x=x;if(ok(p.x,z))p.z=z;if(cameraMode===8)cameraMode=0;dirty=true;buttons.forEach(b=>b.classList.remove('on'))}
 if(!page&&!document.hidden&&!dialog.open){
  entrance(dt)
  if(t>1&&t-lastUpdate>1500){lastUpdate=t;localConditions(Date.now())}
  let visible=C.position.z< -4.8||Math.cos(yaw)>-.46
- if((!compact||t-lastOcean>40)&&(dirty||visible&&t-lastOcean>(compact?98:40))){
- C.rotation.set(pitch,yaw,0,'YXZ');weatherFrame(t*.001);R.render(S,C);if(dirty&&!compact)alignPhotos();dirty=false;lastOcean=t
+ if((!compact||t-lastOcean>30)&&(dirty||visible&&t-lastOcean>(compact?98:40))){
+ C.rotation.set(pitch,yaw,0,'YXZ');weatherFrame(t*.001);R.render(S,C);if(dirty)alignPhotos();dirty=false;lastOcean=t
  }
 }
-raf28=requestAnimationFrame(draw)}
-if(compact)unload28=()=>{
- retired=true;cancelAnimationFrame(raf28)
- for(const im of [...posters,cover16]){im.onload=null;im.removeAttribute('src')}
- const assets=new Set()
- S.traverse(o=>{
-  if(o.geometry)assets.add(o.geometry)
-  if(o.material){assets.add(o.material);if(o.material.map)assets.add(o.material.map)}
- })
- for(const asset of assets)asset.dispose()
- R.dispose();R.forceContextLoss();screen3.remove()
- pad.onpointerdown=pad.onpointermove=pad.onlostpointercapture=null
- $('i').style.transform=''
- onresize=onkeydown=onkeyup=onblur=null
- document.body.classList.remove('inspect')
- shopReady=false;viewShop=unload28=null
-}
+requestAnimationFrame(draw)}
 onresize=()=>{resize();go(cameraMode);dirty=true};draw(0);shopReady=true
 }
 let resize26
@@ -2735,7 +2690,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=28'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=27'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
