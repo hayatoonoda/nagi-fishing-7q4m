@@ -288,6 +288,30 @@ body.island33 #tip{display:none}
 #info #try37:active{background:#8ef4ce}
 #guide{overflow-wrap:anywhere}
 </style><style>
+#info .advice39{line-height:1.48;letter-spacing:normal}
+#info .advice39 h2{font-size:19px;margin:0 0 4px;letter-spacing:.01em}
+#info .advice39 small{font-weight:550;font-size:12px;line-height:1.5;letter-spacing:normal}
+#info .advice39 .ask38{display:flex;gap:4px;margin-top:4px}
+#info .advice39 .ask38 button{font-weight:700;font-size:14px;letter-spacing:normal;line-height:1.4;padding:9px 1px}
+#info .advice39 button{margin:4px 0;font-size:14px;letter-spacing:normal}
+#info .advice39 .pick37{margin:5px 0;line-height:1.35}
+#info .advice39 .pick37 img{height:55px;border:1px solid #e0dccc}
+#info .advice39 .pick37 b{font-size:16px}
+#info .advice39 .move39{padding:9px 12px;margin:9px 0 5px;border-radius:10px;background:#e0ede5;color:#143a36;font-size:14px}
+#info .advice39 .move39 b{display:block;font-size:16px;color:#00584a;margin-bottom:2px}
+#info .advice39 .bubble39{font-size:14px;line-height:1.5;margin:6px 0;border-left:3px solid #ca9942;padding-left:10px}
+#info .advice39 summary{font-size:14px}
+#info .advice39 details{margin-top:7px;padding:9px 0}
+#info .depth39{position:relative;background:#123f50;height:13px;border-radius:6px;margin:8px 4px 10px}
+#info .depth39 div{background:#209776;min-width:4px;height:100%;border-radius:5px}
+#info .depth39 i{position:absolute;background:#ffbd43;border:1px solid #996318;width:5px;top:-4px;bottom:-4px;transform:translateX(-50%);border-radius:3px}
+#info #fishSearch39{width:100%;background:white;color:#102e32;border:1px solid #5e8175;font:16px system-ui;padding:10px;border-radius:8px;box-sizing:border-box}
+#info .fishGrid39{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+#info .fishGrid39 button{font-weight:bold;margin:0;padding:9px 2px;background:#eceae2}
+#info .fishGrid39 .mine39{background:#d7eae0}
+@media (max-width:440px){#detail[open]:has(.advice39.host38){padding:12px 14px;max-height:55dvh}}
+#info .catalog27 .askLure39{display:block;width:100%;padding:11px 5px;color:#fff;background:#066453;font-size:14px}
+
 body #focus #ask38{color:#102e32;background:#ffcf79;font-weight:800;padding:7px 6px;font-size:13px;min-height:34px;flex:1}
 body #focus #ask38.near38{box-shadow:0 0 0 3px #fff7cb;background:#ffdd96}
 @media(max-width:390px){body #focus #ask38,body #focus button[data-rack]{font-size:12px;padding:6px 2px}}
@@ -381,34 +405,23 @@ function releaseCanvas26(){
  for(let canvas of app.querySelectorAll('canvas')){canvas.width=1;canvas.height=1}
  ctx=null
 }
-dialog.addEventListener('close',()=>{if(compact&&!dialog.open)info.replaceChildren()})
+dialog.addEventListener('close',()=>{if(!dialog.open){receipt39=help39=null}if(compact&&!dialog.open)info.replaceChildren()})
 $('#zoomView').addEventListener('close',()=>$('#zoomView img')?.removeAttribute('src'))
-function pop(h){info.innerHTML=h;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+function pop(h){if(!h.includes('returnTip39()'))receipt39=null;info.innerHTML=h;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 $('#close').onclick=()=>dialog.close()
 function head(k,t,right=''){return '<div class=bar><div><small>ふるさと住民釣具店 / '+k+'</small><h2>'+t+'</h2></div>'+right+'</div>'}
 const hosts38={1:['カワウソ','ナギ','ルアー'],6:['キツネ','コン','ロッド・リール'],5:['ウサギ','ユキ','ウェア']}
 let consult38
 function talk38(id,topic=0){
+ say39()
+ if(id===1){help39={atShop:true};return consultLure39(topic||((miss39?.sp===field.sp&&miss39.n===lure)?2:0))}
+
  const [animal,name,job]=hosts38[id],f=siteFor(pond),w=models[lure][1]
  const ask=(text,k)=>btn(text,'talk38('+id+','+k+')',topic===k?'cta':'')
  const item=n=>btn(pic(n,true)+'<span>'+items[n][0]+'<br>'+simple25(n)+'　›</span>','show('+n+')','item38')
  const shelf=k=>btn(sections27[k]+'一覧へ','list27('+k+')')
  let tabs='',speech='',extra=''
- if(id===1){
-  const tip=choices37(f,pond)[0]
-  tabs=ask('最初の一本は？',0)+ask('深さの選び方',1)+ask('魚が来ない',2)
-  if(!topic){
-   speech='ルアーは、動かして魚を誘う作り物のエサだよ。'+(tip?'今の'+siteName(f,pond)+'なら、手持ちの「'+items[tip.n][0]+'」で'+fishes[tip.id][0]+'を狙ってみよう。'+band(tip.z)+'が好きな魚だよ。<br>'+method37(tip):'今の場所では手持ちのルアーに反応する魚がいないみたい。買う前に釣り場を変えてみよう。')
-   extra=(tip?item(tip.n):'')+btn(tip?'このルアーで魚影を狙う':'手持ちで釣れる場所を探す',tip?'aim37('+tip.n+')':'draft={...field,b:pond};rescue()','cta')
-  }else if(topic===1){
-   speech='水面を泳ぐ魚には浮くタイプ。深い所なら、手を離すと沈むタイプを選ぼう。例えば毎秒1 m沈むなら、3 mまで約3秒だよ。重さだけで深さは決まらないんだ。'
-   extra=basics37()
-  }else{
-   speech='白い波紋の近くに投げてみて。ずっと巻いて反応がなければ、2秒巻いて1秒休もう。止めた瞬間に食いつく魚もいるよ。「コツッ」で指を離して、「合わせる！」で押し直してね。'
-   extra=btn('操作を練習する','practice37(0)')
-  }
-  extra+=shelf(1)+shelf(4)
- }else if(id===6){
+ if(id===6){
   const [power,sense,lo,hi]=rodSpec[rod],speed=reelSpec[reel][2],type=bait(rod)?'ベイト':'スピニング'
   tabs=ask('ロッドを選ぶ',0)+ask('リールを選ぶ',1)+ask('組み合わせ',2)
   if(!topic){
@@ -533,7 +546,7 @@ function list27(rack,selected=-1){
 }
 function panel27(){
  let c=catalog27
- pop('<section class="catalog27"><h2>'+sections27[c.rack]+'一覧</h2>'+(c.rack===5?'<p>ウェアと小物はゲームオリジナルの架空商品です。</p>':'')+'<div class="find27"><input type="search" id="search27" aria-label="商品名や特徴で検索" placeholder="商品名や特徴で検索" oninput="catalog27.query=this.value;rows27(0)"><button type="button" onclick="dialog.close()">棚を見る</button></div><div id="result27"></div></section>')
+ pop('<section class="catalog27"><h2>'+sections27[c.rack]+'一覧</h2>'+([1,4].includes(c.rack)?btn('迷ったらナギに一本選んでもらう','askRack39('+(c.rack===4?1:0)+')','cta askLure39'):'')+(c.rack===5?'<p>ウェアと小物はゲームオリジナルの架空商品です。</p>':'')+'<div class="find27"><input type="search" id="search27" aria-label="商品名や特徴で検索" placeholder="商品名や特徴で検索" oninput="catalog27.query=this.value;rows27(0)"><button type="button" onclick="dialog.close()">棚を見る</button></div><div id="result27"></div></section>')
  $('#search27').value=c.query
  rows27(c.offset)
 }
@@ -563,7 +576,7 @@ function item27(n){
 function back27(){let y=catalog27.scroll;panel27();dialog.scrollTop=y||0}
 
 function show(n,fromList=false){let [name,c,u]=items[n],d=n<4?data[n]:n>=100&&n<104?data[n-96]:null
-pop((fromList?btn('‹ '+sections27[catalog27.rack]+'一覧に戻る','back27()','back27'):'')+'<small style="color:#967043">'+(fiction34(n)?'ふるさと住民釣具店 オリジナル':[121,122,123,129,130].includes(n)?'SHIMANO':[124,128].includes(n)?'DAIWA':'MEGABASS')+'　/　'+c+'</small><h2>'+name+'</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+(fiction34(n)?graphic34(n):localPhoto(photos[u]))+'">'+pic(n)+'</a>'+offer(n)+(d?'<p><strong>'+d[1]+'　/　'+d[2]+'</strong><br>'+(d[5]?'ルアー上限 '+d[5]+' g　':'')+d[4]+'</p>':'')+'<p>'+(n<100?'ゲームの釣り場　'+mode(+(n>=60))+'<br>':'')+(fiction34(n)?'<em>ゲーム内の架空商品です。イラストをタップすると拡大できます。</em></p>':'<em>商品写真。タップで拡大表示。</em></p><a target="_blank" rel="noopener" href="'+url(n)+'">写真の掲載元 ↗</a>'))}
+pop((receipt39?.tip.n===n?btn('‹ ナギの提案に戻る','returnTip39()','back27'):'')+(fromList?btn('‹ '+sections27[catalog27.rack]+'一覧に戻る','back27()','back27'):'')+'<small style="color:#967043">'+(fiction34(n)?'ふるさと住民釣具店 オリジナル':[121,122,123,129,130].includes(n)?'SHIMANO':[124,128].includes(n)?'DAIWA':'MEGABASS')+'　/　'+c+'</small><h2>'+name+'</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+(fiction34(n)?graphic34(n):localPhoto(photos[u]))+'">'+pic(n)+'</a>'+offer(n)+(d?'<p><strong>'+d[1]+'　/　'+d[2]+'</strong><br>'+(d[5]?'ルアー上限 '+d[5]+' g　':'')+d[4]+'</p>':'')+'<p>'+(n<100?'ゲームの釣り場　'+mode(+(n>=60))+'<br>':'')+(fiction34(n)?'<em>ゲーム内の架空商品です。イラストをタップすると拡大できます。</em></p>':'<em>商品写真。タップで拡大表示。</em></p><a target="_blank" rel="noopener" href="'+url(n)+'">写真の掲載元 ↗</a>'))}
 // length mm (soft plastics in inches), mass g, buoyancy, diving depth m or game fall speed m/s, retrieve
 const models=[
 [100,12,'F',.6,0],[124,22,'F',.2,0],[125,21,'F',.8,0],[155,39,'F',.2,0],[98,12,'F',.8,0],[156,39,'F',.8,0],[75,7,'F',1.8,2],[75,7,'F',2.4,2],[75,7,'F',3.2,2],[68,7,'S',.48,2],
@@ -729,6 +742,12 @@ function retryWeather(){
 }
 function refreshTime(){
  if(dialog.open){
+ if(help39?.waiting&&info.querySelector('.advice39')){
+  const {f,tab,id,sp,view}=help39
+  const now=liveAt(f,f.b)
+  if(now.air!=null||now.failed)consultLure39(tab,id,sp,view)
+  return
+ }
  if(!document.querySelector('.conditions')||!draft?.live)return
  let next=liveAt(draft,draft.b)
  if(JSON.stringify(next)!==JSON.stringify(draft)){draft=next;fieldPanel()}
@@ -1427,6 +1446,11 @@ function offer(n){
 }
 function purchase(n){if(!Number.isInteger(n)||n<0||n>=items.length||(n>=115&&bait(n)&&!owns(102))||owns(n)||coins<price(n))return;coins-=price(n);pair(n).forEach(x=>stock.add(x));equip(n)}
 function equip(n){if(!owns(n))return
+ if(receipt39?.tip.n===n&&receipt39.sp===help39?.sp&&dialog.open){
+  const item=receipt39;receipt39=null;return use39(item.tip,item.sp)
+ }
+ route39=null
+
  if(n>=108&&n<115){outfit[clothes[n-108][1]]=n;shortcuts=shortcuts.slice(0,capacity())}
  else if(n<100){keep(n);field=siteFor(+(n>=60));lure=n;pond=+(n>=60);cache[pond]=n}
  else [rod,reel]=setupFor(n)
@@ -1500,9 +1524,10 @@ function showcase18(z){
 }
 
 function lake(){
+ if(route39&&(route39.sp!==field.sp||route39.tip.n!==lure))route39=null
  keep(lure);field=safeSpot(field,pond)
  field=liveAt(field,pond);requestWeather(field,pond)
- app.innerHTML='<div class="wrap trip">'+head('FISHING FIELD',siteName(field,pond),'<button type=button aria-pressed="'+soundOn+'" onclick="soundSwitch(this)">効果音 '+(soundOn?'ON':'OFF')+'</button>'+btn('装備変更','bag()'))+'<div id=nowField>'+fieldStatus()+'</div>'+wallet()+pane+'<div id=guide aria-live=polite></div><div class=reelbar><button id=side onclick="sideAction()">遊び方</button><button class="cta play" id=play>投げる</button><button id=cut onclick="if(phase===&quot;idle&quot;){coach37();return}lose(&quot;回収しました。次の一投を狙おう&quot;)">回収</button></div><div class=baseline>魚の内訳の目安（一投の成功率ではありません）</div><div class=chances>'+odds(lure)+'</div>'+'<div class=kit><b>'+items[lure][0]+'</b><br>'+simple25(lure)+' ・ '+['押し続けて巻く','巻いて、ときどき離す','時々「誘う」を押す'][models[lure][4]]+'<br>'+modelLabel(lure)+'　／　目安 <span id=metres>'+reach(lure,field,pond)+'</span> m'+(models[lure][1]>rodSpec[rod][3]?'<br>重量上限超過・ゲーム用貸出竿で距離短縮':'')+'</div><div id=equipment>'+kit()+'</div>'+btn('ウェア・収納','wardrobeView()')+gearstrip([lure,rod,reel])+challenge()+'<div class=note>短押しで距離アシスト。長押しで波紋に正確に投げると +25 C。素早い合わせで +15 C。<br>初発見 +100 C　自己ベスト更新 +50 C　連続成功 最大 +50 C</div></div>'
+ app.innerHTML='<div class="wrap trip">'+head('FISHING FIELD',siteName(field,pond),'<button type=button aria-pressed="'+soundOn+'" onclick="soundSwitch(this)">効果音 '+(soundOn?'ON':'OFF')+'</button>'+btn('装備変更','bag()'))+'<div id=nowField>'+fieldStatus()+'</div>'+wallet()+pane+'<div id=guide aria-live=polite></div><div class=reelbar><button id=side onclick="sideAction()">遊び方</button><button class="cta play" id=play>投げる</button><button id=cut onclick="if(phase===&quot;idle&quot;){coach37();return}lose(&quot;回収しました。次の一投を狙おう&quot;)">回収</button></div><div class=baseline>魚の内訳の目安（一投の成功率ではありません）</div><div class=chances>'+odds(lure)+'</div>'+'<div class=kit><b>'+items[lure][0]+'</b><br>'+simple25(lure)+' ・ '+(route39?.tip.short||['押し続けて巻く','巻いて、ときどき離す','時々「誘う」を押す'][models[lure][4]])+'<br>'+modelLabel(lure)+'　／　目安 <span id=metres>'+reach(lure,field,pond)+'</span> m'+(models[lure][1]>rodSpec[rod][3]?'<br>重量上限超過・ゲーム用貸出竿で距離短縮':'')+'</div><div id=equipment>'+kit()+'</div>'+btn('ウェア・収納','wardrobeView()')+gearstrip([lure,rod,reel])+challenge()+'<div class=note>短押しで距離アシスト。長押しで波紋に正確に投げると +25 C。素早い合わせで +15 C。<br>初発見 +100 C　自己ベスト更新 +50 C　連続成功 最大 +50 C</div></div>'
  surface();rigSetup();bindRod();ready();waves(performance.now())
 }
 // Normalized depth, preferred retrieve: steady / pause / twitch.
@@ -1545,53 +1570,274 @@ function stage(mode,msg,label){
  $('#cut').textContent=mode==='idle'?'ルアー選び':'回収';$('#play').disabled=mode==='flight'||mode==='nibble'
 }
 function ready(msg){
+ if(route39?.sp===field.sp&&route39.tip.n===lure){
+  rig.dest=rig.range;rig.aim=bound(rig.hot-rig.wind*.017*rig.range,.05,.95)
+ }
  rig.held=false;stage('idle',msg||(!fieldPool(lure).length?'対象魚なし。右の「ルアー選び」を開こう':!log.length?'初めてなら「遊び方」で練習。迷ったら「ルアー選び」':'「魚影」の波紋をタップ → 中央を短く押す'),castLabel())
 }
-function lose(msg){streak=0;rigSetup();ready(msg)}
+function lose(msg){lost39(msg);streak=0;rigSetup();ready(msg.startsWith('反応なし')?'反応なし。右の「ルアー選び」で次の一投を相談しよう':msg)}
 function depth37(b,z){return b?[0,6,3,1.6][z]:[0,5,8,16][z]}
-function lesson37(n,f){
- const [,,kind,v,m,d]=models[n],k=swimType(n)[1],max=depth37(+(n>=60),f.z)
- const [,,lo,hi]=rodSpec[rod],g=models[n][1]
- const fit=g>hi?.42:g<lo?.78:1
- return fieldPool(n,f).map(({id,p})=>{
-  const [z,a]=feeding[id],goal=z*max
-  const limit=k===0?0:k===3?max:Math.min(v,max)
-  const gap=Math.max(0,goal-limit)/max
-  const style=k===0&&z>.3?2:a
-  const score=fit*p*(style===m?1.32:.9)*(style===a?1.65:.72)*(.13+(k===0&&style===2?Math.max(.68,Math.exp(-7*gap*gap)):Math.exp(-7*gap*gap)))*(style===0?1.18:1)
-  const wait=k===3&&(!d||goal>d)?Math.min(8,goal/v):0
-  const action=['押し続けて巻く','巻いて時々1秒離す','2秒巻いて左の「誘う」を押す'][style]
-  const start=wait>=.5?'約'+(+wait.toFixed(1))+'秒沈めて':'着水したら'
-  return {n,id,score,goal,limit,action,start,wait,style,z,kind,max}
- }).sort((a,b)=>b.score-a.score)
+// Evaluate short, repeatable retrieves against the same water, fish and tackle as a real cast.
+// Scores are for ranking, not percentages. The line starts at the centre of the ripples.
+function picks39(f,b,id=-1,onlyN=-1){
+ const results=[],max=depth37(b,f.z),[,,lo,hi]=rodSpec[rod],speed=reelSpec[reel][2]
+ if(!max||!validSpot(f,b))return results
+ const habitatCache=[],meters=x=>+x.toFixed(1)+' m'
+ const routines=[
+  [0,0,2,0,'中央を長押し','着水したら中央を押し続けて、一定の速さで巻こう。'],
+  [1,0,1,1,'1秒巻く → 1秒離す','中央を1秒押して、1秒離す。交互に繰り返そう。'],
+  [2,0,1,.5,'1秒巻く → 離して「誘う」','中央を1秒押して離し、すぐ左の「誘う」を1回。少し待って、また1秒巻こう。'],
+  [0,1.5,2,0,'1.5秒沈めて中央を長押し','着水したら1.5秒待ち、中央を押し続けて巻こう。'],
+  [1,1.5,.5,1.5,'1.5秒沈める → 0.5秒巻く','まず1.5秒沈め、中央を0.5秒押そう。その後も1.5秒離しては短く巻くと、少しずつ深く探れるよ。'],
+  [2,1.5,.5,1,'1.5秒沈めて「誘う」→短く巻く','1.5秒沈めて左の「誘う」を1回。1秒待って中央を0.5秒押し、離してまた「誘う」を押そう。']
+ ]
+ for(let n=b?60:0;n<(b?100:60);n++){
+  if(onlyN!==-1&&n!==onlyN)continue
+  const pool=fieldPool(n,f)
+  if(!pool.length||id!==-1&&!pool.some(e=>e.id===id))continue
+  const [size,g,kind,v,motion,dive]=models[n],k=swimType(n)[1],len=kind==='W'?size*25.4:size||95
+  const cast=reach(n,f,b),spread=b&&f.z===3?22:b&&f.z===2?37:f.z===3?68:49
+  const range=bound(.65*spread/cast,.36,.97),start=cast*range,reachFit=.73+.27*Math.min(1,start/(b?17:30))
+  const gear=g>hi?.22:g<lo?.74:1
+  const fish=pool.map(({id:i,p})=>{
+   const [z,a]=feeding[i],ideal=bound(fishes[i][2]*1.35,35,160)
+   const fit=.55+.65*Math.exp(-((len-ideal)**2)/3800)
+   const h=habitatCache[i]??=factor(i,f,b)
+   return {i,z,a,base:fit*p/100*(.62+.38*h),weight:0}
+  })
+  const plans=[]
+  for(const [style,wait,on,off,short,how] of routines){
+   if(wait&&k!==3||k===3&&!dive&&!wait&&style===0)continue
+   // Sample at the game probe cadence. No instruction asks for a pause longer than 1.5 s.
+   let depth=0,peak=0,jerk=0,distance=start,still=1
+   const bites=fish.map(()=>0),tick=.05,first=wait&&style===2?0:on
+   for(let frame=0;frame<95;frame++){
+    const u=frame-Math.round(wait*20),cycle=Math.round((on+off)*20)
+    const at=(u+cycle-Math.round(first*20))%cycle
+    const held=u>=0&&at>=Math.round(off*20)
+    if(style===2&&u>=0&&at===0){depth=Math.max(0,depth-.14);jerk=.85;distance-=.45}
+    jerk=Math.max(0,jerk-tick)
+    distance-=tick*(held?cast*.087*speed:.06)
+    if(distance<=1.5)break
+    if(k===3){
+     if(held&&dive)depth=bound(depth+(bound(dive/max)-depth)*tick*2)
+     else depth=bound(depth+tick*(held?-Math.max(.4,v*.7):v)/max)
+    }else if(k)depth=bound(depth+tick*(held?(bound(v/max)-depth)*1.85:k===1?-(kind==='L'?.09:.38)/max:0))
+    peak=Math.max(peak,depth)
+    if((frame+1)%19)continue
+    const type=jerk>0?2:held?0:1
+    let sum=0
+    for(const x of fish){
+     let match=Math.exp(-7*(depth-x.z)**2)
+     if(!k&&type===2)match=Math.max(.68,match)
+     x.weight=x.base*(type===motion?1.32:.9)*(.13+match)*(type===x.a?1.65:.72)
+     sum+=x.weight
+    }
+    const zone=bound(1-Math.hypot(.03,(distance/cast-range)*2.2))
+    const bite=bound(reachFit*(.395+.43*zone)*sum*(jerk>0?1.12:1),.045,.86)
+    for(let j=0;j<fish.length;j++)bites[j]+=still*bite*fish[j].weight/sum*(1-.08*((frame+1)/19-1))
+    still*=1-bite
+   }
+   const at=id===-1?bites.indexOf(Math.max(...bites)):fish.findIndex(x=>x.i===id)
+   const x=fish[at],focus=bites[at],gap=Math.max(0,x.z-peak)
+   const general=id===-1?(.72*bites.reduce((a,b)=>a+b,0)+.28*focus):focus
+   const score=general*gear*(1-.77*gap)*[1,.94,.9][style]*(wait?.94:1)
+   plans.push({n,id:x.i,score,how,short,style,wait,depth:max*x.z,peak:max*peak})
+  }
+  plans.sort((a,b)=>b.score-a.score)
+  const best=plans[0],name=fishes[best.id][0],depth=best.depth
+  const layer=band(feeding[best.id][0]),shallow=best.peak+.01<depth
+  const move=k===0?'水面を泳ぐ':k===3?dive?'巻くと約'+meters(Math.min(max,dive))+'に近づき、離すと沈む':'離すと沈み、巻くと浮く': '巻くと約'+meters(Math.min(max,v))+'まで潜り、離すと'+(k===2?'そこで止まる':'浮く')
+  const rodNote=g>hi?'竿の上限を超えるので貸出竿で飛距離が短くなるよ。':g<lo?'今の竿には軽めだから近くの波紋を狙おう。':g+' gで今の竿にも合うよ。'
+  const reason=shallow?'その深さより上で魚を誘おう。':'狙う深さに届くのが強みだよ。'
+  best.why=name+'の狙い目は'+layer+'（約'+meters(depth)+'）。このルアーは'+move+'よ。'+reason+rodNote
+  best.owned=owns(n);best.fitRod=gear===1
+  const alt=plans.find(p=>p.style!==best.style&&p.id===best.id)||plans.find(p=>p.style!==best.style)
+  best.alternate={n,id:best.id,depth,style:alt.style,wait:alt.wait,peak:alt.peak,short:alt.short,how:alt.how}
+  results.push(best)
+ }
+ return results.sort((a,b)=>b.score-a.score||Number(b.owned)-Number(a.owned)||price(a.n)-price(b.n)||a.n-b.n)
 }
-function choices37(f,b){
- return [...stock].filter(n=>n<100&&+(n>=60)===b).map(n=>lesson37(n,f)[0]).filter(Boolean).sort((a,b)=>b.score-a.score)
-}
-function method37(o){
- const {n,start,action,limit,goal,max,style,wait}=o,k=swimType(n)[1],d=models[n][5]
- const line=k===0?'水面に浮いたままです。':k===3?(d?'巻くと約'+Math.min(d,max)+' mに近づき、離すと沈みます。':'離すと沈み、巻くと浮き上がります。'):'巻くと約'+(+limit.toFixed(2))+' mまで潜り、離すと'+(k===2?'その深さにとどまります。':'浮きます。')
- return line+'<br><b>'+start+'、'+action+'。</b>'+(goal>limit+.12?' 魚の好む深さより浅いので、波紋の近くで動かして気づかせましょう。':wait>=.5?' 水深の数字を見ながら、浅くなったらまた指を離しましょう。':'')
-}
+
 function basics37(){
  return '<details><summary>ルアーは何を見て選ぶ？</summary><p>ルアーは小魚や虫に似せた作り物のエサ。糸を巻いて動かすと、魚が追いかけてきます。</p><b>① どこで何を狙うか</b><p>海と川・湖では道具が違います。場所や季節、水温が変わると狙える魚も変わります。まずは「手持ちのおすすめ」で魚の名前を確認しましょう。</p><b>② 魚がいる深さまで届くか</b><div class="water37"><div>表層　水面を探るなら浮くタイプ</div><div>中層　巻いて潜り、止めると漂うタイプ</div><div>底層　金属のジグなど、沈むタイプ</div></div><p>例として水深5 mの場所で、底近くの4 mにいる魚を狙うなら、毎秒1 m沈むルアーを約4秒待ってから巻き始めます。水面に浮くタイプは待っても沈みません。</p><b>③ 竿で投げやすい重さか</b><p>ロッドは竿、リールは糸を巻く道具。今の竿の目安は'+rodSpec[rod][2]+'〜'+rodSpec[rod][3]+' gです。商品名の数字より、重さ（g）と泳ぐ深さ（m）を見ましょう。高価なものから揃える必要はありません。</p></details><details><summary>巻き方を変えるとどうなる？</summary><p><b>ただ巻き</b>　中央のボタンを長押し。一定の速さで泳がせます。</p><p><b>ストップ</b>　2秒巻いて1秒離すのを繰り返します。止めた瞬間に食いつく魚もいます。</p><p><b>軽い誘い</b>　少し巻き、左の「誘う」を押します。逃げる小魚のようにルアーが跳ね上がります。</p></details>'
 }
-function coach37(){
- const f=siteFor(pond),list=choices37(f,pond),o=list[0]
- let html='<section class="learn37"><small>はじめての釣り　／　道具編</small><h2>どのルアーを使う？</h2><small>'+report(f,pond)+'</small>'
- if(o){
-  const {n,id,z,goal}=o
-  html+='<article><strong>手持ちのおすすめ　<br>'+fishes[id][0]+'狙い</strong><div class="pick37">'+pic(n)+'<b>'+items[n][0]+'<br>'+models[n][1]+' g ・ '+(n===lure?'装備中':'所持済み')+'</b></div>この魚は'+band(z)+'（水面から約'+goal.toFixed(1)+' m）を好みます。'+method37(o)+'<p>'+match25(models[n][1],rod)+'</p>'+btn('このルアーで魚影を狙う','aim37('+n+')','cta')+'<small>風に合わせて狙いを調整します。次は「投げる」をタップ。</small></article>'
-  if(list.length>1)html+='<details><summary>ほかの手持ちと比べる</summary>'+list.slice(1).map(x=>'<p><b>'+items[x.n][0]+'　'+models[x.n][1]+' g</b><br>'+fishes[x.id][0]+'・'+band(x.z)+'向き。'+method37(x)+'</p>'+btn('これで狙う','aim37('+x.n+')')).join('')+'</details>'
- }else html+='<article>今の条件では手持ちのルアーで狙える魚がいません。場所を変えてみましょう。'+btn('手持ちで釣れる場所を探す','draft={...field,b:pond};rescue()','cta')+'</article>'
- pop(html+basics37()+btn('投げ方から練習する','practice37(0)')+btn('釣り場を選ぶ','plan()')+'</section>')
+// Session only: a recommendation never changes inventory, the fish pool or the odds.
+let speechUntil39=0,help39=null,route39=null,miss39=null,receipt39=null
+function say39(){speechUntil39=performance.now()+4800}
+function coach37(){help39={atShop:false};consultLure39(miss39?.sp===field.sp&&miss39.n===lure?2:0)}
+function consultLure39(tab=0,id=-1,sp=field.sp,view=0){
+ const spot=spots[sp]
+ if(!openSpot(spot))return plan()
+ const f=liveAt(moveToSpot(field,spot),spot.b),b=spot.b
+ const atShop=!!help39?.atShop&&page===0
+ const state=help39={atShop,tab,id,sp,view,f,plans:[]}
+ const base='consultLure39('
+ const nav=['おまかせ','魚で選ぶ','釣れない'].map((t,j)=>btn(t,base+j+',-1,'+sp+')',tab===j?'cta':'')).join('')
+ const place=spot.name+'・'+spot.label
+ const panel=h=>{
+  say39()
+  pop('<section class="learn37 advice39 '+(atShop?'host38':'')+'"><h2>ナギのルアー相談</h2><small>'+place+'　'+skyOf(f,b)+' ・ 推定水温 '+temps(f,b).wt+'℃</small><div class="ask38">'+nav+'</div>'+h+'<details><summary>道具の選び方・練習・売り場</summary>'+basics37()+btn('投げ方を練習する','practice37(0)')+btn('釣り場を変更','plan()')+btn('海ルアー一覧','list27(1)')+btn('淡水ルアー一覧','list27(4)')+'</details></section>')
+ }
+ if(f.air==null&&!f.failed){
+  panel('<article>今の気温と天気を確認しているよ。</article>')
+  state.waiting=true;requestWeather(f,b);return
+ }
+ if(tab===1&&id<0){
+  const mine=new Set(),possible=new Set()
+  for(let n=b?60:0;n<(b?100:60);n++)for(const e of fieldPool(n,f)){
+   possible.add(e.id);if(owns(n))mine.add(e.id)
+  }
+  state.mine=mine;state.possible=possible
+  state.ids=fishes.map((_,i)=>i).sort((i,j)=>Number(mine.has(j))-Number(mine.has(i))||Number(possible.has(j))-Number(possible.has(i))||fishes[i][0].localeCompare(fishes[j][0],'ja'))
+  panel('<p>ここで手持ちで狙えるのは <b>'+mine.size+' 種</b>。魚を選んでね。</p><input id="fishSearch39" type="search" placeholder="全'+fishes.length+'種から検索　例：あじ" aria-label="釣りたい魚の名前" oninput="filterFish39()"><div id="found39"></div>')
+  filterFish39();return
+ }
+ const targeted=id>=0,fail=tab===2,prior=miss39?.sp===sp&&miss39.n===lure?miss39:null
+ const retry=fail&&prior&&prior.id!=null&&factor(prior.id,f,b)>0?prior.id:id
+ let list=picks39(f,b,retry)
+ if(!list.length&&fail)list=picks39(f,b)
+ const owned=list.filter(p=>p.owned),current=list.find(p=>p.n===lure)
+ let pick=owned[0]||list[0],intro='',alt=false
+ if(!pick){
+  const unavailable=targeted?fishes[id][0]+'は今のこの場所では狙えないよ。':'ここでは今、魚の反応が見込めないよ。'
+  panel('<article>'+unavailable+'</article>'+move39(f,id)+btn('ここで釣れる魚から選ぶ','consultLure39(1,-1,'+sp+')'))
+  return
+ }
+ if(fail&&current){
+  const swap=owned.find(p=>p.n!==lure)
+  if(prior?.hooked){
+   pick=current;intro='魚は食いついているよ。ルアーはそのままで大丈夫。'+prior.hint
+  }else if(prior&&prior.close<.54){
+   pick=current;intro='前は波紋から離れていたよ。今度は風を考えて、ぼくが狙いを合わせるね。'
+  }else if(swap&&(swap.score>current.score||prior?.tries>=2)){
+   pick=swap;intro='手持ちを替えてみよう。'+difference39(current,pick)
+  }else{
+   pick=current;alt=(prior?.style??route39?.tip?.style??current.style)===current.style
+   intro='まずは買わずに、同じ一本で巻き方を変えてみよう。'
+  }
+ }else if(fail)intro='今のルアーではこの条件に合わないよ。'+(owned.length?'手持ちを替えよう。':'')
+ const main=pick
+ const other=owned.find(p=>p.n!==main.n)
+ const storePick=list.find(p=>!p.owned&&p.fitRod&&p.n!==main.n)||list.find(p=>!p.owned&&p.n!==main.n)
+ if(view===1&&storePick){pick=storePick;alt=false;intro=difference39(main,pick)}
+ if(view===2&&other){pick=other;alt=false;intro=difference39(main,pick)}
+ const tip=alt?pick.alternate:pick,n=pick.n
+ state.plans.push(tip)
+ const move=sp!==field.sp
+ const status=pick.owned?(n===lure?'装備中':'手持ち'):'未所持 ・ '+money(price(n))
+ const heading=(pick.owned?'手持ちで':'買い足して')+fishes[pick.id][0]+'を狙うなら'
+ const m=v=>+v.toFixed(1)+' m'
+ const depthInfo='魚は約'+m(pick.depth)+'。'+(tip.peak<.05?'水面で誘おう。':tip.peak+.10<pick.depth?'まず約'+m(tip.peak)+'まで潜らせて上を通そう。':'約'+m(tip.peak)+'まで探れるよ。')
+ if(!intro&&pick.owned&&!pick.fitRod)intro=match25(models[n][1],rod)
+ if(!intro&&pick.owned&&targeted&&pick.depth-tip.peak>.65&&storePick&&storePick.score>pick.score&&storePick.peak>tip.peak+.4)intro='手持ちだと浅め。もっと深く探るなら「'+items[storePick.n][0]+'」も候補だよ。'
+ if(!intro&&!owned.length)intro='この'+(targeted?'魚':'場所')+'に合う手持ちはないよ。'+(targeted?'下の一本なら狙えるよ。':'場所を替えれば、買わずに始められるかも。')
+ if(!intro&&view===0&&current&&current.n!==n)intro=difference39(current,pick)
+ const cta=pick.owned?btn(move?'ここへ移動して魚影を狙う':n===lure?'このまま魚影を狙う':'装備を替えて魚影を狙う','use39()','cta'):btn('商品を見る　'+money(price(n)),'product39()')
+ const targetText=pick.depth>tip.peak+.1?'魚の上を通して誘う':'魚のいる深さを通す'
+ const detail=alt?'まずは'+band(feeding[pick.id][0])+'の'+fishes[pick.id][0]+'に違う動きを見せよう。'+match25(models[n][1],rod):pick.why
+ const back=base+tab+','+id+','+sp+',0)'
+ let html=(intro?'<p class="bubble39">'+intro+'</p>':'')+'<div class="pick37">'+pic(n)+'<div><small>'+heading+'</small><b>'+items[n][0]+'</b><small>'+models[n][1]+' g ・ '+status+'</small></div></div>'+
+ '<div class="move39"><b>'+tip.short+'</b><div>'+depthInfo+'</div></div>'+cta+
+ (pick.owned?'<small>自動で狙うよ。「投げる」を短く押してね。</small>':'')+
+ '<details><summary>巻き方と理由　・　'+targetText+'</summary><p><b>'+tip.how+'</b></p><p>'+detail+'</p><p>巻き始めの数秒で探る深さの目安</p>'+scale39(tip,depth37(b,f.z))+'</details>'
+ if(!owned.length)html+=(targeted?'':move39(f,-1))+btn('買わずに手持ちで釣れる場所を探す','draft={...field,b:pond};rescue()')
+ if(view)html+=btn('最初の提案に戻る',back)
+ else{
+  if(other)html+=btn('ほかの手持ちと比べる',base+tab+','+id+','+sp+',2)')
+  if(storePick&&owned.length)html+=btn('買い足すなら？　'+money(price(storePick.n))+'の候補',base+tab+','+id+','+sp+',1)')
+ }
+ if(targeted)html+=btn('ほかの魚を選ぶ','consultLure39(1)')
+ panel(html)
 }
-function aim37(n){
- if(!owns(n)||!fieldPool(n,siteFor(pond)).length)return coach37()
- equip(n)
+function scale39(tip,max){
+ const pct=v=>bound(v/max*100,0,100)
+ return '<div class="depth39"><div style="width:'+pct(tip.peak)+'%"></div><i style="left:'+pct(tip.depth)+'%"></i></div><small>緑の端　ルアー 約'+(+tip.peak.toFixed(1))+' m<br>金の線　魚の目安 約'+(+tip.depth.toFixed(1))+' m　／　底 '+max+' m</small>'
+}
+function difference39(a,b){
+ const old=items[a.n][0],d=b.peak-a.peak
+ return old+'と比べて、'+(!a.fitRod&&b.fitRod?'今の竿に合う重さだよ。':Math.abs(d)>.24?'巻き始めに約'+Math.abs(d).toFixed(1)+' m'+(d>0?'深い':'浅い')+'ところを探れるよ。':a.style!==b.style?['押し続けるだけで試せるよ。','巻くのを止めて魚を誘えるよ。','竿先を動かす誘い方を試そう。'][b.style]:!b.owned?'深さは似ているよ。急いで買う必要はないよ。':'深さは似ているから、別の形への反応を試そう。')
+}
+function filterFish39(offset=0){
+ const q=($('#fishSearch39').value||'').trim().normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))
+ const {ids,mine,possible,sp}=help39,found=ids.filter(i=>fishes[i][0].includes(q))
+ $('#found39').innerHTML=found.length?'<div class="fishGrid39">'+found.slice(offset,offset+8).map(i=>btn(fishes[i][0]+'<small>'+(mine.has(i)?'手持ちでOK':possible.has(i)?'別のルアー':'場所・条件を確認')+'</small>','consultLure39(1,'+i+','+sp+')',mine.has(i)?'mine39':'')).join('')+'</div><div class="ask38">'+(offset?btn('前へ','filterFish39('+(offset-8)+')'):'')+(found.length>offset+8?btn('次へ　'+(offset+8)+' / '+found.length,'filterFish39('+(offset+8)+')'):'')+'</div>':'<p>ひらがなかカタカナで、短く入力してみてね。</p>'
+}
+function move39(f,id){
+ const ds=id<0?spots:places19[id]
+ let match=null,best=-1
+ const gear=[...stock].filter(n=>n<100&&(id<0||targets(n).includes(id)))
+ for(const s of ds){
+  if(s.id===f.sp||!openSpot(s))continue
+  const a=liveAt(moveToSpot(f,s),s.b)
+  if(id>=0&&!factor(id,a,s.b))continue
+  const free=gear.some(n=>+(n>=60)===s.b&&fieldPool(n,a).some(e=>id<0||e.id===id))
+  if(!free&&id<0)continue
+  const rank=Number(free)*4+Number(s.p===f.p)*2+Number(s.b===f.b)
+  if(rank>best){best=rank;match=s}
+  if(rank===7)break
+ }
+ if(match)return '<p>'+(best>=4?'手持ちで試せる候補':'別の釣り場の候補')+'。移動前に現地の条件を確認するよ。</p>'+btn(regions[match.p-1]+'・'+match.label+'を確認','consultLure39('+(id<0?0:1)+','+id+','+match.id+')','cta')
+ if(id<0)return btn('釣り場の条件を見る','plan()')
+ const [lo,hi,,months]=ecology[id]
+ const later=ds.find(v=>!openSpot(v))
+ return '<p>'+fishes[id][0]+'の目安は水温'+lo+'〜'+hi+'℃、'+(months.length===12?'通年':Array.from(months,c=>parseInt(c,16)+'月').join('・'))+'。'+(later?'累計'+later.need+'匹で'+later.label+'が開くよ。':'')+'</p>'+btn('生息地と解放条件を見る','pickLocation('+id+')')
+}
+function askRack39(b){
+ const f=siteFor(b)
+ if(page===0&&consult38&&consult38(f.sp))return
+ help39={atShop:false};consultLure39(0,-1,f.sp)
+}
+function product39(){
+ const tip=help39.plans[0]
+ receipt39={tip,sp:help39.sp}
+ show(tip.n)
+}
+function use39(tip=help39.plans[0],sp=help39.sp){
+ const s=spots[sp]
+ if(!openSpot(s)||!tip||!owns(tip.n))return coach37()
+ const f=liveAt(moveToSpot(field,s),s.b)
+ if((f.air==null&&!f.failed)||+(tip.n>=60)!==s.b||!fieldPool(tip.n,f).some(e=>e.id===tip.id))return consultLure39(1,tip.id,sp)
+ route39={tip,sp};receipt39=null
+ draft=f;applySite(tip.n)
  rig.dest=rig.range;rig.aim=bound(rig.hot-rig.wind*.017*rig.range,.05,.95)
- $('#guide').textContent='魚影に照準を合わせました。中央を短くタップ！'
+ $('#guide').textContent=fishes[tip.id][0]+'狙い　中央を短くタップ → '+tip.short
 }
+function returnTip39(){
+ const {tab,id,sp,view}=help39
+ consultLure39(tab,id,sp,view)
+}
+function lost39(msg){
+ if(msg.startsWith('回収'))return
+ const hooked=['fight','net','bite','nibble'].includes(phase)
+ const prior=miss39?.sp===field.sp&&miss39.n===lure?miss39.tries:0
+ miss39={sp:field.sp,n:lure,hooked,hint:msg,tries:prior+1,style:rig.tip39?.style,id:rig.tip39?.id,close:rig.close}
+}
+function guideCast39(r){
+ const plan=route39?.sp===castSite.sp&&route39.tip.n===lure&&castPool.some(e=>e.id===route39.tip.id)?route39.tip:null
+ const tip=r.tip39=plan||picks39(castSite,pond,-1,lure)[0]
+ if(!plan)route39=null
+ stage('retrieve',tip?fishes[tip.id][0]+'狙い　'+tip.short:swimType(lure)[0],'長押しで巻く')
+ if(plan){r.cue=tip.wait?'sink':'wind';r.cueAge=0;prompt39(r,0)}
+}
+function prompt39(r,dt){
+ const {style,wait,id}=r.tip39
+ const wind=wait&&style?.5:1,hold=style===1&&wait?1.5:1
+ let cue=r.cue
+ if(cue==='sink'&&r.age>=wait)cue=style===2?'jerk':'wind'
+ if(cue==='wind'){
+  r.cueAge=r.held?r.cueAge+dt:0
+  if(style&&r.cueAge>=wind)cue=style===1?'pause':'jerk'
+ }else if(cue==='jerk'&&r.jerk>0)cue='pause'
+ else if(cue==='pause'){
+  r.cueAge=!r.held?r.cueAge+dt:0
+  if(r.cueAge>=(style===2?(wait?1:.5):hold))cue='wind'
+ }
+ if(cue!==r.cue){r.cue=cue;r.cueAge=0}
+ const text=fishes[id][0]+' ・ '+(cue==='sink'?'触らずに沈める':cue==='jerk'?'中央を離して、左の「誘う」を押す':cue==='pause'?'指を離して待つ':r.held?'そのまま巻く':'今、中央を長押し')
+ if($('#guide').textContent!==text)$('#guide').textContent=text
+}
+
 function instructions(){
  pop('<section class="learn37"><small>はじめての釣り　／　操作編</small><h2>最初の一匹を釣ろう</h2>'+btn('練習する　投げてからすくうまで','practice37(0)','cta')+btn('今の釣り場でルアーを選ぶ','coach37()')+'<article><b>1　魚を探す</b><p>「魚影」の下の白い波紋をタップ。金色の照準が動いたら「投げる」を短く押します。距離は自動です。</p><b>2　エサを動かす</b><p>中央を長押しすると、糸が巻かれてルアーが泳ぎます。着水後の案内を見て、巻き方を変えてみましょう。</p><b>3　魚に針を掛ける</b><p>「コツッ」は魚がつついた合図。指を離して待ち、「合わせる！」が出た瞬間に中央を押し直します。</p><b>4　糸を切らずに引き寄せる</b><div class="line37">青・巻く　　 緑・保つ　　 赤・離す</div><p>魚が走ったら離し、落ち着いたら長押し。下のゲージが緑に収まるよう調整します。足元まで来たら指を離し、4秒以内に「タモですくう」で網に入れます。</p></article>'+basics37()+'<details><summary>逃げられたらどうする？</summary><p>反応がない → 波紋の近くへ投げ、次は巻く途中で1秒止めてみましょう。魚の％は魚種の基本比率で、一投で釣れる確率とは違います。</p><p>糸が切れる → 魚が走る間は離します。左のドラグ（強く引かれると糸を出す仕組み）を「弱」にすると切れにくくなります。最初は「中」で十分です。</p><p>針が外れる → 青に入りそうなら短く巻きます。魚が走っていても、糸の緩みに注意しましょう。</p></details><details><summary>慣れたら遠くまで投げたい</summary><p>風向きの矢印と反対側に少しずらして狙い、中央を長押し。飛距離の白い線が金色に重なったら離します。PCではスペースキーでも操作できます。</p></details>'+btn('釣りに戻る','dialog.close()')+'</section>')
 }
@@ -1637,7 +1883,7 @@ function pressRod(){
  let r=rig
  if(phase==='idle'){
  if(field.live){refreshTime();if(field.air==null&&!field.failed)return}
- castPool=fieldPool(lure);if(!castPool.length)return plan()
+ castPool=fieldPool(lure);if(!castPool.length)return coach37()
  castSite={...field,wear:outfit.filter(Number.isInteger)};r.held=true;r.power=0
  stage('charge','狙った飛距離で離す　｜　短く押すと距離アシスト','離して投げる')
  }else if(phase==='retrieve'||phase==='fight')r.held=true
@@ -1703,12 +1949,12 @@ function fishingTick(dt){
  let r=rig;r.age+=dt
  if(phase==='charge')r.power=.5-.5*Math.cos(r.age*2.35)
  if(phase==='flight'&&r.age>.68){
- const tip=lesson37(lure,castSite)[0]
- stage('retrieve',tip?fishes[tip.id][0]+'狙い　'+(tip.wait>=.5?tip.start+'、':'')+tip.action:swimType(lure)[0],'長押しで巻く')
+ guideCast39(r)
  }else if(phase==='retrieve'){
  r.pause=r.held||r.jerk>0?0:r.pause+dt;r.jerk=Math.max(0,r.jerk-dt)
  r.distance-=dt*(r.held?r.max*(.087*reelSpec[reel][2]):.06)
  swimLure(r,dt)
+ if(r.cue)prompt39(r,dt)
  r.x=bound(r.x+dt*r.flow*(r.held?.4:1),.04,.96)
  r.probe+=dt
  if(r.distance<=1.5||r.age>22)return lose('反応なし。次は波紋を狙い、巻く途中で止めてみよう')
@@ -1767,7 +2013,7 @@ function dial(a,t){
 }
 function land(){
  if(phase!=='net'||step!==stats.need)return
- soundCue('land');let id=target,cm=lengthCM,first=!log.some(r=>r[0]===id),record=!log.some(r=>r[0]===id&&r[1]>=cm),earned=payout(id,cm,first,record,++streak)
+ miss39=null;soundCue('land');let id=target,cm=lengthCM,first=!log.some(r=>r[0]===id),record=!log.some(r=>r[0]===id&&r[1]>=cm),earned=payout(id,cm,first,record,++streak)
  let count=new Set(log.map(r=>r[0])).size+1,bonus=first&&(count%4===0||count===fishes.length)?count*40:0;let technique=(rig.precise?25:0)+(rig.cleanHook?15:0)
  castSite.trip=[Math.round(rig.start),Math.round(rig.hookDepth*rig.depthMax*10),rig.motion,Math.ceil(rig.elapsed),technique]
  let gearBonus=[rod,reel].filter(n=>!initial.includes(n)&&!uses(n)&&(isReel(n)||models[lure][1]<=rodSpec[n][3])).length*80
@@ -1780,7 +2026,7 @@ function hunt(id){
  let b=fresh(id),f=siteFor(b),scores=[],rate=n=>scores[n]??=(targets(n).includes(id)?fieldPool(n,f).find(e=>e.id===id)?.p||0:0)
  let list=Array.from({length:100},(_,n)=>n).filter(n=>rate(n))
  let [lo,hi,best,months,hab,peak]=ecology[id]
- let hint='<div style="text-align:center" class="species19">'+specimen(id,false)+(id>=214?'<br><small>水槽CG</small>':'')+'</div>'+'<p class=localfish>ゲーム内の条件　／　'+waterName(b)+'　'+Array.from(hab,k=>zones[b][k]).join('・')+'<br>水温 '+lo+'〜'+hi+'℃　適温 '+best+'℃<br>好時合　'+Array.from(peak,k=>hours[k]).join('・')+'<br>対象月　'+(months.length===12?'通年':Array.from(months,k=>parseInt(k,16)).join('・')+'月')+(id===7?'（沖縄は通年）':id===15?'（北海道限定）':'')+'</p>'
+ let hint=btn('この魚のルアーをナギに相談','help39={atShop:false};consultLure39(1,'+id+')','cta')+'<div style="text-align:center" class="species19">'+specimen(id,false)+(id>=214?'<br><small>水槽CG</small>':'')+'</div>'+'<p class=localfish>ゲーム内の条件　／　'+waterName(b)+'　'+Array.from(hab,k=>zones[b][k]).join('・')+'<br>水温 '+lo+'〜'+hi+'℃　適温 '+best+'℃<br>好時合　'+Array.from(peak,k=>hours[k]).join('・')+'<br>対象月　'+(months.length===12?'通年':Array.from(months,k=>parseInt(k,16)).join('・')+'月')+(id===7?'（沖縄は通年）':id===15?'（北海道限定）':'')+'</p>'
  hint+=tips19(id)+'<p>対応例　'+Array.from({length:100},(_,i)=>i).filter(n=>targets(n).includes(id)).slice(0,3).map(n=>items[n][0]).join(' ・ ')+'</p>';if(!list.length||b!==pond)return pop('<h2>'+fishes[id][0]+'を狙う</h2>'+hint+'<p>現在の釣り場では対象外です。</p>'+btn('魚図鑑へ','book()'))
  list.sort((a,b)=>Number(owns(b))-Number(owns(a))||rate(b)-rate(a)||price(a)-price(b))
  pop('<h2>'+fishes[id][0]+'を狙う</h2>'+wallet()+hint+'<p>'+report(f,b)+'　／　対応ルアー '+list.length+' 種</p>'+list.map(n=>btn(pic(n,true)+items[n][0]+'　'+rate(n)+'%　'+(owns(n)?'装備する':money(price(n))),owns(n)?'equip('+n+')':'show('+n+')','row')).join('')+btn('魚図鑑へ','book()'))
@@ -2652,7 +2898,7 @@ clearRoom29=()=>{
  })
  for(const asset of assets)asset.dispose()
  R.renderLists.dispose()
- display29=null;active29=0;drag=null;dx=dz=0;keys={}
+ staffRig39=null;display29=null;active29=0;drag=null;dx=dz=0;keys={}
 }
 function merge38(p,n,sphere33){
  p.updateWorldMatrix(true,true)
@@ -2676,69 +2922,173 @@ function merge38(p,n,sphere33){
  const model=mesh(p,g,new T.MeshStandardMaterial({vertexColors:true,roughness:.76}),0,0,0)
  model.userData.n=n;model.userData.allSides=true;hits.push(model)
 }
-const stations38={1:[-3.34,-3.88,.86],6:[-2.56,-2.04,.69],5:[2.65,1.58,-.85]}
+// The staff share the shop renderer and only the current room owns a rig.
+let staffRig39=null,poseTime39=-1000,frameTime39=-1000
+const reduced39=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+const stations38={1:[-3.02,-3.64,.59,1.5,.68],6:[-2.56,-2.04,.69,1.25,1.26],5:[2.72,1.58,-.85,.61,-1.56]}
 function makeHost38(id){
- const [x,z,a]=stations38[id],root=add(display29,new T.Group(),x,0,z);root.rotation.y=a
+ const [x,z,angle,dx,dz]=stations38[id],base=add(display29,new T.Group(),x,0,z)
  const fox=id===6,bun=id===5,fur=fox?0xde6525:bun?0xffefcf:0x975532,cream=0xffe4b8,ink=0x211720,rose=0xff9584,trim=0xffbb45,coat=fox?0x19404a:bun?0x993e50:0x117577
  const sphere=new T.SphereGeometry(1,compact?14:20,compact?10:14)
+ const root=add(base,new T.Group(),0,-.088,0)
+ const torso=add(root,new T.Group(),0,0,0),neck=add(torso,new T.Group(),0,1.04,0)
+ const arms=[],legs=[],ears=[]
+ // Model each rigid piece in the same bind pose, then pivot at the actual joint.
+ let part
  function ball(x,y,z,w,h,d,c,r=0){
-  const m=mesh(root,sphere,c,x,y,z);m.scale.set(w,h,d);m.rotation.z=r;return m
+  const m=mesh(part,sphere,c,x,y,z);m.scale.set(w,h,d);m.rotation.z=r;return m
  }
- cyl(root,0,.045,0,.49,.09,0x213537)
- cyl(root,0,.093,0,.477,.012,trim)
- cyl(root,0,.105,0,.45,.015,0x805338)
- ball(.27,.53,-.24,.18,bun?.17:.44,.19,fur,-.62)
- if(fox)ball(.49,.84,-.24,.146,.19,.159,cream,-.58)
- ball(0,.66,0,.337,.417,.266,coat)
- ball(0,1.35,0,.446,.383,.361,fur)
- ball(0,1.21,.121,.418,.237,.261,bun?0xfff5d9:cream)
+ function joint(parent,x,y,z,build){
+  part=new T.Group()
+  build()
+  merge38(part,null,sphere)
+  const m=hits[hits.length-1];m.geometry.translate(-x,-y,-z)
+  m.userData.host38=id
+  return add(parent,m,x,y-(parent===neck?1.04:0),z)
+ }
+ const shadow=new T.MeshBasicMaterial({color:0x130d0d,transparent:true,opacity:.29,depthWrite:false})
+ const shade=mesh(base,new T.CircleGeometry(.43,24),shadow,0,.023,0)
+ shade.rotation.x=-Math.PI/2;shade.scale.y=.71
+ const tail=joint(torso,0,.46,-.19,()=>{
+  ball(.209,.52,-.29,.153,bun?.15:.39,.163,fur,-.79)
+  if(fox)ball(.46,.755,-.30,.135,.18,.14,cream,-.72)
+ })
+ joint(torso,0,.5,0,()=>{
+  ball(0,.66,0,.337,.417,.266,coat)
+  ball(0,.996,.02,.299,.075,.265,trim)
+  ball(-.108,.909,.217,.063,.166,.042,trim,-.48)
+  box(part,0,.639,.267,.012,.45,.012,0x142936)
+  box(part,.143,.694,.24,.119,.075,.015,0xffeac5).rotation.y=.38
+  box(part,.143,.695,.251,.075,.021,.015,coat).rotation.y=.38
+  for(let s of [-1,1])box(part,s*.167,.539,.226,.112,.026,.018,trim).rotation.y=s*.43
+ })
+ joint(neck,0,1.35,0,()=>{
+  ball(0,1.35,0,.446,.383,.361,fur)
+  ball(0,1.21,.121,.418,.237,.261,bun?0xfff5d9:cream)
+  ball(0,1.289,.425,.057,.039,.027,bun?0xb26159:ink)
+  for(let s of [-1,1]){
+   if(fox)ball(s*.334,1.236,.118,.17,.093,.126,cream,s*.35)
+   ball(s*.276,1.278,.301,.054,.024,.018,rose)
+   ball(s*.063,1.245,.377,.08,.065,.05,0xfff1d6)
+   ball(s*.045,1.183,.385,.053,.009,.009,ink,s*.27)
+   if(id===1)for(let i=0;i<2;i++)ball(.288*s,1.221-i*.043,.32,.106,.006,.008,0x573225,s*(.1-i*.25))
+  }
+  if(id===1){
+   ball(0,1.658,0,.339,.171,.313,coat)
+   ball(0,1.618,.249,.336,.043,.241,coat)
+   ball(0,1.734,.287,.057,.043,.022,trim)
+  }
+  if(bun){
+   for(let s of [-1,1])ball(-.304+s*.061,1.644,.167,.075,.062,.057,coat,s*.43)
+   ball(-.304,1.644,.207,.043,.043,.044,trim)
+  }
+ })
+ const eyes=joint(neck,0,1.381,.333,()=>{
+  for(let s of [-1,1]){
+   ball(s*.184,1.381,.333,.045,.061,.035,ink)
+   ball(s*.177,1.406,.365,.014,.017,.008,0xffffff)
+  }
+ })
+ const mouth=joint(neck,0,1.177,.381,()=>{
+  ball(0,1.137,.379,.073,.057,.016,0x4b1920)
+  ball(0,1.113,.39,.049,.025,.009,0xfb8b86)
+ })
  for(let s of [-1,1]){
-  ball(.168*s,.205,.076,.146,.107,.211,ink)
-  ball(.158*s,.336,0,.131,.167,.143,0x162e39)
-  if(fox){
-   cyl(root,s*.285,1.746,-.015,.186,.48,fur,.009).rotation.z=-s*.26
-   cyl(root,s*.334,1.923,-.015,.06,.143,ink,.008).rotation.z=-s*.26
-   cyl(root,s*.299,1.755,.078,.102,.282,0x83352a,.005).rotation.z=-s*.26
-   ball(s*.334,1.236,.118,.17,.093,.126,cream,s*.35)
-
-  }else{
-   ball(s*(bun?.189:.37),bun?1.856:1.56,-.05,bun?.125:.119,bun?.345:.119,.098,fur,-s*.21)
-   ball(s*(bun?.195:.38),bun?1.88:1.58,.019,.067,bun?.25:.071,.04,bun?rose:0x592f23,-s*.21)
+  ears.push(joint(neck,s*.23,1.542,0,()=>{
+   if(fox){
+    cyl(part,s*.285,1.746,-.015,.186,.48,fur,.009).rotation.z=-s*.26
+    cyl(part,s*.334,1.923,-.015,.06,.143,ink,.008).rotation.z=-s*.26
+    cyl(part,s*.299,1.755,.078,.102,.282,0x83352a,.005).rotation.z=-s*.26
+   }else{
+    ball(s*(bun?.189:.37),bun?1.856:1.56,-.05,bun?.125:.119,bun?.345:.119,.098,fur,-s*.21)
+    ball(s*(bun?.195:.38),bun?1.88:1.58,.019,.067,bun?.25:.071,.04,bun?rose:0x592f23,-s*.21)
+   }
+  }))
+  legs.push(joint(root,s*.147,.413,0,()=>{
+   ball(.158*s,.205,.076,.146,.107,.211,ink)
+   ball(.147*s,.344,0,.131,.17,.143,0x162e39)
+   ball(.158*s,.183,.113,.148,.035,.196,0x425060)
+  }))
+  arms.push(joint(torso,s*.275,.824,.033,()=>{
+   ball(.29*s,.693,.061,.118,.224,.127,coat)
+   ball(.29*s,.542,.09,.114,.044,.118,trim)
+   ball(.29*s,.458,.106,.116,.126,.113,fur)
+   ball(.29*s,.47,.212,.055,.046,.013,bun?rose:0x573125)
+   for(let i=-1;i<=1;i++)ball(.29*s+i*.048,.408+Math.abs(i)*.012,.198,.016,.021,.014,bun?rose:0x573125)
+  }))
+ }
+ sphere.dispose()
+ root.rotation.y=angle
+ const span=Math.hypot(dx,dz),heading=Math.atan2(dx,dz),tau=Math.PI*2
+ let elapsed=0,along=0,step=0,wave=0,seen=false,hello=0
+ staffRig39={base,root,eyes,neck,mouth,arms,legs,angle,
+  pose(t,dt,chat,speaking){
+   const delta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b))
+   const px=C.position.x-base.position.x,pz=C.position.z-base.position.z
+   const range=Math.hypot(px,pz),face=Math.atan2(px,pz)
+   const near=range<2.42
+   if(near&&!seen)hello=t
+   seen=near
+   const turn=1-Math.exp(-dt*6.5)
+   if(!chat&&!near&&!reduced39&&!drag&&!approach30)elapsed+=dt
+   const loop=elapsed%14,forward=loop<7,u=loop%7
+   const moving=u>=2.9&&u<5.7&&!chat&&!near&&!reduced39&&!drag&&!approach30
+   let aim=chat?angle:near?face:u>2.4&&u<5.7&&!reduced39?(heading+(forward?0:Math.PI)):face
+   const old=along
+   if(moving){
+    const f=bound((u-2.9)/2.8),dest=forward?f:1-f
+    along+=bound(dest-along,-dt*.42,dt*.42)
+    base.position.set(x+dx*along,0,z+dz*along)
+    step+=Math.abs(old-along)*span*tau/.486
+   }
+   const pace=bound(Math.abs(old-along)*span/Math.max(.001,dt)/.49)
+   const inv=reduced39?0:1
+   root.rotation.y+=delta(aim,root.rotation.y)*(chat||reduced39?1:turn)
+   const bob=Math.sin(2.5*t)
+   torso.position.y=(.01*bob+.034*Math.abs(Math.sin(step))*pace)*inv
+   torso.rotation.z=inv*(.038*Math.sin(step)*pace+.009*Math.sin(t*2))
+   neck.rotation.y=inv*(bound(delta(face,root.rotation.y),-.49,.49)*(chat?.08:.85)+.069*Math.sin(t*1.96))
+   neck.rotation.z=inv*(.062*Math.sin(t*2.21)+.06*Math.sin(t*.85))
+   neck.rotation.x=inv*(.04*Math.sin(t*2.53)+(speaking?.065*Math.sin(t*7.1):0)-(near&&!chat?.13:0))
+   eyes.scale.y=reduced39?1:.075+.925*bound(Math.abs(((t+id*.49)%3.13)-1.56)/.104)
+   mouth.scale.y=speaking&&!reduced39?.17+.79*Math.abs(Math.sin(t*12.7)*Math.cos(t*3.8)):.07
+   tail.rotation.y=-.27+.4*Math.sin(t*(fox?4.2:2.6))*inv
+   const greet=!moving&&(chat||near&&t-hello<2.25||!near&&u<2.2)
+   wave+=((greet?1:0)-wave)*(reduced39?1:turn)
+   for(let i=0;i<2;i++){
+    const s=i?1:-1,a=step+i*Math.PI
+    const leg=legs[i],arm=arms[i]
+    leg.position.z=-Math.asin(Math.sin(a))*.077*pace
+    leg.position.y=.413+.067*Math.max(0,Math.cos(a))*pace
+    leg.rotation.x=.17*pace*Math.max(0,Math.cos(a))
+    arm.rotation.x=-.22-.56*Math.sin(a)*pace-(speaking&&!i?.64+.23*Math.sin(t*6):0)*inv
+    arm.rotation.z=s*(.23+.068*Math.sin(t*3.1+i)*inv+(i?wave*(1.93+.43*Math.sin(t*8.3)*inv):speaking?.36:.05))
+    ears[i].rotation.z=s*inv*(.042*Math.sin(t*2.7+i)+.22*Math.pow(Math.max(0,Math.cos(t*2.4+i*.55)),14))
+    ears[i].rotation.x=.116*Math.sin(t*3.4+i)*inv
+   }
   }
-  ball(s*.184,1.381,.333,.045,.061,.035,ink)
-  ball(s*.177,1.406,.365,.014,.017,.008,0xffffff)
-  ball(s*.276,1.278,.301,.054,.024,.018,rose)
-  ball(s*.063,1.245,.377,.08,.065,.05,0xfff1d6)
-  ball(s*.045,1.183,.385,.053,.009,.009,ink,s*.27)
-  if(id===1)for(let i=0;i<2;i++)ball(.288*s,1.221-i*.043,.32,.106,.006,.008,0x573225,s*(.1-i*.25))
-  const raised=s===1
-  ball(.35*s,raised?.888:.727,.045,.118,.259,.127,coat,raised?-.67:-.38)
-  ball(raised?.504:-.264,raised?1.077:.56,raised?.134:.224,.111,.126,.108,fur)
-  if(raised){
-   ball(.504,1.059,.237,.055,.046,.013,bun?rose:0x573125)
-   for(let i=-1;i<=1;i++)ball(.504+i*.048,1.131-Math.abs(i)*.012,.226,.016,.021,.014,bun?rose:0x573125)
-  }
  }
- ball(0,1.289,.425,.057,.039,.027,bun?0xb26159:ink)
- ball(0,.996,.02,.299,.075,.265,trim)
- ball(-.108,.909,.217,.063,.166,.042,trim,-.48)
- box(root,0,.639,.267,.012,.45,.012,0x142936)
- box(root,.143,.694,.24,.119,.075,.015,0xffeac5).rotation.y=.38
- box(root,.143,.695,.251,.075,.021,.015,coat).rotation.y=.38
- if(id===1){
-  ball(0,1.658,0,.339,.171,.313,coat)
-  ball(0,1.618,.249,.336,.043,.241,coat)
-  ball(0,1.734,.287,.057,.043,.022,trim)
- }
- if(bun){
-  for(let s of [-1,1])ball(-.304+s*.061,1.644,.167,.075,.062,.057,coat,s*.43)
-  ball(-.304,1.644,.207,.043,.043,.044,trim)
- }
- merge38(root,null,sphere)
- const body=hits[hits.length-1];body.userData.host38=id
- const sign=label(root,0,.362,.36,.87,.167,hosts38[id][1]+' に相談  ›','#0d343b','#ffe4a7')
- sign.userData={host38:id,allSides:true};hits.push(sign)
+ poseTime39=frameTime39=-1000
 }
+function tickHost39(ms,chat){
+ if(!staffRig39)return false
+ const elapsed=ms-poseTime39
+ if(elapsed<(compact?(lite31?80:50):33)&&!dirty&&!chat)return false
+ poseTime39=ms
+ staffRig39.pose(ms*.001,Math.min(.095,elapsed*.001),chat,chat&&ms<speechUntil39)
+ const p=staffRig39.base.position
+ const dx=p.x-C.position.x,dz=p.z-C.position.z
+ const depth=-dx*Math.sin(yaw)-dz*Math.cos(yaw)
+ return !reduced39&&depth>-.6&&Math.abs(dx*Math.cos(yaw)-dz*Math.sin(yaw))<1+depth*C.aspect*Math.tan(C.fov*Math.PI/360)
+}
+function portrait39(){
+ const {base,angle:a}=staffRig39,{x,z}=base.position
+ const d=Math.max(active29===5?3.21:active29===6?2.94:2.72,.32+1.04/C.aspect)
+ C.fov=64;C.updateProjectionMatrix()
+ C.position.set(x+Math.sin(a)*d,1.26-(active29===5?.245:.27)*(d-.28),z+Math.cos(a)*d)
+ C.rotation.set(0,a,0,'YXZ')
+}
+
 function loadRoom29(id){
  if(active29===id)return
  clearRoom29()
@@ -3239,16 +3589,16 @@ let yaw=0,pitch=0,drag,dx=0,dz=0,keys={},last=0,dirty=true
 const pad=$('#pad'),buttons=[...document.querySelectorAll('#focus button')],screen3=R.domElement
 let cameraMode=0,restore38=null
 const call38=$('#ask38')
-consult38=()=>{
- if(page!==0||!active29||dialog.open)return
- const [x,z,a]=stations38[active29]
+consult38=(sp=null)=>{
+ if(page!==0||!active29||sp!==null&&active29!==1||dialog.open&&sp===null)return false
+ if(restore38&&sp!==null){help39={atShop:true};consultLure39(0,-1,sp);return true}
+ approach30=null;walk30=0;dx=dz=0;keys={}
  restore38={pos:C.position.clone(),yaw,pitch,fov:C.fov,room:active29}
- const d=Math.max(active29===5?3.2:active29===6?2.88:2.55,.32+.97/C.aspect)
- C.fov=64;C.updateProjectionMatrix()
- C.position.set(x+Math.sin(a)*d,1.34-(active29===5?.263:.29)*(d-.28),z+Math.cos(a)*d)
- C.rotation.set(0,a,0,'YXZ')
+ portrait39()
+ staffRig39.pose(performance.now()/1000,.09,true,false)
  R.render(S,C);alignPhotos()
- talk38(active29)
+ if(sp!==null){help39={atShop:true};consultLure39(0,-1,sp)}else talk38(active29)
+ return true
 }
 dialog.addEventListener('close',()=>{
  if(!restore38)return
@@ -3260,6 +3610,7 @@ dialog.addEventListener('close',()=>{
 function go(i){
  if(page!==0&&shopReady)return
  walk30=0;step30=0;approach30=null
+ const greet39=!i
  if(!i)i=1
  loadRoom29(i===3||i===8?1:roomOf(i)||active29||1)
  for(const b of buttons){
@@ -3290,6 +3641,10 @@ function go(i){
  if([2,6].includes(i))d=Math.max(small?3.45:(innerWidth<=1120?4.3:4.02),.84+1.64/(asp*Math.tan(C.fov*Math.PI/360)))
  yaw=p.rotation.y;pitch=i===9?-.14:0
  d=Math.min(d,7.54);C.position.set(p.position.x+Math.sin(yaw)*d,i===5?1.27:i===9?1.25:i===8?1.15:i===7?1.42:1.53,p.position.z+Math.cos(yaw)*d)
+ }
+ if(greet39){
+  C.position.set(-.56,1.39,.98);yaw=.39;pitch=-.104;cameraMode=-1
+  buttons.forEach(el=>{if(el.dataset.rack)el.classList.remove('on')})
  }
  dirty=true
 }
@@ -3347,7 +3702,7 @@ function doorTap(ray){
  return true
 }
 function ok(x,z){
- const [hx,hz]=stations38[active29];if(Math.hypot(x-hx,z-hz)<.67)return false
+ const {x:hx,z:hz}=staffRig39.base.position;if(Math.hypot(x-hx,z-hz)<.67)return false
  if(active29===1&&Math.abs(x+2.22)<.52&&Math.abs(z+4.50)<.46)return false
  if(active29!==1&&z< -4.87)return false
  if(z>4.22||z< -7.16||Math.abs(x)>4.40)return false
@@ -3370,7 +3725,7 @@ function ok(x,z){
 let lastDoor='none'
 function entrance(dt){
  if(dirty){
-  const [x,z]=stations38[active29]
+  const {x,z}=staffRig39.base.position
   const near=Math.hypot(C.position.x-x,C.position.z-z)<1.68
   const t=near?hosts38[active29][1]+'と話す':({1:'🦦',5:'🐰',6:'🦊'})[active29]+' 相談'
   if(call38.textContent!==t)call38.textContent=t
@@ -3391,6 +3746,12 @@ go(0)
 function draw(t){if(shopFailed18)return;monitor31(t);let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
 if(!page&&(a||b)&&!dialog.open){let p=C.position,x=p.x+(a*Math.cos(yaw)+b*Math.sin(yaw))*dt*2.3,z=p.z+(b*Math.cos(yaw)-a*Math.sin(yaw))*dt*2.3;approach30=null;walk30=0;if(!walkDoor30(x,z)){if(ok(x,p.z))p.x=x;if(ok(p.x,z))p.z=z}
  cameraMode=-1;dirty=true;buttons.forEach(b=>{if(b.dataset.rack)b.classList.remove('on')})}
+if(!page&&!document.hidden&&dialog.open&&restore38&&staffRig39&&info.querySelector('.host38')&&t-frameTime39>(compact?(lite31?83:50):33)){
+  if(!reduced39||dirty){
+   if(dirty)portrait39()
+   tickHost39(t,true);R.render(S,C);frameTime39=t;dirty=false
+  }
+ }
 if(!page&&!document.hidden&&!dialog.open){
  if(approach30){
   const a=approach30
@@ -3404,11 +3765,12 @@ if(!page&&!document.hidden&&!dialog.open){
   const shift=Math.min(walk30,dt*2.4)
   C.position.x+=step30*shift;walk30-=shift;dirty=true
  }
+ const animate39=tickHost39(t,false)
  entrance(dt)
  if(!dirty&&sharpAt35&&t>=sharpAt35)sharp35()
  if(t>1&&t-lastUpdate>1500){lastUpdate=t;localConditions(Date.now())}
  let visible=C.position.z< -4.8||Math.cos(yaw)>-.46
- if((!compact||t-lastOcean>30)&&(dirty||visible&&t-lastOcean>(compact?98:40))){
+ if((!compact||t-lastOcean>30)&&(dirty||animate39||visible&&t-lastOcean>(compact?98:40))){
  C.rotation.set(pitch,yaw,0,'YXZ');weatherFrame(t*.001);R.render(S,C);sample31=compact&&!lite31;if(dirty){alignPhotos();if(compact&&active29===1)sharpAt35=t+180}dirty=false;lastOcean=t
  }
 }
@@ -3423,7 +3785,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=38'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=39'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
