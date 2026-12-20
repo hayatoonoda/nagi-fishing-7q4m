@@ -395,8 +395,33 @@ function failPhoto(img){let id=fishes.findIndex(v=>v[0]===img.alt)
  if(img.getAttribute('src')?.startsWith('preview/')){img.src='img/'+img.getAttribute('src').slice(8);return}let s=document.createElement('span');s.className='missing';s.textContent=(img.closest('.swimmer')?img.alt+' ・ ':'')+(img.getAttribute('src')?.includes('/nagi-')?'イラスト未取得':'写真未取得');img.replaceWith(s)}
 function photoTag(src,alt,lazy=false){src=localPhoto(src);if(lazy)src=preview18(src);return '<img referrerpolicy="no-referrer" draggable="false" decoding="async" '+(lazy?'loading="lazy" ':'')+'alt="'+alt+'" src="'+src+'" onerror="failPhoto(this)">'}
 function fiction34(n){return n>=108&&n<=114}
+let badgeCanvas36
+function badge36(){
+ if(badgeCanvas36)return badgeCanvas36
+ const c=document.createElement('canvas');c.width=768;c.height=144
+ const a=c.getContext('2d')
+ a.fillStyle='#10232c';a.fillRect(0,0,768,144)
+ a.strokeStyle='#dcb878';a.lineWidth=4;a.strokeRect(7,7,754,130)
+ a.fillStyle='#f4bf63'
+ a.save();a.transform(1,0,-.42,1,0,0)
+ for(let i=0;i<3;i++)a.fillRect(72+26*i,38,17,68)
+ a.restore()
+ a.font='900 89px "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif'
+ a.textAlign='center';a.textBaseline='middle';a.fillStyle='#fffae9'
+ Array.from('関係人口協会').forEach((s,i)=>a.fillText(s,184+i*101,76,95))
+ return badgeCanvas36=c
+}
+function print36(im,n){
+ im.onload=null
+ const c=document.createElement('canvas');c.width=c.height=884
+ const a=c.getContext('2d');a.drawImage(im,0,0,884,884)
+ const [x,y,w,r]=[[123,86,36,-.09],[124,66,38,-.025],[100,85,88,0],[98,85,76,.177]][n-108]
+ a.scale(4.42,4.42);a.translate(x,y);a.rotate(r)
+ a.drawImage(badge36(),-w/2,-w*3/32,w,w*3/16)
+ im.src=c.toDataURL('image/webp',.96)
+}
 function graphic34(n){return 'img/nagi-'+n+'.webp'}
-function pic(n,lazy=false){return photoTag(fiction34(n)?graphic34(n):photos[items[n][2]],items[n][0],lazy&&!fiction34(n))}
+function pic(n,lazy=false){if(n>=108&&n<=111)return photoTag(graphic34(n),items[n][0]+' 関係人口協会').replace('<img ','<img onload="print36(this,'+n+')" ');return photoTag(fiction34(n)?graphic34(n):photos[items[n][2]],items[n][0],lazy&&!fiction34(n))}
 function specimen(id,lazy=true){
  let src=compact&&lazy&&id>=31?'school/'+id+'.webp':specimens[id][0]
  return photoTag(src,fishes[id][0],lazy)
@@ -2787,12 +2812,25 @@ function bake(p,n){
  const model=mesh(p,g,new T.MeshStandardMaterial({vertexColors:true,roughness:.76}),0,0,0)
  model.userData.n=n;model.userData.allSides=true;hits.push(model)
 }
+const map36=new T.CanvasTexture(badge36());map36.colorSpace=T.SRGBColorSpace;map36.anisotropy=4
+const thread36=new T.MeshBasicMaterial({map:map36})
+function stitch36(p,x,y,w,rx,rz,n,back=false){
+ const root=add(p,new T.Group(),0,y,0);if(back)root.rotation.y=Math.PI
+ const g=new T.PlaneGeometry(w,w*3/16,20,2),v=g.attributes.position
+ for(let i=0;i<v.count;i++){
+  const q=x+v.getX(i)
+  v.setXYZ(i,q,v.getY(i),rz*Math.sqrt(1-(q/rx)**2))
+ }
+ const mark=mesh(root,g,thread36,0,0,0)
+ mark.userData.n=n;mark.userData.allSides=true;hits.push(mark)
+}
+function hat36(p,y){
+ stitch36(p,0,y+.044,.157,.113,.136,111)
+}
 function cap33(p,x,y,z){
  const h=add(p,new T.Group(),x,y,z)
  form(h,0x182f35,[[0,.112,.125],[.04,.113,.132],[.088,.087,.101],[.107,.046,.051],[.11,.01,.012]])
  oval(h,0,.001,.128,.108,.012,.088,0x203939).rotation.x=.11
- box(h,0,.05,.129,.072,.034,.006,brass)
- box(h,0,.05,.134,.057,.022,.006,0x103334)
 }
 function dress(j){
  const rain=j===0,winter=j===1,tee=j===2,n=108+j
@@ -2833,8 +2871,6 @@ function dress(j){
  form(torso,shadow,[[.855,.207,.144],[.877,.21,.147],[.884,.211,.146]])
  if(tee){
   cyl(body,0,1.489,0,.106,.026,shadow,.094)
-  for(let i=0;i<3;i++)box(body,(i-1)*.043,1.329,.15,.033,.015,.006,0xdcb46e).rotation.z=.27
-  box(body,0,1.332,-.149,.171,.018,.005,0xe3b570)
  }else{
   form(torso,shadow,[[1.429,.14,.119],[1.486,.132,.124],[1.545,.118,.111]])
   form(torso,cloth,[[1.444,.142,.124],[1.534,.124,.115]])
@@ -2876,6 +2912,13 @@ function dress(j){
   oval(arm,-s*.028,-.59,bend+.041,.019,.046,.02,pearl).rotation.x=-.38
  }
  bake(body,n)
+ const chest=add(body,new T.Group(),0,0,0);chest.scale.set(w,1,w)
+ if(tee){
+  stitch36(chest,0,1.325,.322,.231,.154,n)
+  const headMark=add(body,new T.Group(),0,1.56,.008);headMark.rotation.y=.34
+  hat36(headMark,.163)
+ }else stitch36(chest,.131,1.331,.127,.235,winter?.164:.154,n)
+ stitch36(chest,0,1.248,.301,.216,winter?.153:.148,n,true)
 }
 for(let j=0;j<3;j++)dress(j)
 const reverse=add(display29,new T.Group(),1.25*Math.SQRT1_2,0,-.12-1.25*Math.SQRT1_2);reverse.rotation.y=Math.PI*.75
@@ -2916,6 +2959,7 @@ for(let j=0;j<4;j++){
   box(bag,w*.27,h*.666,.155,.013,.044,.009,brass).rotation.z=-.27
  }
  bake(bag,n)
+ if(!j)hat36(bag,.123)
 }
 sphere33.dispose()
 }
@@ -3120,7 +3164,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=35'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=36'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
