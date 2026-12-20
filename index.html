@@ -2175,14 +2175,34 @@ R.domElement.addEventListener('webglcontextlost',()=>{
  if(page===0){enter(1);pop('<h2>軽量の売り場に切り替えました</h2><p>3D表示が中断されました。釣果と装備はそのままです。売り場で同じ商品を選べます。</p>')}
 })
 const S=new T.Scene,C=new T.PerspectiveCamera(62,1,.04,70),hits=[],wood=0x432e24,dark=0x0c181b,gold=0xd89e50
-document.body.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,compact?.72:1.65))
-function resize(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?76:61;C.updateProjectionMatrix()}onresize=resize;resize()
+document.body.prepend(R.domElement);// Keep only one framebuffer. Downgrade once per visit instead of reallocating on every drag.
+let lite31=compact&&(/[?&]quality=lite(?:&|$)/.test(window.location?.search||'')||!!window.navigator?.connection?.saveData)
+let sample31=false,slow31=0,count31=0
+function fit31(){
+ const w=innerWidth,h=innerHeight
+ if(!w||!h)return
+ const ratio=compact?Math.min(devicePixelRatio,lite31?.72:1.2,Math.sqrt(500000/(w*h))):Math.min(devicePixelRatio,1.65)
+ if(R.domElement.width===Math.floor(w*ratio)&&R.domElement.height===Math.floor(h*ratio)&&R.domElement.style.width===w+'px'&&R.domElement.style.height===h+'px')return
+ R.setDrawingBufferSize(w,h,ratio)
+ R.domElement.style.width=w+'px';R.domElement.style.height=h+'px'
+}
+function monitor31(t){
+ if(!sample31)return
+ sample31=false
+ const ms=t-last
+ if(page||document.hidden||dialog.open||ms<=0||ms>250){count31=slow31=0;return}
+ if(ms>45)slow31++
+ if(++count31<12)return
+ if(slow31>=7){lite31=true;fit31();dirty=true}
+ count31=slow31=0
+}
+function resize(){fit31();C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?76:61;C.updateProjectionMatrix()}onresize=resize;resize()
 function add(p,o,x,y,z){p.add(o);o.position.set(x,y,z);return o}
 function mesh(p,g,c,x,y,z){return add(p,new T.Mesh(g,c.isMaterial?c:new T.MeshStandardMaterial({color:c})),x,y,z)}
 const cube=new T.BoxGeometry()
 function box(p,x,y,z,w,h,d,c){let m=mesh(p,cube,c,x,y,z);m.scale.set(w,h,d);return m}
 function cyl(p,x,y,z,r,h,c,top=r){return mesh(p,new T.CylinderGeometry(top,r,h,compact?8:16),c,x,y,z)}
-function tex(w,h,f,sign=false){let a=document.createElement('canvas'),s=compact?Math.min(sign?.75:.5,(sign?512:288)/Math.max(w,h)):1;a.width=Math.max(1,Math.round(w*s));a.height=Math.max(1,Math.round(h*s));let pen=a.getContext('2d');pen.scale(a.width/w,a.height/h);f(pen,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=compact?1:4;return new T.MeshBasicMaterial({map:t})}
+function tex(w,h,f,sign=false){let a=document.createElement('canvas'),s=compact?Math.min(sign?.75:.5,(sign?(lite31?512:768):288)/Math.max(w,h)):1;a.width=Math.max(1,Math.round(w*s));a.height=Math.max(1,Math.round(h*s));let pen=a.getContext('2d');pen.scale(a.width/w,a.height/h);f(pen,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=compact?(sign&&!lite31?2:1):4;return new T.MeshBasicMaterial({map:t})}
 function label(p,x,y,z,w,h,str,bg='#102e30',fg='#ffe1a3'){return box(p,x,y,z,w,h,.018,tex(1024,Math.round(1024*h/w),(a,W,H)=>{a.fillStyle=bg;a.fillRect(0,0,W,H);a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font='bold '+H*.52+'px sans-serif';a.fillText(str,W/2,H*.52,W*.9)},true))}
 S.add(new T.HemisphereLight(0xfff6ed,0xffccb0,1.12));add(S,new T.DirectionalLight(0xffefd8,1.28),3,6,4)
 let light=c=>new T.MeshBasicMaterial({color:c})
@@ -2804,7 +2824,7 @@ function entrance(dt){
 }
 
 go(0)
-function draw(t){if(shopFailed18)return;let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
+function draw(t){if(shopFailed18)return;monitor31(t);let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
 if(!page&&(a||b)&&!dialog.open){let p=C.position,x=p.x+(a*Math.cos(yaw)+b*Math.sin(yaw))*dt*2.3,z=p.z+(b*Math.cos(yaw)-a*Math.sin(yaw))*dt*2.3;approach30=null;walk30=0;if(!walkDoor30(x,z)){if(ok(x,p.z))p.x=x;if(ok(p.x,z))p.z=z}
  cameraMode=-1;dirty=true;buttons.forEach(b=>{if(b.dataset.rack)b.classList.remove('on')})}
 if(!page&&!document.hidden&&!dialog.open){
@@ -2824,7 +2844,7 @@ if(!page&&!document.hidden&&!dialog.open){
  if(t>1&&t-lastUpdate>1500){lastUpdate=t;localConditions(Date.now())}
  let visible=C.position.z< -4.8||Math.cos(yaw)>-.46
  if((!compact||t-lastOcean>30)&&(dirty||visible&&t-lastOcean>(compact?98:40))){
- C.rotation.set(pitch,yaw,0,'YXZ');weatherFrame(t*.001);R.render(S,C);if(dirty)alignPhotos();dirty=false;lastOcean=t
+ C.rotation.set(pitch,yaw,0,'YXZ');weatherFrame(t*.001);R.render(S,C);sample31=compact&&!lite31;if(dirty)alignPhotos();dirty=false;lastOcean=t
  }
 }
 requestAnimationFrame(draw)}
@@ -2838,7 +2858,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=30'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=31'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
