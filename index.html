@@ -162,7 +162,7 @@ header button#list,.wrap .cta,#info button.cta{background:#ffcc79;color:#172126;
 .trip .gearstrip img{height:50px;background:white;border-radius:5px}
 @media(max-width:800px){#focus{top:73px}#focus button{padding:8px 10px}.trip .pane canvas{height:36dvh}.trip .wallet{width:100%;margin:6px 0 0}.trip .bar small{font-size:9px}.trip #guide{font-size:12px}.trip .gearstrip button{font-size:10px}.trip .tabs button{padding:7px 13px}}
 @media(max-height:540px){#focus{top:55px}.trip .pane canvas{height:36dvh;min-height:125px}.trip .bar{display:none}.trip .wallet{width:auto}.trip .play{padding:8px}}
-.quest{display:flex;align-items:center;gap:14px;background:#153037;padding:12px 15px;border:1px solid #d7be8a40;border-radius:12px;margin:12px 0;font-size:12px}.quest div{flex:1}.quest b{font:700 13px system-ui;color:#ffe1a5}.quest progress{width:100%;accent-color:#f4b65b;display:block;margin-top:6px;height:7px}
+.quest{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#153037;padding:12px 15px;border:1px solid #d7be8a40;border-radius:12px;margin:12px 0;font-size:12px}.quest div{flex:1 1 130px}.quest b{font:700 13px system-ui;color:#ffe1a5}.quest progress{width:100%;accent-color:#f4b65b;display:block;margin-top:6px;height:7px}
 .trip .note{padding-bottom:18px}.trip .gearstrip button{color:#f7ebd0}
 @media(max-width:420px){header small{font-size:8px;letter-spacing:.08em}header button#list{padding:9px 10px}}
 </style><style>#focus{max-width:96vw;top:19px;padding:4px;background:#071413c9;border:1px solid #bea36c77;border-radius:30px;gap:2px}
@@ -299,16 +299,30 @@ const key='nagi-fishing-gear.catch.v2',title=['1F　ルアー・ワーム','2F�
 function valid(r){return Array.isArray(r)&&r.length===6&&r.every(Number.isFinite)&&Number.isInteger(r[0])&&fishes[r[0]]&&r[1]>0&&r[1]<200&&r[2]>0&&r[2]<9e15&&r.slice(3).every((v,i)=>Number.isInteger(v)&&gearValid(v,i))}
 try{log=JSON.parse(localStorage.getItem(key)||'[]').filter(valid);localStorage.setItem(key,JSON.stringify(log))}catch{saved=false}
 
+function clearScene26(im){if(im.dataset.key){im.removeAttribute?.('src');delete im.dataset.key}}
+function releaseCanvas26(){
+ if(!compact)return
+ for(let canvas of app.querySelectorAll('canvas')){canvas.width=1;canvas.height=1}
+ ctx=null
+}
+dialog.addEventListener('close',()=>{if(compact&&!dialog.open)info.replaceChildren()})
+$('#zoomView').addEventListener('close',()=>$('#zoomView img')?.removeAttribute('src'))
 function pop(h){info.innerHTML=h;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 $('#close').onclick=()=>dialog.close()
 function head(k,t,right=''){return '<div class=bar><div><small>ふるさと住民釣具店 / '+k+'</small><h2>'+t+'</h2></div>'+right+'</div>'}
 function enter(i){
+ if(i===0&&shopFailed18)i=1
  const serial=++route18
  if((i===0||i===3&&!compact)&&!window.T?.WebGLRenderer)return requestEngine18(i,serial)
  if(i===0&&!shopReady&&!shopFailed18){
  try{startShop()}catch(err){console.warn(err);shopFailed18=true;tabs[0].style.display='none';enter(1);pop('この端末では3D店内を開けません。売り場で道具を選べます。');return}
  }
- if(compact&&i!==3)skins.clear()
+ if(compact){
+  releaseCanvas26()
+  if(i!==3){skins.clear();animals=[];visible=[];for(const im of tanks21)clearScene26(im)}
+  if(i!==2)for(const im of [landscape,riverScene,coastScene])clearScene26(im)
+  if(i!==0&&shopReady)for(let el of document.querySelectorAll('#exhibits .plate'))el.replaceChildren()
+ }
  cancelAnimationFrame(frame);if(dialog.open)dialog.close();page=i;if(i)$('#portActions').hidden=true;if(i!==3){roomPanes=[];wideBay=false;centerBay=0}$('#exhibits').hidden=!!i;phase='idle';tabs.forEach((t,j)=>t.classList.toggle('on',j===i));app.hidden=!i;app.scrollTop=0;if(!i){if(shopReady)viewShop(0);else enter(1)}else if(i===1)storefront();else if(i===2)lake();else room()}
 tabs.forEach((t,i)=>t.onclick=()=>enter(i));$('#list').onclick=()=>enter(1)
 const specimens=[["https://kotobank.jp/image/dictionary/zkneosakana/media/16016.png","https://kotobank.jp/word/%E3%81%BE%E3%81%82%E3%81%98-3170880"],["https://minna-museum.jp/files/1/231206-2.jpg","https://minna-museum.jp/data/1708"],["https://tokyogrown.jp/resource/0/thm2/20190327144003000000474.jpg","https://tokyogrown.jp/product/detail?id=571333"],["https://media.delishkitchen.tv/article/1861/1ycwi44nvyn.jpeg?version=1749117274","https://delishkitchen.tv/articles/1861"],["https://www.pref.kanagawa.jp/images/59775/madai.jpg","https://www.pref.kanagawa.jp/docs/mx7/cnt/f430693/zukan-madai.html"],["https://kotobank.jp/image/dictionary/zkneosakana/media/16003.png","https://kotobank.jp/word/%E3%81%B6%E3%82%8A-2861008"],["https://totomon.fish/wp-content/uploads/2024/08/kasago_thumbnail_square.jpg","https://totomon.fish/info/kasago/"],["https://a-z-animals.com/media/2022/04/Mahi-Mahi-on-white-background-1536x1024.jpg","https://a-z-animals.com/animals/mahi-mahi-dolphin-fish/"],["https://static.wixstatic.com/media/030e1a_e0ad3555051b43d9b9b95b60bb55105a~mv2.jpeg/v1/fill/w_980%2Ch_551%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/030e1a_e0ad3555051b43d9b9b95b60bb55105a~mv2.jpeg","https://www.fukui-naisuimen.com/oikawa"],["https://www.env.go.jp/nature/intro/4document/asimg/blue_gill01.jpg","https://www.env.go.jp/nature/intro/4document/asimg.html"],["https://zukan.com/media/leaf/original/168157.jpg","https://zukan.com/fish/leaf167951"],["https://kotobank.jp/image/dictionary/zkneosakana/media/15563.png","https://kotobank.jp/word/%E3%81%AB%E3%81%98%E3%81%BE%E3%81%99-3162298"],["https://cdn.funq.jp/contents/uploads/2020/11/16174949/yamame_eyecatch.jpg","https://funq.jp/buono/article/648181/"],["https://cdn.funq.jp/contents/uploads/2020/11/16174057/iwana_eyecatch.jpg","https://funq.jp/buono/article/648170/"],["https://web.tsuribito.co.jp/hs-fs/hubfs/6-Jun-10-2022-08-59-34-05-AM.jpg?name=6-Jun-10-2022-08-59-34-05-AM.jpg&width=728","https://web.tsuribito.co.jp/beginner/namazu-seitai2107-01"],["https://ainugo.nam.go.jp/siror/pl/A0077_itou.jpg","https://ainugo.nam.go.jp/siror/book/detail.php?book_id=A0077"]]
@@ -323,6 +337,7 @@ function localPhoto(src){return localFiles[src]?file21(localFiles[src]+'.webp'):
 const preview18=src=>src.startsWith('img/')?file21('preview/'+src.slice(4)):src
 let inFlight18=null,route18=0,shopFailed18=false
 function requestEngine18(i,serial){
+ if(compact){releaseCanvas26();roomPanes=[];animals=[];skins.clear()}
  if(!inFlight18)inFlight18=new Promise((ok,no)=>{
  let el=document.createElement('script');el.src='engine18.js';el.onload=()=>window.T?.WebGLRenderer?ok():no();el.onerror=no;document.head.appendChild(el)
  })
@@ -332,10 +347,15 @@ function requestEngine18(i,serial){
  inFlight18.then(()=>{if(serial===route18)enter(i)},()=>{inFlight18=null;if(serial!==route18)return;enter(1);pop('3Dデータを読み込めませんでした。通信状況を確認してもう一度お試しください。')})
 }
 function zoomPhoto(a){let dlg=$('#zoomView'),img=a.querySelector('img');if(img){dlg.querySelector('img').src=img.src;dlg.querySelector('img').alt=img.alt;dlg.showModal()}return false}
-function failPhoto(img){if(img.getAttribute('src')?.startsWith('preview/')){img.src='img/'+img.getAttribute('src').slice(8);return}let s=document.createElement('span');s.className='missing';s.textContent=(img.closest('.swimmer')?img.alt+' ・ ':'')+'写真未取得';img.replaceWith(s)}
+function failPhoto(img){let id=fishes.findIndex(v=>v[0]===img.alt)
+ if(id>=31&&!img.getAttribute('src')?.startsWith('school/')){img.src='school/'+id+'.webp';img.alt=fishes[id][0]+'（水槽CG）';img.title='写真を取得できないため水槽CGを表示';return}
+ if(img.getAttribute('src')?.startsWith('preview/')){img.src='img/'+img.getAttribute('src').slice(8);return}let s=document.createElement('span');s.className='missing';s.textContent=(img.closest('.swimmer')?img.alt+' ・ ':'')+'写真未取得';img.replaceWith(s)}
 function photoTag(src,alt,lazy=false){src=localPhoto(src);if(lazy)src=preview18(src);return '<img referrerpolicy="no-referrer" draggable="false" decoding="async" '+(lazy?'loading="lazy" ':'')+'alt="'+alt+'" src="'+src+'" onerror="failPhoto(this)">'}
 function pic(n,lazy=false){return photoTag(photos[items[n][2]],items[n][0],lazy)}
-function specimen(id,lazy=true){return photoTag(specimens[id][0],fishes[id][0],lazy)}
+function specimen(id,lazy=true){
+ let src=compact&&lazy&&id>=31?'school/'+id+'.webp':specimens[id][0]
+ return photoTag(src,fishes[id][0],lazy)
+}
 function gearstrip(ids){return '<div class=gearstrip>'+ids.map(n=>btn(pic(n,true)+items[n][0],'show('+n+')')).join('')+'</div>'}
 
 function show(n){let [name,c,u]=items[n],d=n<4?data[n]:n>=100&&n<104?data[n-96]:null
@@ -368,7 +388,7 @@ function rest(){if(phase!=='idle')return;energy=100;streak=0;storeGame();enter(2
 function wardrobe(){
  return '<h3>ウェア・収納　／　即時交換 '+capacity()+' 枠</h3><p>一投で体力 −'+drain(field,pond)+'。体力が減ると飛距離が最大15%短くなります。休憩は無料で連続記録がリセットされます。</p>'+parts.map((p,k)=>'<h4>'+p+'</h4>'+clothes.map(([cost,slot,desc],i)=>{
  let n=i+108;if(slot!==k)return ''
- return btn(pic(n)+items[n][0]+'<br>'+desc+'　'+(worn(n)?'✓ 装備中':owns(n)?'装備する':money(cost)),owns(n)?'equip('+n+')':'show('+n+')','row')+(worn(n)?btn('外す','removeWear('+k+')'):'')
+ return btn(pic(n,true)+items[n][0]+'<br>'+desc+'　'+(worn(n)?'✓ 装備中':owns(n)?'装備する':money(cost)),owns(n)?'equip('+n+')':'show('+n+')','row')+(worn(n)?btn('外す','removeWear('+k+')'):'')
  }).join('')).join('')
 }
 function removeWear(k){outfit[k]=null;shortcuts=shortcuts.slice(0,capacity());storeGame();enter(2);bag()}
@@ -883,6 +903,56 @@ const rows19=`アイナメ ainame N 12 W c d b 18 52
 ヨソギ yosogi W 12 S w d m 8 18
 ヨロイメバル yoroimebaru T 12 W t n r 12 25
 タナゴ matanago a 1 P t d m 6 12
+ニホンウナギ unagi f 12 S w n b 30 95
+オニカサゴ onikasago O 3 A t d b 20 46
+キチヌ kichinu W 1 S w a b 20 48
+クサフグ kusafugu T 12 S t d s 10 22
+サクラマス sakuramasu N 13 P c a l 32 65
+シロザケ shirozake H 13 F c a l 52 88
+ハクレン hakuren a 12 S w d m 45 110
+チダイ hanadai W 23 P t d j 16 42
+ヒメダイ himedai K 3 A w d j 25 52
+ゲンゴロウブナ herabuna y 1 A t d m 18 45
+ネズミゴチ megochi B 1 S t d b 11 27
+モツゴ kuchiboso f 12 S t d s 6 13
+アカヒレタビラ akahiretabira e 12 P t d s 6 12
+カワヒガイ higai g 2 S t d s 8 18
+ホシササノハベラ - W 2 F w d b 12 28
+アカササノハベラ - K 2 S w d b 12 25
+ババガレイ - N 3 W c d b 22 48
+イカナゴ - T 1 P c d s 9 21
+カラフトシシャモ - H 3 W i n s 12 23
+ニシン - N 13 W c a m 20 38
+サンマ - N 3 F c n p 21 34
+マスノスケ - H 3 P c a l 55 125
+ベニザケ - H 3 U i a l 38 72
+ギンザケ - N 3 P c a l 36 76
+サケガシラ - O 3 W c n j 70 190
+アカマンボウ - P 3 A w d j 68 165
+ハマダツ - K 13 S w d p 45 92
+トビウオ - K 3 S w d p 20 37
+ハマトビウオ - P 3 P w d p 26 49
+オキザヨリ - R 12 A h d p 30 68
+エビスシイラ - P 3 U h d p 28 72
+ナンヨウツバメウオ - R 12 A h d m 15 53
+ツバメウオ - K 12 F w d m 17 55
+カスミチョウチョウウオ - R 2 A h d s 8 18
+チョウチョウウオ - K 2 F w d s 8 19
+ソラスズメダイ - K 12 U w d s 6 11
+オヤビッチャ - K 12 S w d s 8 19
+ロクセンスズメダイ - R 12 A h d s 10 21
+クマノミ - K 2 U w d s 7 15
+ハマクマノミ - R 2 A h d s 6 15
+ミツボシクロスズメダイ - R 2 A h d s 6 13
+ツノダシ - R 2 A h d s 12 23
+ナンヨウハギ - R 2 A h d s 13 30
+ナンヨウブダイ - R 2 A h d r 28 95
+カムルチー - g 12 U w a p 40 91
+タイワンドジョウ - o 12 S w a p 26 63
+ドジョウ - f 2 S t n b 8 20
+アカザ - g 23 U t n b 8 16
+ウキゴリ - e 12 A t a b 8 16
+カワヨシノボリ - f 2 P t d b 6 13
 `.trim().split('\n')
 for(let row of rows19){
  let [name,slug,area,z,period,temp,peak,style,min,max]=row.split(' '),id=fishes.length,b=+(area===area.toLowerCase())
@@ -891,9 +961,10 @@ for(let row of rows19){
  fishes.push([name,+min,+max,'#356b70','#dbb',.24])
  ecology.push([...temp19[temp],seasons19[period],z,{d:'01',n:'23',a:'02'}[peak]])
  feed19.push(motion19[style])
- specimens.push([url+'image/main.jpg',url])
+ specimens.push(slug==='-'?['school/'+id+'.webp','https://ja.wikipedia.org/wiki/'+encodeURIComponent(name)]:[url+'image/main.jpg',url])
  for(let n of (b?river19:gears19)[style]){
  let [mm,g,k]=models[n],len=k==='W'?mm*25.4:mm||g*.5+60
+ if(id>=200&&+max<=16){if(len<=78)links19[n].push(id);continue}
  if(+max<=30&&len>75||+max>100&&len<75&&!(b&&style==='s'))continue
  if(id>=131&&+max<=15&&len>58)continue
  links19[n].push(id)
@@ -1002,7 +1073,7 @@ function fieldPanel(){
  else if(choices.length)html+=btn(items[choices[0]][0]+' を見る　'+money(price(choices[0])),'visitShop('+choices[0]+')')
  if(f.live&&reason)html+=btn('この釣り場へ移動','applySite('+n+')')
  if(reason)html+=btn('現在の条件で手持ちを使える場所を探す','rescue()')
- html+=btn('全200種から魚名・地域で探す','book()')
+ html+=btn('全250種から魚名・地域で探す','book()')
  if(all.length)html+='<h3>魚を選んでルアーを探す</h3>'+all.map(id=>btn(fishes[id][0],'guideHere('+id+')')).join(' ')
  html+='<p class=envfine>実在の地名に基づくゲーム用ポイントです。現地の立入・釣りの可否や魚の分布を示すものではありません。天気と気温は代表地点の気象モデル値を使用。水温はゲーム内推定値です。通信できない場合は気温を推定し、天気は曇り扱いです。</p></div>'
  let scroll=dialog.scrollTop;pop(html);dialog.scrollTop=scroll
@@ -1159,7 +1230,7 @@ function equip(n){if(!owns(n))return
 }
 function wardrobeView(){pop('<h2>装備を整える</h2>'+wallet()+wardrobe()+btn('所持品へ','bag()'))}
 function bag(){
- pop('<h2>手持ちの道具</h2>'+btn('初めての道具選び','first25()')+wallet()+btn('ウェア・収納を見る','wardrobeView()')+[0,1,2,3].map((k)=>'<h3>'+['海用ルアー','淡水用ルアー','ロッド','リール'][k]+'</h3>'+[...stock].filter(n=>k===2?isRod(n):k===3?isReel(n):k===0?n<60:n>=60&&n<100).map(n=>btn(pic(n)+items[n][0]+([rod,lure,reel].includes(n)?'　✓':'')+'<br>'+simple25(n),'equip('+n+')','row')).join('')).join('')+btn('売り場へ','floor=0;onlyMine=false;enter(1)','cta'))
+ pop('<h2>手持ちの道具</h2>'+btn('初めての道具選び','first25()')+wallet()+btn('ウェア・収納を見る','wardrobeView()')+[0,1,2,3].map((k)=>'<h3>'+['海用ルアー','淡水用ルアー','ロッド','リール'][k]+'</h3>'+[...stock].filter(n=>k===2?isRod(n):k===3?isReel(n):k===0?n<60:n>=60&&n<100).map(n=>btn(pic(n,true)+items[n][0]+([rod,lure,reel].includes(n)?'　✓':'')+'<br>'+simple25(n),'equip('+n+')','row')).join('')).join('')+btn('売り場へ','floor=0;onlyMine=false;enter(1)','cta'))
 }
 function difficulty(id,cm,r=rod,e=reel){
  let [power,sense]=rodSpec[r],[drag,brake]=reelSpec[e],strain=Math.max(0,cm/22+([5,7,15,17,21,24,25].includes(id)?1.6:0)-power-drag)
@@ -1427,24 +1498,24 @@ function land(){
 function rankLine(){let upcoming=spots.filter(s=>!openSpot(s));return '累計 '+log.length+' 匹　'+(upcoming.length?'次の解放まで '+(Math.min(...upcoming.map(s=>s.need))-log.length)+' 匹':'全地点解放')}
 function lakeRefresh(){$('#rank').textContent=rankLine();rigSetup();ready(streak+' 連続成功　・　水槽に追加しました');let el=$('.trip .wallet');if(el)el.outerHTML=wallet()}
 function hunt(id){
- let b=fresh(id),f=siteFor(b),rate=n=>fieldPool(n,f).find(e=>e.id===id)?.p||0
+ let b=fresh(id),f=siteFor(b),scores=[],rate=n=>scores[n]??=(targets(n).includes(id)?fieldPool(n,f).find(e=>e.id===id)?.p||0:0)
  let list=Array.from({length:100},(_,n)=>n).filter(n=>rate(n))
  let [lo,hi,best,months,hab,peak]=ecology[id]
- let hint='<div style="text-align:center" class="species19">'+specimen(id)+'</div>'+'<p class=localfish>ゲーム内の条件　／　'+waterName(b)+'　'+Array.from(hab,k=>zones[b][k]).join('・')+'<br>水温 '+lo+'〜'+hi+'℃　適温 '+best+'℃<br>好時合　'+Array.from(peak,k=>hours[k]).join('・')+'<br>対象月　'+(months.length===12?'通年':Array.from(months,k=>parseInt(k,16)).join('・')+'月')+(id===7?'（沖縄は通年）':id===15?'（北海道限定）':'')+'</p>'
+ let hint='<div style="text-align:center" class="species19">'+specimen(id,false)+(id>=214?'<br><small>水槽CG</small>':'')+'</div>'+'<p class=localfish>ゲーム内の条件　／　'+waterName(b)+'　'+Array.from(hab,k=>zones[b][k]).join('・')+'<br>水温 '+lo+'〜'+hi+'℃　適温 '+best+'℃<br>好時合　'+Array.from(peak,k=>hours[k]).join('・')+'<br>対象月　'+(months.length===12?'通年':Array.from(months,k=>parseInt(k,16)).join('・')+'月')+(id===7?'（沖縄は通年）':id===15?'（北海道限定）':'')+'</p>'
  hint+=tips19(id)+'<p>対応例　'+Array.from({length:100},(_,i)=>i).filter(n=>targets(n).includes(id)).slice(0,3).map(n=>items[n][0]).join(' ・ ')+'</p>';if(!list.length||b!==pond)return pop('<h2>'+fishes[id][0]+'を狙う</h2>'+hint+'<p>現在の釣り場では対象外です。</p>'+btn('魚図鑑へ','book()'))
  list.sort((a,b)=>Number(owns(b))-Number(owns(a))||rate(b)-rate(a)||price(a)-price(b))
- pop('<h2>'+fishes[id][0]+'を狙う</h2>'+wallet()+hint+'<p>'+report(f,b)+'　／　対応ルアー '+list.length+' 種</p>'+list.map(n=>btn(pic(n)+items[n][0]+'　'+rate(n)+'%　'+(owns(n)?'装備する':money(price(n))),owns(n)?'equip('+n+')':'show('+n+')','row')).join('')+btn('魚図鑑へ','book()'))
+ pop('<h2>'+fishes[id][0]+'を狙う</h2>'+wallet()+hint+'<p>'+report(f,b)+'　／　対応ルアー '+list.length+' 種</p>'+list.map(n=>btn(pic(n,true)+items[n][0]+'　'+rate(n)+'%　'+(owns(n)?'装備する':money(price(n))),owns(n)?'equip('+n+')':'show('+n+')','row')).join('')+btn('魚図鑑へ','book()'))
 }
 function challenge(){
  let unique=new Set(log.map(r=>r[0])),next=Array.from({length:Math.ceil(fishes.length/4)},(_,n)=>Math.min(fishes.length,(n+1)*4)).find(x=>x>unique.size)
- return '<div class=quest>'+btn('魚図鑑・攻略','book()')+'<div><b>'+(next?'図鑑 '+next+' 種で +'+money(next*40):'全'+fishes.length+'種コンプリート！')+'</b><progress max='+fishes.length+' value='+unique.size+'></progress></div></div>'
+ return '<div class=quest>'+btn('魚図鑑・攻略','book()')+btn('新着50種','book(true)')+'<div><b>'+(next?'図鑑 '+next+' 種で +'+money(next*40):'全'+fishes.length+'種コンプリート！')+'</b><progress max='+fishes.length+' value='+unique.size+'></progress></div></div>'
 }
 
-function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+btn('初めての道具選び　／　手持ちで一匹釣る','first25()','help25')+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド12本（新入荷8本）・リール12台（新入荷8台）　／　購入した道具で初めて釣ると各 +80 C。ベイトは入門セットから。','気温と天気で着替えよう。バッグとポーチで即時交換枠を最大7枠に拡張。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div class=note>メガバス公式の商品写真115点を収録。写真の拡大もオフラインで楽しめます。公式ページを開くには通信が必要です。</div></div>';shelves('');app.scrollTop=0}
+function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+btn('初めての道具選び　／　手持ちで一匹釣る','first25()','help25')+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド12本（新入荷8本）・リール12台（新入荷8台）　／　購入した道具で初めて釣ると各 +80 C。ベイトは入門セットから。','気温と天気で着替えよう。バッグとポーチで即時交換枠を最大7枠に拡張。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div id=pager26 style="text-align:center;padding:10px"></div><div class=note>メガバス公式の商品写真115点を収録。写真の拡大もオフラインで楽しめます。公式ページを開くには通信が必要です。</div></div>';shelves('');app.scrollTop=0}
 function luxury(n){return price(n)>=(n<100?350:900)}
 function cabinet(n){
  let high=luxury(n),pole=false
- return '<div class="cabinet '+(high?'elite ':'')+(pole?'pole':'')+'">'+(n>=115?'<span class=arrival>NEW</span>':'')+(high?'<span class=crest>◆ SELECT ◆</span>':'')+pic(n)+'<i class=pedestal></i><span class=plaque>'+items[n][0]+'<b>'+(initial.includes(n)?'STARTER':money(price(n)))+'</b></span></div>'
+ return '<div class="cabinet '+(high?'elite ':'')+(pole?'pole':'')+'">'+(n>=115?'<span class=arrival>NEW</span>':'')+(high?'<span class=crest>◆ SELECT ◆</span>':'')+pic(n,compact)+'<i class=pedestal></i><span class=plaque>'+items[n][0]+'<b>'+(initial.includes(n)?'STARTER':money(price(n)))+'</b></span></div>'
 }
 function packet(n,lazy=false){
 let [name,c]=items[n]
@@ -1454,9 +1525,14 @@ function retail(n,year){
 let [name,c]=items[n],pole=n>=100&&n<104
 return btn((n<100?'<div class=unit>'+packet(n,true)+'</div>':pole?pic(n,true):'<div class=plain>'+pic(n,true)+'</div>')+'<span class=tagline>'+(n>=115?'<b style="color:#ab311c">NEW　</b>':'')+(year?year+'　':n<100?(n<60?'海用　':'淡水用　'):'')+name+'<br><span class=tag25>'+simple25(n)+'</span>'+'<strong>'+(owns(n)?(worn(n)||[lure,rod,reel].includes(n)?'装備中':'所持済み'):money(price(n)))+'</strong></span>','show('+n+')',(pole?'peg rod':'peg')+(luxury(n)?' high':''))
 }
-function shelves(q){let history={61:1997,66:1999,82:1999,79:2001,62:2003};$('#cards').innerHTML=items.map((_,i)=>i).sort((a,b)=>floor===1?Number(isRod(b))-Number(isRod(a)):0).map(i=>{let [n,c]=items[i];if(!(floor===0?i<100&&(filter<0||(filter===2?c==='SOFT BAIT':+(i>=60)===filter))&&(n+' '+c).toLowerCase().includes(q.toLowerCase()):floor===1?isRod(i)||isReel(i):floor===2?i>=108&&i<115:history[i]))return '';return retail(i,floor===3?history[i]:0)}).join('')||'該当する商品がありません'}
+function shelves(q,start=0){let history={61:1997,66:1999,82:1999,79:2001,62:2003};let cards=items.map((_,i)=>i).sort((a,b)=>floor===1?Number(isRod(b))-Number(isRod(a)):0).map(i=>{let [n,c]=items[i];if(!(floor===0?i<100&&(filter<0||(filter===2?c==='SOFT BAIT':+(i>=60)===filter))&&(n+' '+c).toLowerCase().includes(q.toLowerCase()):floor===1?isRod(i)||isReel(i):floor===2?i>=108&&i<115:history[i]))return '';return i}).filter(i=>i!=='')
+ let count=compact?12:items.length,host=$('#cards')
+ host.innerHTML=cards.slice(start,start+count).map(i=>retail(i,floor===3?history[i]:0)).join('')||'該当する商品がありません'
+ $('#pager26').innerHTML=cards.length<=count?'':(start?btn('前へ','page26('+(start-count)+')'):'')+'　'+(start+1)+'〜'+Math.min(start+count,cards.length)+' / '+cards.length+'　'+(start+count<cards.length?btn('次へ','page26('+(start+count)+')'):'')
+}
+function page26(i){shelves(floor===0?$('#query').value:'',i);$('#cards').scrollIntoView({block:'start'})}
 let ctx,W,H
-function surface(){let a=$('#water'),r=a.getBoundingClientRect(),s=Math.min(compact?1:2,devicePixelRatio||1);W=r.width;H=r.height;a.width=W*s;a.height=H*s;ctx=a.getContext('2d');ctx.scale(s,s)}
+function surface(){let a=$('#water'),r=a.getBoundingClientRect(),s=Math.min(compact?Math.min(1,650/Math.max(1,r.width,r.height)):2,devicePixelRatio||1);W=r.width;H=r.height;a.width=W*s;a.height=H*s;ctx=a.getContext('2d');ctx.scale(s,s)}
 function grad(y,h,...colors){let g=ctx.createLinearGradient(0,y,0,h);colors.forEach((v,k)=>g.addColorStop(k/(colors.length-1),v));return g}
 function dot(x,y,w,h,c,ang=0){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,ang,0,Math.PI*2);ctx.fill()}
 function path(c,d,stroke=0){let a=new Path2D(d);if(stroke){ctx.strokeStyle=c;ctx.lineWidth=stroke;ctx.stroke(a)}else{ctx.fillStyle=c;ctx.fill(a)}}
@@ -1514,7 +1590,7 @@ function fieldDraw(a,t){
 }
 let painted18=-1e3;function waves(now){
  if(page!==2)return
- if(compact&&(document.hidden||dialog.open||now-painted18<(phase==='idle'?78:31))){lastFrame=now;frame=requestAnimationFrame(waves);return}painted18=now
+ if(compact&&(document.hidden||dialog.open||now-painted18<(phase==='idle'?100:36))){lastFrame=now;frame=requestAnimationFrame(waves);return}painted18=now
  let dt=bound((now-lastFrame)/1000,0,.085);lastFrame=now
  if(!dialog.open&&!document.hidden)fishingTick(dt)
  let t=now/1000,r=rig,elapsed=r.age*1000,a=ctx
@@ -1552,7 +1628,7 @@ let painted18=-1e3;function waves(now){
 
 function dateOf(r){return new Date(r[2]).toLocaleString('ja-JP')}
 function card(i,h='釣果記録'){let r=log[i],f=fishes[r[0]]
-pop('<small style="color:#986336">'+h+'</small><h2>'+f[0]+'　'+r[1]+' cm</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+localPhoto(specimens[r[0]][0])+'">'+specimen(r[0],false)+'</a><a class=sourceLink target="_blank" rel="noopener" href="'+specimens[r[0]][1]+'">魚種画像の出典 ↗</a><br><em>写真は同じ魚種の参考個体です。体長はゲーム内記録です。</em>'+recDetails(r)+gearstrip(r.slice(3))+'<p>'+mode(fresh(r[0]))+'　'+dateOf(r)+'<br>ルアー　'+items[r[3]][0]+'<br>ロッド　'+items[r[4]][0]+'<br>リール　'+items[r[5]][0]+'</p>'+(!saved?'<p>保存できません。マイルームから書き出してください。</p>':'')+btn('水槽で見る','focusCatch('+i+')','cta')+btn('売り場へ','floor=0;enter(1)')+btn('この魚を狙う','hunt('+r[0]+')')+btn(records[r[2]]?'同じ場所・道具で今釣る':'同じ道具で釣る','again('+i+')'))
+pop('<small style="color:#986336">'+h+'</small><h2>'+f[0]+'　'+r[1]+' cm</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+localPhoto(specimens[r[0]][0])+'">'+specimen(r[0],false)+'</a><a class=sourceLink target="_blank" rel="noopener" href="'+specimens[r[0]][1]+'">'+(r[0]>=214?'魚種の解説を開く ↗':'魚種画像の出典 ↗')+'</a><br><em>'+(r[0]>=214?'水槽用のCGです。':'写真は同じ魚種の参考個体です。通信できないときは水槽CGを表示します。')+'体長はゲーム内記録です。</em>'+recDetails(r)+gearstrip(r.slice(3))+'<p>'+mode(fresh(r[0]))+'　'+dateOf(r)+'<br>ルアー　'+items[r[3]][0]+'<br>ロッド　'+items[r[4]][0]+'<br>リール　'+items[r[5]][0]+'</p>'+(!saved?'<p>保存できません。マイルームから書き出してください。</p>':'')+btn('水槽で見る','focusCatch('+i+')','cta')+btn('売り場へ','floor=0;enter(1)')+btn('この魚を狙う','hunt('+r[0]+')')+btn(records[r[2]]?'同じ場所・道具で今釣る':'同じ道具で釣る','again('+i+')'))
 }
 const tankZones=['沿岸の海','沖合の海','川と湖'],zoneOf=id=>fresh(id)?2:id>=31?+(ecology[id][4]==="3"||detail19[id].style==="p"&&ecology[id][4].includes("3")):[5,7,15,17,18,21,24,25].includes(id)?1:0
 let halls=[],centerBay=0,wideBay=false,roomPanes=[]
@@ -1581,12 +1657,12 @@ function roomGear(){
 function sizeBays(){
  if(!roomPanes.length)return
  let r=roomPanes[Math.floor(roomPanes.length/2)].canvas.getBoundingClientRect()
- W=compact?Math.min(wideBay?680:510,Math.max(300,Math.ceil(r.width*1.18))):(wideBay?1280:900);H=Math.round(W/Math.max(1,Math.min(2.4,r.width/r.height||2)))
+ W=compact?Math.min(wideBay?480:390,Math.max(260,Math.ceil(r.width))):(wideBay?1280:900);H=Math.round(W/Math.max(1,Math.min(2.4,r.width/r.height||2)))
  roomPanes.forEach(p=>{p.canvas.width=W;p.canvas.height=H})
 }
 function room(){
  halls=makeHalls();centerBay=Math.max(0,Math.min(centerBay,halls.length-1))
- let active=halls[centerBay],indices=(wideBay?[0]:[-1,0,1]).map(d=>(centerBay+d+halls.length)%halls.length)
+ let active=halls[centerBay],indices=(compact||wideBay?[0]:[-1,0,1]).map(d=>(centerBay+d+halls.length)%halls.length)
  water=+(active.z===2)
  const exhibits=indices.map((i,k)=>{
  let h=halls[i],main=i===centerBay
@@ -1614,13 +1690,16 @@ function room(){
  }
  swim(performance.now())
 }
-function zoneBook(z){
- pop('<h2>'+tankZones[z]+'の魚</h2>'+fishes.map((f,i)=>zoneOf(i)===z?btn(specimen(i)+f[0]+'　釣り場を探す','pickLocation('+i+')','row'):'').join(''))
+function zoneBook(z,offset=0){
+ let ids=fishes.map((_,i)=>i).filter(i=>zoneOf(i)===z),lim=compact?8:24
+ pop('<h2>'+tankZones[z]+'の魚</h2>'+(offset?btn('前へ','zoneBook('+z+','+(offset-lim)+')'):'')+ids.slice(offset,offset+lim).map(i=>btn(specimen(i)+fishes[i][0]+'　釣り場を探す','pickLocation('+i+')','row')).join('')+(offset+lim<ids.length?btn('次へ','zoneBook('+z+','+(offset+lim)+')'):''))
+
 }
 function again(i){if(!log[i].slice(3).every(owns))return bag();[lure,rod,reel]=log[i].slice(3);field=records[log[i][2]]?clean(records[log[i][2]]):siteFor(+(lure>=60));pond=+(lure>=60);field=liveAt(safeSpot(field,pond),pond);cache[pond]=lure;storeGame();enter(2)}
 let seen=[],visible=[]
-function book(){
- pop('<small>ふるさと住民釣具店</small><h2>魚図鑑　'+new Set(log.map(r=>r[0])).size+' / '+fishes.length+' 種</h2><div class="search19"><input id="query19" type="search" placeholder="魚名・都道府県・釣り場" oninput="filter19()"><select id="type19" onchange="filter19()"><option>すべて</option><option>海水</option><option>淡水</option><option>未発見</option><option>今ここで</option><option>今の装備</option><option>新着69種</option><option>新着・未発見</option></select></div><p id="count19"></p><div id="rows19"></div><small>出現条件・サイズはゲーム用です。追加魚の画像は Honda釣り倶楽部「釣魚図鑑」からオンラインで表示します。</small>')
+function book(newOnly=false){
+ pop('<small>ふるさと住民釣具店</small><h2>魚図鑑　'+new Set(log.map(r=>r[0])).size+' / '+fishes.length+' 種</h2><div class="search19"><input id="query19" type="search" placeholder="魚名・都道府県・釣り場" oninput="filter19()"><select id="type19" onchange="filter19()"><option>すべて</option><option>海水</option><option>淡水</option><option>未発見</option><option>今ここで</option><option>今の装備</option><option>新着50種</option><option>新着・未発見</option></select></div><p id="count19"></p><div id="rows19"></div><small>出現条件・サイズはゲーム用です。一覧では水槽のCGも使います。詳細画面の一部の写真は Honda釣り倶楽部「釣魚図鑑」から取得します。</small>')
+ if(newOnly)$('#type19').selectedIndex=6
  filter19()
 }
 const places19=fishes.map((_,id)=>spots.filter(s=>site19(s,id)).sort((a,b)=>a.need-b.need))
@@ -1629,15 +1708,15 @@ function filter19(offset=0){
  const q=($('#query19').value||'').trim().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)),k=$('#type19').selectedIndex||0
  const caught=new Map(),available=new Set(fieldPool(lure).map(e=>e.id))
  log.forEach((r,j)=>{if(!caught.has(r[0])||r[1]>log[caught.get(r[0])][1])caught.set(r[0],j)})
- let ids=fishes.map((_,id)=>id).filter(id=>lookup19[id].includes(q)&&[true,!fresh(id),fresh(id),!caught.has(id),factor(id,field,pond)>0,available.has(id),id>=131,id>=131&&!caught.has(id)][k])
+ let ids=fishes.map((_,id)=>id).filter(id=>lookup19[id].includes(q)&&[true,!fresh(id),fresh(id),!caught.has(id),factor(id,field,pond)>0,available.has(id),id>=200,id>=200&&!caught.has(id)][k])
  ids.sort((a,b)=>Number(available.has(b))-Number(available.has(a))||fishes[a][0].localeCompare(fishes[b][0],'ja'))
  $('#count19').textContent=ids.length+' 種　・　'+siteName(field,pond)+'　／　条件をタップして攻略を見る'
- let limit=compact?12:36
+ let limit=compact?8:36
  let pager=(offset?btn('‹ 前へ','filter19('+(offset-limit)+')'):'')+'　'+(ids.length?(offset+1)+'〜'+Math.min(offset+limit,ids.length)+' / '+ids.length:'')+'　'+(offset+limit<ids.length?btn('次へ ›','filter19('+(offset+limit)+')'):'')
  let nav=ids.length>limit?'<div style="text-align:center;padding:8px">'+pager+'</div>':''
  $('#rows19').innerHTML=nav+(ids.slice(offset,offset+limit).map(id=>{
  let best=caught.get(id),s=places19[id][0],p=ecology[id][5]
- return '<div class="fish19">'+btn(specimen(id)+'<span><b>'+fishes[id][0]+'</b>　'+(id>=131?'<small style="color:#976022">NEW</small>　':'')+(available.has(id)?'装備中のルアーで狙える':waterName(fresh(id)))+'<br>'+regions[s.p-1]+' '+s.label+(places19[id].length>1?' ほか':'')+'<br>'+band(feeding[id][0])+' ・ '+Array.from(p,h=>hours[h]).join(' / ')+'</span>','hunt('+id+')','row')+(best!==undefined?btn('自己記録 '+log[best][1]+' cm ›','card('+best+')'):'')+'</div>'
+ return '<div class="fish19">'+btn(specimen(id)+'<span><b>'+fishes[id][0]+'</b>　'+(id>=200?'<small style="color:#976022">NEW</small>　':'')+(available.has(id)?'装備中のルアーで狙える':waterName(fresh(id)))+'<br>'+regions[s.p-1]+' '+s.label+(places19[id].length>1?' ほか':'')+'<br>'+band(feeding[id][0])+' ・ '+Array.from(p,h=>hours[h]).join(' / ')+'</span>','hunt('+id+')','row')+(best!==undefined?btn('自己記録 '+log[best][1]+' cm ›','card('+best+')'):'')+'</div>'
  }).join('')||'<p>該当する魚はいません。検索条件を変えてください。</p>')+nav;dialog.scrollTop=0
 }
 function tips19(id){
@@ -1685,12 +1764,12 @@ let tankGL,tankScene,tankCamera,animals=[],lastTank=0
 // Length, girth, tail and markings are independent of catch size.
 function anatomy25(id){
  const name=fishes[id][0],style=detail19[id].style
- const ray=/アカエイ|サカタザメ|カスザメ/.test(name),flat=/ガレイ|ビラメ/.test(name),eel=/アナゴ|ウツボ|タチウオ|アカタチ|ゴンズイ/.test(name),needle=/サヨリ|ダツ|ヤガラ/.test(name)
+ const ray=/アカエイ|サカタザメ|カスザメ/.test(name),flat=/ガレイ|ビラメ/.test(name),eel=/ウナギ|ドジョウ|サケガシラ|アナゴ|ウツボ|タチウオ|アカタチ|ゴンズイ/.test(name),needle=/オキザヨリ|サヨリ|ダツ|ヤガラ/.test(name)
  const box=/フグ|キタマクラ|ハギ|ヨソギ/.test(name),fast=/マグロ|キハダ|ソウダ|ハガツオ|スマ$|ヒラマサ|サバ$|サワラ|ツムブリ/.test(name)
- const deep=/タイ$|ダイ$|タナゴ|タビラ|マブナ|カネヒラ|メジナ|イスズミ|アイゴ|ガツオ|アブラボテ|カイワリ|キントキ|ニザダイ|ブダイ|ナンヨウ|スズメダイ/.test(name)&&!fast
+ const deep=/ツバメウオ|チョウチョウウオ|クマノミ|ツノダシ|マンボウ|ゲンゴロウブナ|タイ$|ダイ$|タナゴ|タビラ|マブナ|カネヒラ|メジナ|イスズミ|アイゴ|ガツオ|アブラボテ|カイワリ|キントキ|ニザダイ|ブダイ|ナンヨウ|スズメダイ/.test(name)&&!fast
  const reef=/メバル|ソイ|ゾイ|ハタ|クエ|カサゴ|アラ$|カジカ|オコゼ|メヌケ|アコウダイ|アイナメ|ナメ|ハゼ|チチブ|オオサガ/.test(name)
- const tiny=/キス|ギス|イワシ|ワカサギ|チカ$|モロコ|シビカマス/.test(name)
- const bottom=flat||ray||/ハゼ|カジカ|チチブ|アナゴ|ウツボ|ゴンズイ|カマツカ|オコゼ/.test(name)
+ const tiny=/イカナゴ|サンマ|シシャモ|モツゴ|ウキゴリ|キス|ギス|イワシ|ワカサギ|チカ$|モロコ|シビカマス/.test(name)
+ const bottom=flat||ray||/ウナギ|メゴチ|ネズミゴチ|ヨシノボリ|ドジョウ|アカザ|ウキゴリ|ハゼ|カジカ|チチブ|アナゴ|ウツボ|ゴンズイ|カマツカ|オコゼ/.test(name)
  const h=ray?.255:eel?.046:flat?.185:needle?.047:box?.167:deep?.19:tiny?.074:reef?.135:fast?.104:style==='s'?.086:.116
  let palette=ray||flat?1:fast?2:reef?1:fresh(id)?3:0
  if(/ダイ|イトヨリ|ヒメジ|アカ|キンメ|スジアラ|ユメカサゴ|ホウボウ|カナガシラ|オオサガ|キントキ|ネンブツ|ヤナギノマイ/.test(name)&&!ray&&!/イシ|クロ|ハコ|メダイ|キンチャク|カゴカキ|ニザ|ハマフエ|ヘダイ|タカノハ/.test(name))palette=4
@@ -1698,9 +1777,13 @@ function anatomy25(id){
  if(/イシダイ|コショウダイ|ガツオ|ニザダイ|メジナ|クロ|キタマクラ|ゴンズイ|イズスミ/.test(name))palette=6
  if(/ハコフグ|カゴカキ|アオハタ|ウツボ|マトウダイ|キンチャク/.test(name))palette=7
  if(/タチウオ|ワカサギ|サヨリ|イワシ|チカ$/.test(name))palette=0
+ if(/ハマクマノミ|クマノミ|チダイ|アカマンボウ/.test(name))palette=4
+ if(/ツノダシ|チョウチョウウオ|オヤビッチャ/.test(name))palette=7
+ if(/ソラスズメダイ|ナンヨウハギ|トビウオ/.test(name))palette=5
+ if(/ウナギ|ドジョウ|カムルチー/.test(name))palette=1
  const [back,mid,belly,fin]=['234961 8fbac4 f4fcf3 b9a468','392c27 987048 edd6ac a96034','071e45 216c96 e4f9fc f9c340','293c31 8f9367 e9dcb9 b68041','831e32 e56750 ffe5c4 e63d2d','104476 2ba6b0 c1ecd0 f6d041','121d2b 5d7280 c6d6d8 37485b','775029 e7ae38 ffe69e e7a226'][palette].split(' ').map(s=>'#'+s)
- let bars=/イシダイ|カゴカキ|シマゾイ|キンチャク|マハタ|タカノハ|オヤニラミ|クラカケ|キュウセン|ヨロイ/.test(name)
- let spots=flat||reef||/サバ|ソウダ|ウツボ|イシガキ|フグ|サワラ|マス|トラウト|オショロ|アメマス|コショウ/.test(name)
+ let bars=/クマノミ|スズメダイ|ツノダシ|オヤビッチャ|ツバメウオ|イシダイ|カゴカキ|シマゾイ|キンチャク|マハタ|タカノハ|オヤニラミ|クラカケ|キュウセン|ヨロイ/.test(name)
+ let spots=flat||reef||/ドジョウ|カムルチー|ザケ|マスノスケ|サバ|ソウダ|ウツボ|イシガキ|フグ|サワラ|マス|トラウト|オショロ|アメマス|コショウ/.test(name)
  let line=/ヒラマサ|シマアジ|タカベ|イトヨリ|ウメイロ|ゴンズイ|ツムブリ|タナゴ|イワシ|キュウセン|アユ/.test(name)
  return {id,name,h:h*(.96+.015*(id%7)),ray,flat,eel,needle,box,fast,deep,reef,bottom,bars,spots,line,back,mid,belly,fin,round:box||reef||flat||/ハゼ|トラギス|アマダイ|ギギ/.test(name),style}
 }
@@ -1809,9 +1892,9 @@ function animate25(a,p,x,y,len,t,q,seed,depth){
  for(let [s,c] of [[0,back],[.19,back],[.42,mid],[.57,mid],[.81,flat||ray?mid:belly],[1,back]])g.addColorStop(s,c)
  poly(contour,g,'#0e2e3755');a.save();a.clip()
  if(side>.18&&(p.bars||p.spots||p.line||p.name==='マトウダイ')){
-  if(p.bars)for(let i=0;i<7;i++){
-   let b=at(.15+i*.1),w=.027*side
-   poly([[b.x-w,-h],[b.x+w,-h],[b.x+w*.45,h],[b.x-w*.75,h]],p.name==='キンチャクダイ'?'#1457bddd':'#081728d6')
+  if(p.bars)for(let i=0;i<(/クマノミ/.test(p.name)?3:7);i++){
+   let b=at(.15+i*(/クマノミ/.test(p.name)?.24:.1)),w=.027*side
+   poly([[b.x-w,-h],[b.x+w,-h],[b.x+w*.45,h],[b.x-w*.75,h]],/クマノミ/.test(p.name)?'#fffaf1':p.name==='キンチャクダイ'?'#1457bddd':'#081728d6')
   }
   if(p.spots)for(let i=0;i<(compact?27:52);i++){
    let b=at(.12+.66*((i*37+id)%59)/59),s=.005+.01*((i*17)%13)/13
@@ -1862,8 +1945,9 @@ function buildBody(id){
  let source=new Image(),xy=outlines[id].split(' ').map(v=>v.split(',').map(Number)),xs=xy.map(v=>v[0]),ys=xy.map(v=>v[1]),min=Math.min(...xs),max=Math.max(...xs),low=Math.min(...ys),high=Math.max(...ys),flip=[7,11,14].includes(id)
  let skin={min,max,low,high,flip};skins.set(id,skin)
  source.onload=()=>{
+ if(compact&&skins.get(id)!==skin)return
  let image=document.createElement('canvas'),a=image.getContext('2d')
- let sc=compact?1.5:3;skin.sc=sc;image.width=320*sc;image.height=200*sc;a.scale(sc,sc);a.beginPath();xy.forEach(([x,y])=>a.lineTo(x,y));a.closePath();a.clip()
+ let sc=compact?1:3;skin.sc=sc;image.width=320*sc;image.height=200*sc;a.scale(sc,sc);a.beginPath();xy.forEach(([x,y])=>a.lineTo(x,y));a.closePath();a.clip()
  a.drawImage(source,0,0,320,200)
  let ratio=source.naturalHeight/source.naturalWidth*1.6
  skin.image=image;skin.h=(high-low)*ratio/(max-min)
@@ -1885,7 +1969,7 @@ function buildBody(id){
 function stockPhotos(){
  if($('#stock'))$('#stock').innerHTML=''
  if(compact){let keep=new Set(visible.map(j=>log[j][0]));for(let id of skins.keys())if(!keep.has(id))skins.delete(id)}
- if(!compact&&!tankGL&&typeof WebGL2RenderingContext!=='undefined'){
+ if(!compact&&visible.some(j=>log[j][0]<31)&&!tankGL&&typeof WebGL2RenderingContext!=='undefined'){
  try{
  tankGL=new T.WebGLRenderer({alpha:true,antialias:true});tankGL.setClearColor(0,0);tankGL.setPixelRatio(Math.min(compact?1:1.6,devicePixelRatio));tankScene=new T.Scene();tankCamera=new T.OrthographicCamera(0,1,1,0,.1,5000);tankCamera.position.z=2500
  }catch{tankGL=null}
@@ -1906,7 +1990,7 @@ function fishRig(an){
 function swim(now){
  if(page!==3)return
  frame=requestAnimationFrame(swim)
- if(document.hidden||dialog.open||now-lastTank<(compact?54:40)&&lastTank)return
+ if(document.hidden||dialog.open||now-lastTank<(compact?72:40)&&lastTank)return
  lastTank=now
  let all=animals
  for(let pane of roomPanes){
@@ -2012,16 +2096,20 @@ function issue16(){
  pop('<small>ANGLING ARCHIVE　/　2003.09</small><h2>ロッド＆リール</h2><p>2003年9月号　／　Rod and Reel</p><a class=heroPhoto href="'+mag16+'" onclick="return zoomPhoto(this)"><img alt="Rod and Reel 2003年9月号" src="'+mag16+'"></a><p>表紙をタップして拡大</p><a target="_blank" rel="noopener" href="https://store.shopping.yahoo.co.jp/pulsebit/z10914.html">表紙の出典　さかなの本屋さん ↗</a>')
 }
 function startShop(){
-let R=new T.WebGLRenderer({antialias:!compact})
+let R=new T.WebGLRenderer({antialias:!compact,powerPreference:compact?'low-power':'default'})
+R.domElement.addEventListener('webglcontextlost',()=>{
+ shopFailed18=true;tabs[0].style.display='none'
+ if(page===0){enter(1);pop('<h2>軽量の売り場に切り替えました</h2><p>3D表示が中断されました。釣果と装備はそのままです。売り場で同じ商品を選べます。</p>')}
+})
 const S=new T.Scene,C=new T.PerspectiveCamera(62,1,.04,70),hits=[],wood=0x432e24,dark=0x0c181b,gold=0xd89e50
-document.body.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,compact?.9:1.65))
+document.body.prepend(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,compact?.72:1.65))
 function resize(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?76:61;C.updateProjectionMatrix()}onresize=resize;resize()
 function add(p,o,x,y,z){p.add(o);o.position.set(x,y,z);return o}
 function mesh(p,g,c,x,y,z){return add(p,new T.Mesh(g,c.isMaterial?c:new T.MeshStandardMaterial({color:c})),x,y,z)}
 const cube=new T.BoxGeometry()
 function box(p,x,y,z,w,h,d,c){let m=mesh(p,cube,c,x,y,z);m.scale.set(w,h,d);return m}
-function cyl(p,x,y,z,r,h,c,top=r){return mesh(p,new T.CylinderGeometry(top,r,h,16),c,x,y,z)}
-function tex(w,h,f){let a=document.createElement('canvas');a.width=w;a.height=h;f(a.getContext('2d'),w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.MeshBasicMaterial({map:t})}
+function cyl(p,x,y,z,r,h,c,top=r){return mesh(p,new T.CylinderGeometry(top,r,h,compact?8:16),c,x,y,z)}
+function tex(w,h,f){let a=document.createElement('canvas'),s=compact?Math.min(.5,288/Math.max(w,h)):1;a.width=Math.max(1,Math.round(w*s));a.height=Math.max(1,Math.round(h*s));let pen=a.getContext('2d');pen.scale(a.width/w,a.height/h);f(pen,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=compact?1:4;return new T.MeshBasicMaterial({map:t})}
 function label(p,x,y,z,w,h,str,bg='#102e30',fg='#ffe1a3'){return box(p,x,y,z,w,h,.018,tex(1024,Math.round(1024*h/w),(a,W,H)=>{a.fillStyle=bg;a.fillRect(0,0,W,H);a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font='bold '+H*.52+'px sans-serif';a.fillText(str,W/2,H*.52,W*.9)}))}
 S.add(new T.HemisphereLight(0xfff6ed,0xffccb0,1.12));add(S,new T.DirectionalLight(0xffefd8,1.28),3,6,4)
 let light=c=>new T.MeshBasicMaterial({color:c})
@@ -2086,7 +2174,7 @@ void main(){
  if(abs(x)>.15&&lamp>.57)col+=vec3(1.,.67,.32)*exp(-abs(y-.004-.006*lamp)*540.)*(1.-daylight);
  gl_FragColor=vec4(mix(col,horizon(),foggy*.74),1.);
 }`})
-const dome=mesh(S,new T.SphereGeometry(57,48,30),seaSky,0,0,0);dome.renderOrder=-10
+const dome=mesh(S,new T.SphereGeometry(57,compact?24:48,compact?16:30),seaSky,0,0,0);dome.renderOrder=-10
 const surf=new T.ShaderMaterial({uniforms:skyUniform,side:T.DoubleSide,
 vertexShader:noiseGL+`
 varying vec3 pos;
@@ -2113,7 +2201,7 @@ void main(){
  col+=vec3(.49,.75,.92)*smoothstep(.71,.85,k)*(.24+.76*daylight);
  col=mix(col,mix(vec3(.018,.081,.12),vec3(.13,.4,.52),daylight),smoothstep(34.,54.,d));gl_FragColor=vec4(mix(col,horizon(),foggy*depth*.72),1.);
 }`})
-const ocean=mesh(S,new T.PlaneGeometry(86,50,232,242),surf,0,-.54,-32);ocean.rotation.x=-Math.PI/2
+const ocean=mesh(S,new T.PlaneGeometry(86,50,compact?60:232,compact?64:242),surf,0,-.54,-32);ocean.rotation.x=-Math.PI/2
 let precip=new T.BufferGeometry(),drops=new Float32Array(660*6)
 precip.setAttribute('position',new T.BufferAttribute(drops,3))
 let shower=new T.LineSegments(precip,new T.LineBasicMaterial({color:0xddecff,transparent:true,opacity:.48}));shower.frustumCulled=false;S.add(shower)
@@ -2177,8 +2265,8 @@ if(!hide){
  let ax=e[12]/z,bx=(e[12]+width*e[0])/end
  hide=Math.max(ax,bx)<0||Math.min(ax,bx)>innerWidth
 }
-el.style.display=hide?'none':'grid'
-if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=n<100?packet(n):cabinet(n)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
+if(compact&&hide&&el.firstChild)el.replaceChildren();el.style.display=hide?'none':'grid'
+if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=n<100?packet(n,compact):cabinet(n)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
 }}
 const racks=[]
 function frameRack(index,x,z,angle,caption){
@@ -2327,12 +2415,12 @@ function glassCase(p,ids,left,right,cols){
  cyl(p,x,y+.209,.49,.017,.182,brass);box(p,x,y+.298,.49,.15,.022,.07,base)
  let photo=new Image()
  photo.onload=()=>{
- let canvas=document.createElement('canvas');canvas.width=canvas.height=640
+ const side26=compact?192:640;let canvas=document.createElement('canvas');canvas.width=canvas.height=side26
  let ctx=canvas.getContext('2d'),W=photo.naturalWidth,H=photo.naturalHeight
- let scale=640/Math.max(W,H),sw=W*scale,sh=H*scale
+ let scale=side26/Math.max(W,H),sw=W*scale,sh=H*scale
  ctx.save()
  if(n===125){
- ctx.scale(640/340,640/340)
+ ctx.scale(side26/340,side26/340)
  ctx.beginPath()
  ctx.moveTo(29,154);ctx.lineTo(31,135);ctx.lineTo(55,119);ctx.bezierCurveTo(85,66,98,51,159,110)
  ctx.lineTo(201,128);ctx.lineTo(205,116);ctx.lineTo(195,75);ctx.lineTo(204,74);ctx.lineTo(225,118);ctx.lineTo(235,145)
@@ -2342,20 +2430,20 @@ function glassCase(p,ids,left,right,cols){
  ctx.moveTo(73,121);ctx.bezierCurveTo(100,73,103,66,149,109);ctx.closePath()
  ctx.clip('evenodd');ctx.setTransform(1,0,0,1,0,0)
  }
- ctx.drawImage(photo,(640-sw)/2,(640-sh)/2,sw,sh);ctx.restore()
- let im=ctx.getImageData(0,0,640,640),d=im.data
- let x0=640,x1=0,y0=640,y1=0
+ ctx.drawImage(photo,(side26-sw)/2,(side26-sh)/2,sw,sh);ctx.restore()
+ let im=ctx.getImageData(0,0,side26,side26),d=im.data
+ let x0=side26,x1=0,y0=side26,y1=0
  for(let k=0;k<d.length;k+=4){
  if(!d[k+3])continue
- let l=Math.min(d[k],d[k+1],d[k+2]),tx=k/4%640,ty=Math.floor(k/2560)
- if(n===130&&(ty<64||ty>500&&tx>343))d[k+3]=0
+ let l=Math.min(d[k],d[k+1],d[k+2]),tx=k/4%side26,ty=Math.floor(k/(4*side26))
+ if(n===130&&(ty<side26*.1||ty>side26*.78125&&tx>side26*.536))d[k+3]=0
  if(l>213&&n!==125)d[k+3]*=Math.max(0,Math.min(1,(240-l)/27))
- if(d[k+3]>50){let xx=k/4%640,yy=Math.floor(k/2560);x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,yy);y1=Math.max(y1,yy)}
+ if(d[k+3]>50){let xx=k/4%side26,yy=Math.floor(k/(4*side26));x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,yy);y1=Math.max(y1,yy)}
  }
  ctx.putImageData(im,0,0)
  let map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
  let ww=Math.max(1,x1-x0+1),hh=Math.max(1,y1-y0+1),sc=displayScale(n,ww,hh)
- map.repeat.set(ww/640,hh/640);map.offset.set(x0/640,1-(y1+1)/640)
+ map.repeat.set(ww/side26,hh/side26);map.offset.set(x0/side26,1-(y1+1)/side26)
  let mat=new T.MeshBasicMaterial({map,transparent:true,alphaTest:.06})
  mesh(p,new T.PlaneGeometry(ww*sc,hh*sc),mat,x,y+.298+hh*sc/2,.507);dirty=true
  }
@@ -2513,7 +2601,7 @@ function entrance(dt){
 }
 
 go(0)
-function draw(t){let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
+function draw(t){if(shopFailed18)return;let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
 if(!page&&(a||b)&&!dialog.open){let p=C.position,x=p.x+(a*Math.cos(yaw)+b*Math.sin(yaw))*dt*2.3,z=p.z+(b*Math.cos(yaw)-a*Math.sin(yaw))*dt*2.3;if(ok(x,p.z))p.x=x;if(ok(p.x,z))p.z=z;if(cameraMode===8)cameraMode=0;dirty=true;buttons.forEach(b=>b.classList.remove('on'))}
 if(!page&&!document.hidden&&!dialog.open){
  entrance(dt)
@@ -2526,14 +2614,15 @@ if(!page&&!document.hidden&&!dialog.open){
 requestAnimationFrame(draw)}
 onresize=()=>{resize();go(cameraMode);dirty=true};draw(0);shopReady=true
 }
-window.addEventListener('resize',()=>{if(page===2)surface();else if(page===3)sizeBays()})
+let resize26
+window.addEventListener('resize',()=>{clearTimeout(resize26);resize26=setTimeout(()=>{if(page===2)surface();else if(page===3)sizeBays()},compact?150:30)})
 if(log.length)water=fresh(log[0][0]);floor=1;
 window.addEventListener('keydown',ev=>{
  if(dialog.open||phase!=='idle'||ev.metaKey||ev.ctrlKey||ev.altKey||/INPUT|SELECT|TEXTAREA/.test(ev.target?.tagName))return
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=25'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=26'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
