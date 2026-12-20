@@ -21,7 +21,7 @@
 #portActions:not([hidden])~#tip{display:none}
 @media(max-width:650px){#portNow{font-size:10px}body #portActions{bottom:92px}#portActions button{padding:9px 10px;font-size:12px}body #pad{width:66px;height:66px;left:6px}body #pad i{width:30px;height:30px}}
 @media(max-height:540px){body #portActions{bottom:72px}#portActions button{padding:7px 12px}}
-</style><div id=portActions hidden></div><div id=pad><i></i></div><div id=tip>左の丸で移動　·　ドラッグで見回す　·　商品をタップ</div>
+</style><div id=portActions hidden></div><div id=pad><i></i></div><div id=tip>左の丸で移動　·　商品や棚をタップすると一覧を表示</div>
 <style>
 body{font-family:system-ui,sans-serif}button{touch-action:manipulation}nav{z-index:5;bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 3px 22px #0005}nav button{padding:12px 19px}#app{position:fixed;inset:0;overflow:auto;background:#102e32;color:#f9f2e4;padding-bottom:98px;z-index:3}#app[hidden]{display:none}.wrap{width:min(1100px,94%);margin:auto;padding:20px 0}.bar,.flex{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bar{margin-bottom:14px}.bar h2{margin:4px 0;font:700 25px serif}.wrap button,.wrap select,.wrap input{border:1px solid #ffffff36;padding:10px 15px;background:#ffffff0d;color:ivory;border-radius:22px;font:600 13px system-ui}.wrap button:hover,.wrap button.sel,.wrap button.cta,.cta{color:#153133;background:#ffcf88}.wrap input{width:100%;margin:12px 0}.wrap option{color:#102e32}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,43%),1fr));gap:12px}.grid button{text-align:left;border-radius:14px;overflow:hidden;min-width:0;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}.grid button:hover{background:#24545a;color:white}.grid button span{font-size:11px;color:#b2ceca}.grid svg,.grid img{width:100%;height:96px;object-fit:contain;border-radius:9px}.grid img{background:#fff}#info img{width:100%;max-height:25vh;object-fit:contain}#info svg{max-height:145px;width:100%}.note{color:#b3cdca;font-size:12px;line-height:1.65;margin:10px 0}.tabs{display:flex;flex-wrap:wrap;gap:6px}.pane{position:relative;margin:12px 0;background:#123c47;border-radius:18px;overflow:hidden;border:1px solid #c5f2f34d}.pane canvas{width:100%;height:clamp(235px,49dvh,620px)}.tag{position:absolute;top:12px;left:12px;border-radius:20px;color:white;background:#04242ad9;padding:7px 14px;pointer-events:none;font-size:12px}.line{display:flex;align-items:center;gap:10px;border-bottom:1px solid #fff2;padding:10px 0}.line button{margin-left:auto}.line small{letter-spacing:0;font-weight:400;font-size:12px}.wrap .cta{font-size:16px;padding:14px 25px}.wrap .play{width:100%;touch-action:manipulation}#guide{text-align:center;margin:6px;font-weight:600}#pad{bottom:99px}#tip{bottom:85px}.wrap h3{margin:16px 0 6px}#info h2{overflow-wrap:anywhere}#info button{padding:11px 16px}#info p{font-size:14px}#info .cta{margin-right:8px}.wrap .wide{width:100%}#record{display:block;width:100%;height:138px;background:#0b424d;border-radius:10px}
 @media(max-width:650px){nav{width:96%;justify-content:space-evenly}nav button{font-size:12px;padding:12px 8px}#tip{bottom:92px;max-width:66%;white-space:normal}#pad{bottom:85px}.wrap{padding-top:12px}.wrap .bar h2{font-size:21px}.grid{gap:8px}.grid button{padding:9px;font-size:12px}.wrap button{padding:9px 11px}.wrap small{letter-spacing:.09em}.pane canvas{height:40dvh}.grid svg,.grid img{height:72px}}
@@ -85,7 +85,7 @@ body{font-family:system-ui,sans-serif}button{touch-action:manipulation}nav{z-ind
 @media(max-width:1260px){body #focus{top:75px}}
 @media(max-width:780px){body #focus{width:96vw;flex-wrap:wrap;border-radius:17px;justify-content:center}body #focus button{font-size:11px;padding:7px 8px}}
 @media(max-height:540px){body #focus{top:51px}}
-</style><div id=focus><button data-rack="1" onclick="viewShop(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="viewShop(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="viewShop(+this.dataset.rack)">ロッド 12本</button><button data-rack="7" onclick="viewShop(+this.dataset.rack)">リール 12台</button><button data-rack="2" onclick="viewShop(+this.dataset.rack)">特選</button><button data-rack="5" onclick="viewShop(+this.dataset.rack)">ウェア</button><button data-rack="8" onclick="viewShop(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="viewShop(+this.dataset.rack)">出入口</button></div>
+</style><div id=focus><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button></div>
 <style>#focus{position:fixed;top:91px;left:50%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap}#focus button{padding:9px 13px;font-size:12px;background:#112729cd}@media(max-height:560px){#focus{top:68px}}#app .grid [hidden]{display:none}</style>
 <style>
 #exhibits{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}header,#focus,#pad,#tip{z-index:2}
@@ -225,7 +225,26 @@ header button#list,.wrap .cta,#info button.cta{background:#ffcc79;color:#172126;
 .pick18 small,.pick18 b{display:block}.pick18 small{color:#c6dfdd;font-size:11px}.pick18 b{color:#fff5db;font-size:15px}
 .trip .bar button{padding:9px 10px;font-size:12px}.trip .bar{gap:5px}
 </style>
-<script>
+<style>#detail:has(.catalog27){padding:16px;width:min(540px,96vw);max-height:90dvh;overscroll-behavior:contain}
+#detail #close{min-width:40px;min-height:40px;font-size:18px}
+#info .catalog27{color:#153933;text-align:left;font:16px/1.45 system-ui,sans-serif;letter-spacing:0}
+#info .catalog27 h2{margin:4px 0 16px;font:700 22px/1.45 system-ui,sans-serif;color:#113e37}
+#info .find27,#info .pager27{display:flex;align-items:center;gap:8px;clear:both}
+#info .find27 input{background:white;min-width:0;flex:1;width:100%;border:1px solid #98aea9;border-radius:9px;padding:10px;color:#173630;font-size:16px}
+#info .catalog27 button,#info .back27{white-space:normal;margin:0;color:#fff;background:#155850;padding:10px 12px;font:600 16px/1.4 system-ui,sans-serif;letter-spacing:0;border-radius:10px}
+#info .pager27{margin:12px 0;color:#38574f;font-size:15px;justify-content:center;gap:14px}
+#info .catalog27 .entry27{background:#fff;color:#153631;display:grid;grid-template-columns:clamp(72px,21vw,110px) minmax(0,1fr) 12px;gap:10px;align-items:center;width:100%;padding:12px 9px;text-align:left;border:1px solid #d7dfd9;margin:8px 0}
+#info .entry27.chosen27,#info .entry27:hover{border-color:#247c6b;background:#ebf7f1}
+#info .entry27 img{width:100%;height:74px;object-fit:contain;background:#fff;border-radius:6px;margin:0}
+#info .copy27{display:grid;gap:4px;overflow-wrap:anywhere;font-size:15px;font-weight:400}
+#info .copy27 b{font:700 17px/1.38 system-ui,sans-serif;color:#112f2c;letter-spacing:0}
+#info .copy27 strong,#info .picked27{font:700 15px/1.45 system-ui,sans-serif;color:#086451}
+#info .back27{display:block;margin:0 0 16px}
+body #focus button[data-rack]{font-size:14px;padding:9px 10px;font-weight:650}
+@media(max-width:1160px){body #focus{top:70px;width:max-content;flex-wrap:wrap;justify-content:center;border-radius:18px}}
+@media(max-width:650px){body #focus{top:66px;width:96vw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px}body #focus button[data-rack]{font-size:14px;min-height:39px;padding:7px 1px}}
+@media(max-height:520px){body #focus{top:52px}body #focus button[data-rack]{font-size:13px;padding:6px 4px}}
+</style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
 ['124F','124 mm','22 g','kagelou124','潜行深度は0〜20cm。水面のすぐ下を引きたいときの基準に。'],
@@ -358,8 +377,52 @@ function specimen(id,lazy=true){
 }
 function gearstrip(ids){return '<div class=gearstrip>'+ids.map(n=>btn(pic(n,true)+items[n][0],'show('+n+')')).join('')+'</div>'}
 
-function show(n){let [name,c,u]=items[n],d=n<4?data[n]:n>=100&&n<104?data[n-96]:null
-pop('<small style="color:#967043">'+([121,122,123,129,130].includes(n)?'SHIMANO':[124,128].includes(n)?'DAIWA':'MEGABASS')+'　/　'+c+'</small><h2>'+name+'</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+localPhoto(photos[u])+'">'+pic(n)+'</a>'+offer(n)+(d?'<p><strong>'+d[1]+'　/　'+d[2]+'</strong><br>'+(d[5]?'ルアー上限 '+d[5]+' g　':'')+d[4]+'</p>':'')+'<p>'+(n<100?'ゲームの釣り場　'+mode(+(n>=60))+'<br>':'')+'<em>商品写真。タップで拡大表示。</em></p>'+'<a target="_blank" rel="noopener" href="'+url(n)+'">写真の掲載元 ↗</a>')}
+const sections27={1:'海ルアー',4:'淡水ルアー',6:'ロッド',7:'リール',2:'特選',5:'ウェア・収納'}
+let catalog27
+function category27(n){return n<60?1:n<100?4:isRod(n)?6:isReel(n)?7:5}
+function openRack27(rack){
+ viewShop(rack)
+ if(sections27[rack])list27(rack)
+}
+function list27(rack,selected=-1){
+ const ids=rack===2?[119,121,103,123,128,130]:items.map((_,n)=>n).filter(n=>category27(n)===rack)
+ if(ids.includes(selected))ids.unshift(...ids.splice(ids.indexOf(selected),1))
+ catalog27={rack,selected,ids,query:'',offset:0}
+ panel27()
+}
+function panel27(){
+ let c=catalog27
+ pop('<section class="catalog27"><h2>'+sections27[c.rack]+'一覧</h2><div class="find27"><input type="search" id="search27" aria-label="商品名や特徴で検索" placeholder="商品名や特徴で検索" oninput="catalog27.query=this.value;rows27(0)"><button type="button" onclick="dialog.close()">棚を見る</button></div><div id="result27"></div></section>')
+ $('#search27').value=c.query
+ rows27(c.offset)
+}
+function rows27(offset){
+ const c=catalog27,normalize=v=>v.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,k=>String.fromCharCode(k.charCodeAt(0)+96)),words=normalize(c.query).trim().split(/\s+/)
+ let ids=c.ids.filter(n=>{let key=normalize(items[n][0]+' '+items[n][1]+' '+simple25(n));return words.every(word=>key.includes(word))})
+ let limit=12
+ c.offset=offset
+ const prev=offset?btn('前へ','rows27('+(offset-limit)+')'):''
+ const next=offset+limit<ids.length?btn('次へ','rows27('+(offset+limit)+')'):''
+ let pager='<div class="pager27">'+prev+'<span>'+(ids.length?(offset+1)+'〜'+Math.min(ids.length,offset+limit)+' / '+ids.length+'点':'0点')+'</span>'+next+'</div>'
+ let cards=ids.slice(offset,offset+limit).map(n=>{
+ let picked=c.selected===n
+ let status=owns(n)?(worn(n)||[lure,rod,reel].includes(n)?'装備中':'所持済み'):money(price(n))
+ let hint=n<100?models[n][1]+' g ・ '+simple25(n):simple25(n)
+ return btn(pic(n,true)+'<span class="copy27">'+(picked?'<span class="picked27">タップした商品</span>':'')+'<b>'+items[n][0]+'</b><span>'+hint+'</span><strong>'+status+'</strong></span><span aria-hidden="true">›</span>','item27('+n+')',picked?'entry27 chosen27':'entry27')
+ }).join('')
+ $('#result27').innerHTML=pager+(cards||'<p>該当する商品がありません。検索欄を空にすると全商品に戻ります。</p>')+(ids.length>limit?pager:'')
+ dialog.scrollTop=0
+}
+function item27(n){
+ const c=catalog27
+ c.scroll=dialog.scrollTop
+ show(n,true)
+ dialog.scrollTop=0
+}
+function back27(){let y=catalog27.scroll;panel27();dialog.scrollTop=y||0}
+
+function show(n,fromList=false){let [name,c,u]=items[n],d=n<4?data[n]:n>=100&&n<104?data[n-96]:null
+pop((fromList?btn('‹ '+sections27[catalog27.rack]+'一覧に戻る','back27()','back27'):'')+'<small style="color:#967043">'+([121,122,123,129,130].includes(n)?'SHIMANO':[124,128].includes(n)?'DAIWA':'MEGABASS')+'　/　'+c+'</small><h2>'+name+'</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+localPhoto(photos[u])+'">'+pic(n)+'</a>'+offer(n)+(d?'<p><strong>'+d[1]+'　/　'+d[2]+'</strong><br>'+(d[5]?'ルアー上限 '+d[5]+' g　':'')+d[4]+'</p>':'')+'<p>'+(n<100?'ゲームの釣り場　'+mode(+(n>=60))+'<br>':'')+'<em>商品写真。タップで拡大表示。</em></p>'+'<a target="_blank" rel="noopener" href="'+url(n)+'">写真の掲載元 ↗</a>')}
 // length mm (soft plastics in inches), mass g, buoyancy, diving depth m or game fall speed m/s, retrieve
 const models=[
 [100,12,'F',.6,0],[124,22,'F',.2,0],[125,21,'F',.8,0],[155,39,'F',.2,0],[98,12,'F',.8,0],[156,39,'F',.8,0],[75,7,'F',1.8,2],[75,7,'F',2.4,2],[75,7,'F',3.2,2],[68,7,'S',.48,2],
@@ -2109,8 +2172,8 @@ function mesh(p,g,c,x,y,z){return add(p,new T.Mesh(g,c.isMaterial?c:new T.MeshSt
 const cube=new T.BoxGeometry()
 function box(p,x,y,z,w,h,d,c){let m=mesh(p,cube,c,x,y,z);m.scale.set(w,h,d);return m}
 function cyl(p,x,y,z,r,h,c,top=r){return mesh(p,new T.CylinderGeometry(top,r,h,compact?8:16),c,x,y,z)}
-function tex(w,h,f){let a=document.createElement('canvas'),s=compact?Math.min(.5,288/Math.max(w,h)):1;a.width=Math.max(1,Math.round(w*s));a.height=Math.max(1,Math.round(h*s));let pen=a.getContext('2d');pen.scale(a.width/w,a.height/h);f(pen,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=compact?1:4;return new T.MeshBasicMaterial({map:t})}
-function label(p,x,y,z,w,h,str,bg='#102e30',fg='#ffe1a3'){return box(p,x,y,z,w,h,.018,tex(1024,Math.round(1024*h/w),(a,W,H)=>{a.fillStyle=bg;a.fillRect(0,0,W,H);a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font='bold '+H*.52+'px sans-serif';a.fillText(str,W/2,H*.52,W*.9)}))}
+function tex(w,h,f,sign=false){let a=document.createElement('canvas'),s=compact?Math.min(sign?.75:.5,(sign?512:288)/Math.max(w,h)):1;a.width=Math.max(1,Math.round(w*s));a.height=Math.max(1,Math.round(h*s));let pen=a.getContext('2d');pen.scale(a.width/w,a.height/h);f(pen,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=compact?1:4;return new T.MeshBasicMaterial({map:t})}
+function label(p,x,y,z,w,h,str,bg='#102e30',fg='#ffe1a3'){return box(p,x,y,z,w,h,.018,tex(1024,Math.round(1024*h/w),(a,W,H)=>{a.fillStyle=bg;a.fillRect(0,0,W,H);a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font='bold '+H*.52+'px sans-serif';a.fillText(str,W/2,H*.52,W*.9)},true))}
 S.add(new T.HemisphereLight(0xfff6ed,0xffccb0,1.12));add(S,new T.DirectionalLight(0xffefd8,1.28),3,6,4)
 let light=c=>new T.MeshBasicMaterial({color:c})
 for(let k=0;k<8;k++){
@@ -2341,7 +2404,7 @@ function ticket(p,n,x,y,z,w,h,special){
  a.textAlign='center';a.textBaseline='middle';a.fillStyle='#21190f'
  a.font='bold '+Math.min(H*.33,W*.17)+'px sans-serif';a.fillText(caption,W/2,H*.34,W*.94)
  a.font='bold '+Math.min(H*.38,W*.19)+'px sans-serif';a.fillText(initial.includes(n)?'STARTER':money(price(n)),W/2,H*.72,W*.92)
- })
+ },true)
  box(p,x,y,z,w+.012,h+.012,.025,ebony);box(p,x,y,z+.017,w,h,.009,mat)
 }
 function rodBank(p,ids,start,end,premium){
@@ -2556,9 +2619,14 @@ function go(i){
  dirty=true
 }
 viewShop=go;
+// Include shelf signs and empty gaps, behind the individual product hit areas.
+for(const k of [1,4,6,7,2,5]){
+ const plane=box(racks[k],0,1.55,.20,3.08,3.08,.01,new T.MeshBasicMaterial({visible:false}))
+ plane.userData.section27=k;hits.push(plane)
+}
 screen3.onpointerdown=e=>{screen3.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
 screen3.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.005;pitch=Math.max(-1,Math.min(1,drag[3]+(e.clientY-drag[1])*.005));dirty=true}
-screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m&&m.object.parent.worldToLocal(C.position.clone()).z>0)show(m.object.userData.n)}drag=null}
+screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m){let {n,section27}=m.object.userData;if(section27)list27(section27);else list27(category27(n),n)}}drag=null}
 screen3.onpointercancel=()=>drag=null
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
 pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;let r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.max(r.width*.28,Math.hypot(x,y));dx=x/d;dz=y/d;$('i').style.transform='translate('+dx*25+'px,'+dz*25+'px)'}
@@ -2622,7 +2690,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=26'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=27'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
