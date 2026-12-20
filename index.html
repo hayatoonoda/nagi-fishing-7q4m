@@ -263,6 +263,10 @@ body #focus button[hidden]{display:none}
 #exhibits .feature32 img{width:90%;height:62%}
 #exhibits .feature32 b{bottom:0;background:#102529;color:#f3d59c;font:700 4.7cqw/1.95 system-ui}
 body.island33 #tip{display:none}
+#info .entry27.chosen27{grid-template-columns:1fr 16px;gap:8px}
+#info .entry27.chosen27 img{grid-column:1/-1;height:clamp(142px,25dvh,255px)}
+#exhibits .sample32 b{font-size:15cqw;line-height:1.35}
+#exhibits .feature32 b,#exhibits .feature32 span{font-size:5.3cqw;line-height:1.8}
 </style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
@@ -392,7 +396,7 @@ function failPhoto(img){let id=fishes.findIndex(v=>v[0]===img.alt)
 function photoTag(src,alt,lazy=false){src=localPhoto(src);if(lazy)src=preview18(src);return '<img referrerpolicy="no-referrer" draggable="false" decoding="async" '+(lazy?'loading="lazy" ':'')+'alt="'+alt+'" src="'+src+'" onerror="failPhoto(this)">'}
 function fiction34(n){return n>=108&&n<=114}
 function graphic34(n){return 'img/nagi-'+n+'.webp'}
-function pic(n,lazy=false){return photoTag(fiction34(n)?graphic34(n):photos[items[n][2]],items[n][0],lazy)}
+function pic(n,lazy=false){return photoTag(fiction34(n)?graphic34(n):photos[items[n][2]],items[n][0],lazy&&!fiction34(n))}
 function specimen(id,lazy=true){
  let src=compact&&lazy&&id>=31?'school/'+id+'.webp':specimens[id][0]
  return photoTag(src,fishes[id][0],lazy)
@@ -430,7 +434,7 @@ function rows27(offset){
  let picked=c.selected===n
  let status=owns(n)?(worn(n)||[lure,rod,reel].includes(n)?'装備中':'所持済み'):money(price(n))
  let hint=n<100?models[n][1]+' g ・ '+simple25(n):simple25(n)
- return btn(pic(n,true)+'<span class="copy27">'+(picked?'<span class="picked27">タップした商品</span>':'')+'<b>'+items[n][0]+'</b><span>'+hint+'</span><strong>'+status+'</strong></span><span aria-hidden="true">›</span>','item27('+n+')',picked?'entry27 chosen27':'entry27')
+ return btn(pic(n,!picked&&!fiction34(n))+'<span class="copy27">'+(picked?'<span class="picked27">タップした商品</span>':'')+'<b>'+items[n][0]+'</b><span>'+hint+'</span><strong>'+status+'</strong></span><span aria-hidden="true">›</span>','item27('+n+')',picked?'entry27 chosen27':'entry27')
  }).join('')
  $('#result27').innerHTML=pager+(cards||'<p>該当する商品がありません。検索欄を空にすると全商品に戻ります。</p>')+(ids.length>limit?pager:'')
  dialog.scrollTop=0
@@ -1598,13 +1602,22 @@ function challenge(){
 
 function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+btn('初めての道具選び　／　手持ちで一匹釣る','first25()','help25')+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド12本（新入荷8本）・リール12台（新入荷8台）　／　購入した道具で初めて釣ると各 +80 C。ベイトは入門セットから。','気温と天気で着替えよう。バッグとポーチで即時交換枠を最大7枠に拡張。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div id=pager26 style="text-align:center;padding:10px"></div><div class=note>'+(floor===2?'ウェアと小物はすべてゲームオリジナルの架空商品です。':'商品画像はタップで拡大できます。掲載元を開くには通信が必要です。')+'</div></div>';shelves('');app.scrollTop=0}
 function luxury(n){return price(n)>=(n<100?350:900)}
-function showcase32(n,featured){
+const bounds35=[[700,467,122,170,648,300],[700,467,76,175,626,322],[700,467,81,169,661,326],[700,467,39,168,671,332],[700,467,108,160,657,313],[700,467,23,162,679,333],[700,467,66,110,652,364],[700,467,71,127,660,356],[700,467,48,110,658,353],[700,467,30,134,657,370],[700,467,18,166,672,445],[700,467,18,137,636,445],[700,467,18,131,664,445],[700,467,17,124,688,445],[700,467,54,149,620,305],[700,467,11,198,677,316],[700,467,107,166,635,310],[700,467,116,149,634,311],[700,467,49,159,649,309],[700,467,98,104,588,374],[700,467,155,149,595,365],[700,467,93,112,645,362],[700,467,115,144,595,327],[700,467,33,99,687,326],[700,467,76,165,608,306],[700,467,36,101,675,356],[700,467,76,177,660,300],[700,467,21,159,680,329],[700,467,51,136,665,387],[700,467,108,179,608,296],[700,467,17,119,626,446],[700,467,17,145,629,446],[700,467,18,156,672,446],[700,467,44,146,670,321],[700,467,18,119,686,446],[700,467,50,167,651,375],[700,467,39,125,673,389],[700,467,32,150,684,348],[700,467,29,151,683,352],[700,467,31,146,676,353],[700,467,38,98,679,412],[700,467,100,107,595,348],[700,467,73,26,623,444],[700,467,94,132,614,380],[700,467,90,74,611,386],[700,467,90,124,625,380],[700,467,36,129,666,332],[700,467,18,138,684,367],[700,467,33,130,672,366],[700,467,104,169,599,326],[700,467,73,171,620,308],[700,467,11,184,696,355],[700,467,56,115,650,391],[700,467,39,101,671,367],[700,467,56,108,638,365],[700,467,39,49,680,404],[700,467,19,148,650,321],[700,467,66,96,642,377],[700,467,73,72,631,396],[700,467,68,31,610,439],[700,467,14,164,672,332],[700,467,39,25,691,363],[700,467,16,127,677,445],[700,467,92,151,642,328],[700,467,80,155,630,336],[700,467,68,160,665,345],[700,467,46,174,668,368],[700,467,84,160,644,352],[700,467,59,150,676,340],[700,467,28,143,687,366],[700,467,55,136,643,308],[700,467,46,175,666,324],[700,467,46,125,659,352],[700,467,49,130,655,353],[700,467,50,122,671,372],[700,467,18,139,677,445],[700,467,17,165,683,445],[700,467,18,142,634,445],[700,467,17,133,651,445],[700,467,18,175,683,445],[700,467,132,75,622,368],[700,467,50,120,655,343],[700,467,88,120,629,348],[700,467,128,124,600,348],[700,467,93,127,611,370],[700,467,25,148,684,351],[700,467,19,161,682,362],[700,467,45,150,648,367],[700,467,22,152,683,393],[700,467,13,161,692,397],[700,467,63,80,599,412],[700,467,114,65,583,412],[700,467,110,164,647,300],[700,467,104,144,625,309],[700,467,75,67,624,338],[700,467,31,36,664,428],[700,467,16,166,697,445],[700,467,36,72,658,404],[700,467,24,129,676,353],[700,467,105,26,617,431]]
+function showcase32(n,featured,lite=false){
+
  const [name]=items[n]
  if(n<100){
   const [,grams,,depth]=models[n],tone=depth===0?'#117975':depth<=1?'#196589':depth<=2.5?'#34538a':'#483f70'
   const band=depth===0?'水面':depth<=1?'浅い層':depth<=2.5?'中層':'深い層'
-  return '<div class="case32 '+(featured?'feature32':'sample32')+'" style="--depth:'+tone+'">'+(featured?'<span>'+band+'　/　'+depth+' m</span>':'')+pic(n,compact)+'<b>'+(featured?name+'　'+grams+' g':(depth===0?'水面':depth+' m'))+'</b></div>'
+  return '<div class="case32 '+(featured?'feature32':'sample32')+'" style="--depth:'+tone+'">'+(featured?'<span>'+band+'　/　'+depth+' m</span>':'')+platePhoto35(n,featured,lite)+'<b>'+(featured?name+'　'+grams+' g':(depth===0?'水面':depth+' m'))+'</b></div>'
  }
+}
+function platePhoto35(n,featured,lite){
+ const [w,h,x,y,x1,y1]=bounds35[n]
+ const aspect=featured?1.41/.663:.269/(2.18/(n<60?6:4)-.038)
+ const scale=Math.min(.94/(x1-x), (featured?.54:.70)/aspect/(y1-y))
+ const left=50-50*(x+x1)*scale, top=(featured?50:42)-50*(y+y1)*scale*aspect
+ return pic(n,compact&&(!featured||lite)).replace('<img ','<img style="inset:auto;max-width:none;left:'+left+'%;top:'+top+'%;width:'+w*scale*100+'%;height:'+h*scale*aspect*100+'%;margin:0" ')
 }
 function packet(n,lazy=false){
 let [name,c]=items[n]
@@ -2193,11 +2206,11 @@ R.domElement.addEventListener('webglcontextlost',()=>{
 const S=new T.Scene,C=new T.PerspectiveCamera(62,1,.04,70),hits=[],wood=0x432e24,dark=0x0c181b,gold=0xd89e50
 document.body.prepend(R.domElement);// Keep only one framebuffer. Downgrade once per visit instead of reallocating on every drag.
 let lite31=compact&&(/[?&]quality=lite(?:&|$)/.test(window.location?.search||'')||!!window.navigator?.connection?.saveData)
-let sample31=false,slow31=0,count31=0
+let sample31=false,slow31=0,count31=0,level35=lite31?2:0
 function fit31(){
  const w=innerWidth,h=innerHeight
  if(!w||!h)return
- const ratio=compact?Math.min(devicePixelRatio,lite31?.72:1.2,Math.sqrt(500000/(w*h))):Math.min(devicePixelRatio,1.65)
+ const ratio=compact?Math.min(devicePixelRatio,[1.85,1.2,.72][level35],Math.sqrt([1150000,500000,500000][level35]/(w*h))):Math.min(Math.max(1.35,devicePixelRatio),2,Math.sqrt(4900000/(w*h)))
  if(R.domElement.width===Math.floor(w*ratio)&&R.domElement.height===Math.floor(h*ratio)&&R.domElement.style.width===w+'px'&&R.domElement.style.height===h+'px')return
  R.setDrawingBufferSize(w,h,ratio)
  R.domElement.style.width=w+'px';R.domElement.style.height=h+'px'
@@ -2209,7 +2222,7 @@ function monitor31(t){
  if(page||document.hidden||dialog.open||ms<=0||ms>250){count31=slow31=0;return}
  if(ms>45)slow31++
  if(++count31<12)return
- if(slow31>=7){lite31=true;fit31();dirty=true}
+ if(slow31>=7){level35=Math.min(2,level35+1);lite31=level35===2;fit31();dirty=true}
  count31=slow31=0
 }
 function resize(){fit31();C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?76:61;C.updateProjectionMatrix()}onresize=resize;resize()
@@ -2217,8 +2230,8 @@ function add(p,o,x,y,z){p.add(o);o.position.set(x,y,z);return o}
 function mesh(p,g,c,x,y,z){return add(p,new T.Mesh(g,c.isMaterial?c:new T.MeshStandardMaterial({color:c})),x,y,z)}
 const cube=new T.BoxGeometry()
 function box(p,x,y,z,w,h,d,c){let m=mesh(p,cube,c,x,y,z);m.scale.set(w,h,d);return m}
-function cyl(p,x,y,z,r,h,c,top=r){return mesh(p,new T.CylinderGeometry(top,r,h,compact?8:16),c,x,y,z)}
-function tex(w,h,f,sign=false){let a=document.createElement('canvas'),s=compact?Math.min(sign?.75:.5,(sign?(lite31?512:768):288)/Math.max(w,h)):1;a.width=Math.max(1,Math.round(w*s));a.height=Math.max(1,Math.round(h*s));let pen=a.getContext('2d');pen.scale(a.width/w,a.height/h);f(pen,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=compact?(sign&&!lite31?2:1):4;return new T.MeshBasicMaterial({map:t})}
+function cyl(p,x,y,z,r,h,c,top=r){return mesh(p,new T.CylinderGeometry(top,r,h,compact?(lite31?8:12):20),c,x,y,z)}
+function tex(w,h,f,sign=false){let a=document.createElement('canvas'),s=compact?Math.min(sign?(lite31?.75:1):.5,(sign?(lite31?512:1024):288)/Math.max(w,h)):1;a.width=Math.max(1,Math.round(w*s));a.height=Math.max(1,Math.round(h*s));let pen=a.getContext('2d');pen.scale(a.width/w,a.height/h);f(pen,w,h);let t=new T.CanvasTexture(a);t.colorSpace=T.SRGBColorSpace;t.anisotropy=compact?(sign&&!lite31?4:1):4;return new T.MeshBasicMaterial({map:t})}
 function label(p,x,y,z,w,h,str,bg='#102e30',fg='#ffe1a3'){return box(p,x,y,z,w,h,.018,tex(1024,Math.round(1024*h/w),(a,W,H)=>{a.fillStyle=bg;a.fillRect(0,0,W,H);a.fillStyle=fg;a.textAlign='center';a.textBaseline='middle';a.font='bold '+H*.52+'px sans-serif';a.fillText(str,W/2,H*.52,W*.9)},true))}
 S.add(new T.HemisphereLight(0xfff6ed,0xffccb0,1.12));add(S,new T.DirectionalLight(0xffefd8,1.28),3,6,4)
 let light=c=>new T.MeshBasicMaterial({color:c})
@@ -2368,7 +2381,7 @@ label(S,0,.022,.36,1.98,.52,'N  A  G  I').rotation.x=-Math.PI/2
 function hit(p,x,y,z,w,h,n){let m=box(p,x,y,z,w,h,.012,new T.MeshBasicMaterial({visible:false}));m.userData.n=n;hits.push(m)}
 const plates=[]
 function exhibit(p,n,x,y,w,h,featured=false){
-let el=document.createElement('div'),width=featured?448:n<100?146:400,height=width*h/w
+let el=document.createElement('div'),width=featured?700:n<100?208:400,height=width*h/w
 el.className='plate';el.style.width=width+'px';el.style.height=height+'px';el.style.fontSize=(n<4?54:28)+'px'
 el.dataset.item=n
 if(isRod(n)||isReel(n))el.className+=' tackle'
@@ -2376,6 +2389,30 @@ $('#exhibits').appendChild(el)
 let local=new T.Matrix4().makeScale(w/width,-h/height,1);local.setPosition(x-w/2,y+h/2,.39)
 plates.push({n,p,el,local,w,h,x,y,width,featured})
 box(p,x,y,.345,w+.012,h+.012,.068,luxury(n)?0xce9b52:0x282e2e);hit(p,x,y,.39,w,h,n)
+}
+let sharpAt35=0
+function sharp35(){
+ sharpAt35=0
+ if(!compact||active29!==1)return
+ const centerX=innerWidth/2,centerY=innerHeight/2,near=[]
+ for(const plate of plates){
+  if(plate.featured)continue
+  const img=plate.el.querySelector('img')
+  if(!img?.src)continue
+  if(!lite31&&plate.el.style.display!=='none'){
+   const r=plate.el.getBoundingClientRect()
+   if(r.width*Math.min(3,devicePixelRatio)>145&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)
+    near.push({plate,dist:Math.hypot(r.left+r.width/2-centerX,r.top+r.height/2-centerY)})
+  }
+ }
+ const focus=new Set(near.sort((a,b)=>a.dist-b.dist).slice(0,6).map(v=>v.plate))
+ for(const plate of plates){
+  if(plate.featured||!!plate.sharp===focus.has(plate))continue
+  const img=plate.el.querySelector('img')
+  if(!img)continue
+  const full=localPhoto(photos[items[plate.n][2]])
+  plate.sharp=focus.has(plate);img.src=plate.sharp?full:preview18(full)
+ }
 }
 function alignPhotos(){
 let f=innerWidth/2,g=innerHeight/2,screen=new T.Matrix4().set(f,0,0,f,0,-g,0,g,0,0,0,0,0,0,0,1)
@@ -2390,7 +2427,7 @@ if(!hide){
 }
 if(hide){if(el.style.display!=='none')el.style.display='none';continue}
 el.style.display='grid'
-if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=showcase32(n,featured)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
+if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=showcase32(n,featured,lite31)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
 }}
 // World X grows to the right when facing the sea. Each room uses local coordinates.
 const plan30=[6,1,5],span30=10.2,passage30=3.12
@@ -2398,10 +2435,20 @@ const world30=id=>(plan30.indexOf(id)-1)*span30
 let step30=0,walk30=0,approach30=null
 const racks=[],departments={1:[1,4],6:[6,7,2],5:[5]},names29={1:'ルアー室',6:'ロッド・リール室',5:'ウェア室'}
 const roomOf=k=>[1,6,5].find(id=>departments[id].includes(k))
-let active29=0,display29=null,pending29=[]
+let active29=0,display29=null,pending29=[],queue35=[],busy35=0
+function next35(){
+ while(busy35<(compact?2:5)&&queue35.length){
+  const [im,src,paint]=queue35.shift()
+  busy35++
+  const release=()=>{im.onload=im.onerror=null;im.removeAttribute('src');busy35--;next35()}
+  im.onload=()=>{try{paint()}finally{release()}}
+  im.onerror=release
+  im.src=src
+ }
+}
 clearRoom29=()=>{
  if(!display29)return
- for(const im of pending29){im.onload=null;im.removeAttribute('src')}
+ queue35.length=busy35=0;for(const im of pending29){im.onload=im.onerror=null;im.removeAttribute('src')}
  pending29.length=0
  for(const {el} of plates)el.remove()
  plates.length=hits.length=0
@@ -2605,8 +2652,8 @@ function glassCase(p,ids,left,right,cols){
  cyl(p,x,y+.125,.49,.161,.014,base)
  cyl(p,x,y+.209,.49,.017,.182,brass);box(p,x,y+.298,.49,.15,.022,.07,base)
  let photo=new Image();pending29.push(photo)
- photo.onload=()=>{
- const side26=compact?192:640;let canvas=document.createElement('canvas');canvas.width=canvas.height=side26
+ const paint35=()=>{
+ const side26=compact?(lite31?192:384):640;let canvas=document.createElement('canvas');canvas.width=canvas.height=side26
  let ctx=canvas.getContext('2d'),W=photo.naturalWidth,H=photo.naturalHeight
  let scale=side26/Math.max(W,H),sw=W*scale,sh=H*scale
  ctx.save()
@@ -2632,13 +2679,13 @@ function glassCase(p,ids,left,right,cols){
  if(d[k+3]>50){let xx=k/4%side26,yy=Math.floor(k/(4*side26));x0=Math.min(x0,xx);x1=Math.max(x1,xx);y0=Math.min(y0,yy);y1=Math.max(y1,yy)}
  }
  ctx.putImageData(im,0,0)
- let map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
+ let map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=lite31?1:4
  let ww=Math.max(1,x1-x0+1),hh=Math.max(1,y1-y0+1),sc=displayScale(n,ww,hh)
  map.repeat.set(ww/side26,hh/side26);map.offset.set(x0/side26,1-(y1+1)/side26)
  let mat=new T.MeshBasicMaterial({map,transparent:true,alphaTest:.06})
  mesh(p,new T.PlaneGeometry(ww*sc,hh*sc),mat,x,y+.298+hh*sc/2,.507);dirty=true
  }
- photo.src=compact?preview18(localPhoto(photos[items[n][2]])):localPhoto(photos[items[n][2]])
+ const src35=localPhoto(photos[items[n][2]]);queue35.push([photo,compact&&lite31?preview18(src35):src35,paint35]);next35()
  ticket(p,n,x,y+.097,.74,Math.min(.47,dx-.06),.125,hi)
  hit(p,x,y+dy/2,.507,dx,dy,n);hit(p,x,y+.097,.77,Math.min(.48,dx),.14,n)
  })
@@ -2689,16 +2736,16 @@ glassCase(insetCase,[123,128,130],-.767,.767,1)
 const island=add(display29,new T.Group(),0,0,-.12)
 island.rotation.y=-Math.PI/4;island.userData.rack=5;racks[5]=island
 const pearl=0xe7dfcd,coal=0x172127,sole=0x101516,brass=0xb08b52,glint=light(0xffda91)
-const sphere33=new T.SphereGeometry(1,compact?12:20,compact?8:12)
+const sphere33=new T.SphereGeometry(1,compact?18:28,compact?12:18)
 function oval(p,x,y,z,w,h,d,c){
  const o=mesh(p,sphere33,c,x,y,z);o.scale.set(w,h,d);return o
 }
 function disk(p,y,r,h,c){
- return mesh(p,new T.CylinderGeometry(r,r,h,compact?28:44),c,0,y,0)
+ return mesh(p,new T.CylinderGeometry(r,r,h,compact?44:64),c,0,y,0)
 }
 // Profile rows run upward: height, half width, half depth, fore/aft, lateral shift.
 function form(p,color,rows){
- const pts=[],ix=[],N=compact?14:22
+ const pts=[],ix=[],N=compact?24:36
  rows.forEach(([y,w,d,z=0,x=0],j)=>{
   for(let i=0;i<N;i++){
    const a=i*2*Math.PI/N,k=j*N+i,l=j*N+(i+1)%N
@@ -2802,6 +2849,15 @@ function dress(j){
   for(const z of [-1,1])box(torso,0,1.393,z*.15,.085,.011,.007,0xe0c393)
   for(const [y,y2,d,d2] of [[.87,1.1,.15,.141],[1.1,1.36,.141,.161],[1.36,1.53,.161,.12]])seam(torso,[0,y,d],[0,y2,d2],.01,sole)
   box(torso,0,1.47,.146,.019,.055,.014,brass)
+  for(const side of [-1,1]){
+   seam(torso,[.036*side,1.48,.12],[.061*side,1.284,.149],.0045,coal)
+   cyl(torso,.061*side,1.28,.149,.007,.026,brass)
+   seam(torso,[.125*side,.985,.127],[.136*side,1.012,.12],.006,brass)
+  }
+  for(let i=0;i<23;i++){
+   const y=.9+i*.023
+   box(torso,0,y,(y<1.1?.15-(y-.87)*.039:.141+(y-1.1)*.077)+.009,.012,.004,.004,0x82796a)
+  }
  }
  for(const s of [-1,1]){
   const x=.217*w*s,bend=(j===2?.12:.085)+(s===1?.024:0),arm=add(body,new T.Group(),x,1.36,0)
@@ -2850,6 +2906,14 @@ for(let j=0;j<4;j++){
   box(bag,0,h*.52,.115,w*.77,h*.61,.047,j===3?0xd7d8bd:c)
   box(bag,0,h*.7,.141,w*.77,.014,.012,sole)
   box(bag,0,h*.46,.142,.078,.034,.007,brass)
+  box(bag,0,h*.46,.147,.055,.021,.005,0x373631)
+  for(const s of [-1,1]){
+   box(bag,s*w*.36,h*.54,.144,.012,h*.59,.008,sole)
+   box(bag,s*w*.36,h*.52,.151,.027,.046,.008,0x5d6259)
+   box(bag,s*w*.36,h*.52,.157,.014,.029,.006,sole)
+  }
+  box(bag,0,h*.95,.106,w*.98,.012,.012,sole)
+  box(bag,w*.27,h*.666,.155,.013,.044,.009,brass).rotation.z=-.27
  }
  bake(bag,n)
 }
@@ -2894,7 +2958,7 @@ cover16.onload=()=>{
  mesh(bookStand,new T.PlaneGeometry(.756,1.01),new T.MeshBasicMaterial({map:coverMap}),0,0,.021)
  dirty=true
 }
-cover16.src=preview18(mag16)
+cover16.src=lite31?preview18(mag16):mag16
 const magazineHit=box(magazineStand,0,1.16,.157,.41,.44,.02,new T.MeshBasicMaterial({visible:false}))
 
 let yaw=0,pitch=0,drag,dx=0,dz=0,keys={},last=0,dirty=true
@@ -3038,10 +3102,11 @@ if(!page&&!document.hidden&&!dialog.open){
   C.position.x+=step30*shift;walk30-=shift;dirty=true
  }
  entrance(dt)
+ if(!dirty&&sharpAt35&&t>=sharpAt35)sharp35()
  if(t>1&&t-lastUpdate>1500){lastUpdate=t;localConditions(Date.now())}
  let visible=C.position.z< -4.8||Math.cos(yaw)>-.46
  if((!compact||t-lastOcean>30)&&(dirty||visible&&t-lastOcean>(compact?98:40))){
- C.rotation.set(pitch,yaw,0,'YXZ');weatherFrame(t*.001);R.render(S,C);sample31=compact&&!lite31;if(dirty)alignPhotos();dirty=false;lastOcean=t
+ C.rotation.set(pitch,yaw,0,'YXZ');weatherFrame(t*.001);R.render(S,C);sample31=compact&&!lite31;if(dirty){alignPhotos();if(compact&&active29===1)sharpAt35=t+180}dirty=false;lastOcean=t
  }
 }
 requestAnimationFrame(draw)}
@@ -3055,7 +3120,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=34'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=35'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
