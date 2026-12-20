@@ -85,7 +85,7 @@ body{font-family:system-ui,sans-serif}button{touch-action:manipulation}nav{z-ind
 @media(max-width:1260px){body #focus{top:75px}}
 @media(max-width:780px){body #focus{width:96vw;flex-wrap:wrap;border-radius:17px;justify-content:center}body #focus button{font-size:11px;padding:7px 8px}}
 @media(max-height:540px){body #focus{top:51px}}
-</style><div id=focus><div id=rooms29 aria-label="海を正面にした配置・部屋へ直接移動"><button data-room="6" onclick="jump30(6)">ロッド・リール室</button><button data-room="1" onclick="jump30(1)">ルアー室</button><button data-room="5" onclick="jump30(5)">ウェア室</button></div><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="9" onclick="viewShop(9)">帽子・バッグ</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button><button id="ask38" onclick="consult38()">店員に相談</button></div>
+</style><div id=focus><div id=rooms29 aria-label="海を正面にした配置・部屋へ直接移動"><button data-room="6" onclick="jump30(6)">ロッド・リール室</button><button data-room="1" onclick="jump30(1)">ルアー室</button><button data-room="5" onclick="jump30(5)">ウェア室</button></div><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="9" onclick="viewShop(9)">帽子・バッグ</button><button id="swap41" hidden onclick="swapLooks41()">定番展示</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button><button id="ask38" onclick="consult38()">店員に相談</button></div>
 <style>#focus{position:fixed;top:91px;left:50%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap}#focus button{padding:9px 13px;font-size:12px;background:#112729cd}@media(max-height:560px){#focus{top:68px}}#app .grid [hidden]{display:none}</style>
 <style>
 #exhibits{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}header,#focus,#pad,#tip{z-index:2}
@@ -349,6 +349,17 @@ body:has(#detail[open] .host38) :is(#focus,header,#tip,#pad,nav,#portActions,#ex
  #info .fox40 article{padding:8px 10px;font-size:14px;line-height:1.5}
  #detail[open]:has(.fox40){max-height:57dvh;padding:9px 12px}
 }
+</style><style>#info .intro41{color:#345651;margin:0 0 10px;font:400 14px/1.55 system-ui}
+#info .modes41{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:6px 0 12px}
+#info .host38 .modes41{grid-template-columns:repeat(3,minmax(0,1fr))}
+#info .modes41 button{font:650 14px/1.25 system-ui;letter-spacing:0;background:#e5eee9;border:1px solid #c9dbd3;border-radius:9px;color:#174943;padding:8px 0;margin:0;min-height:38px;white-space:normal}
+#info .modes41 button.on41{background:#12594f;border-color:#12594f;color:#fff}
+#info .copy27 .new41{font:800 11px/1.4 system-ui;letter-spacing:.06em;background:#f9e3bb;color:#794215;border-radius:5px;margin-right:5px;padding:2px 5px;vertical-align:2px}
+body #focus #swap41{font:700 13px/1.25 system-ui;letter-spacing:0;color:#ffe6b5;background:#604729;border-radius:10px;padding:7px 6px;min-height:34px}
+body.island33 #focus button[data-rack]{letter-spacing:0}
+@media(max-width:450px),(max-height:520px){body.island33 #focus :is(button[data-rack],#swap41,#ask38){font-size:12px;padding:6px 3px;letter-spacing:0}}
+@media(max-width:368px),(max-height:520px) and (max-width:720px){body.island33 #focus :is(button[data-rack],#swap41,#ask38){font-size:11px;padding:6px 2px}}
+#info a.heroPhoto[href*="nagi-"]{background:white;box-shadow:inset 0 0 0 1px #ece6d7}
 </style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
@@ -442,7 +453,7 @@ function talk38(id,topic=0){
 
  const [animal,name,job]=hosts38[id],f=siteFor(pond),w=models[lure][1]
  const ask=(text,k)=>btn(text,'talk38('+id+','+k+')',topic===k?'cta':'')
- const item=n=>btn(pic(n,true)+'<span>'+items[n][0]+'<br>'+simple25(n)+'　›</span>','show('+n+')','item38')
+ const item=n=>btn(pic(n,true)+'<span>'+items[n][0]+'<br>'+simple25(n)+'　›</span>',id===5?'show('+n+',false,'+topic+')':'show('+n+')','item38')
  const shelf=k=>btn(sections27[k]+'一覧へ','list27('+k+')')
  let tabs='',speech='',extra=''
  if(id===6){
@@ -463,14 +474,13 @@ function talk38(id,topic=0){
   }
   extra+=shelf(6)+shelf(7)
  }else{
-  tabs=ask('今日は何を着る？',0)+ask('暑さ・寒さ・雨',1)+ask('バッグの違い',2)
-  const need=exposure(f,pond).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]),pending=f.live&&f.air==null&&!f.failed
+  const tab=topic>=1&&topic<=3?1:topic
+  tabs=['今日の服','新作コーデ','バッグ'].map((t,i)=>btn(t,'talk38(5,'+[0,1,4][i]+')',tab===[0,1,4][i]?'cta':'')).join('')
   if(!topic){
-   speech=siteName(f,pond)+'の服選びだね。'+(pending?'気温を確認中だよ。釣り場で天気を確認してから、もう一度聞いてね。':(f.failed?'天気が取れないので推定だよ。':'')+skyOf(f,pond)+'、'+temps(f,pond).air+'℃。'+(need.length?need.map(([n,label,v])=>worn(n)?label+'対策はできているよ。':label+'対策には「'+items[n][0]+'」。一投ごとに体力を'+v+'節約できるよ。').join(''):'今は天候による体力の追加消費がないから、そのままで大丈夫！'))
-   extra=pending?ask('天気を再確認',0):need.map(([n])=>item(n)).join('')
-  }else if(topic===1){
-   speech='雨ならレインシェル、12℃未満ならダウン、25℃以上ならドライTシャツだよ。雨と寒さが重なったら、上着は一着なので体力を多く節約できる方を。晴れた昼はキャップも一緒に使えるよ。'
-   extra=[108,109,110,111].map(item).join('')
+   const advice=wardrobeAdvice41(f,item,ask);speech=advice[0];extra=advice[1]
+  }else if(tab===1){
+   speech='帽子・上着・パンツ・靴は一つずつ。別のシリーズとも組み合わせられるよ。'
+   extra=combo41(topic-1,item)
   }else{
    speech='今すぐ交換できるルアーは最大'+capacity()+'個だよ。バッグで3枠、ポーチで1枠、透明ポーチで2枠増えるよ。ポーチはどちらか一つ。バッグとは一緒に使えるよ。'
    extra=[112,113,114].map(item).join('')
@@ -521,7 +531,7 @@ function failPhoto(img){let id=fishes.findIndex(v=>v[0]===img.alt)
  if(id>=31&&!img.getAttribute('src')?.startsWith('school/')){img.src='school/'+id+'.webp';img.alt=fishes[id][0]+'（水槽CG）';img.title='写真を取得できないため水槽CGを表示';return}
  if(img.getAttribute('src')?.startsWith('preview/')){img.src='img/'+img.getAttribute('src').slice(8);return}let s=document.createElement('span');s.className='missing';s.textContent=(img.closest('.swimmer')?img.alt+' ・ ':'')+(img.getAttribute('src')?.includes('/nagi-')?'イラスト未取得':'写真未取得');img.replaceWith(s)}
 function photoTag(src,alt,lazy=false){src=localPhoto(src);if(lazy)src=preview18(src);return '<img referrerpolicy="no-referrer" draggable="false" decoding="async" '+(lazy?'loading="lazy" ':'')+'alt="'+alt+'" src="'+src+'" onerror="failPhoto(this)">'}
-function fiction34(n){return n>=108&&n<=114}
+function fiction34(n){return garments41.has(n)}
 let badgeCanvas36
 function badge36(){
  if(badgeCanvas36)return badgeCanvas36
@@ -540,15 +550,16 @@ function badge36(){
 }
 function print36(im,n){
  im.onload=null
- const c=document.createElement('canvas');c.width=c.height=884
- const a=c.getContext('2d');a.drawImage(im,0,0,884,884)
- const [x,y,w,r]=[[123,86,36,-.09],[124,66,38,-.025],[100,85,88,0],[98,85,76,.177]][n-108]
- a.scale(4.42,4.42);a.translate(x,y);a.rotate(r)
+ const size=im.loading==='lazy'?192:884
+ const c=document.createElement('canvas');c.width=c.height=size
+ const a=c.getContext('2d');a.drawImage(im,0,0,size,size)
+ const [x,y,w,r]=n>=131?[[124,78,33,0],[76,71,32,0],[100,71,73,0],[100,110,64,-.01],[100,137,74,0],[94,89,67,.135],[132,58,18,-.145],[121,57,29,0],[153,101,28,-.20],[122,69,44,.07],[133,102,29,.04],[144,105,30,.315]][n-131]:[[123,86,36,-.09],[124,66,38,-.025],[100,85,88,0],[98,85,76,.177]][n-108]
+ a.scale(size/200,size/200);a.translate(x,y);a.rotate(r)
  a.drawImage(badge36(),-w/2,-w*3/32,w,w*3/16)
  im.src=c.toDataURL('image/webp',.96)
 }
 function graphic34(n){return 'img/nagi-'+n+'.webp'}
-function pic(n,lazy=false){if(n>=108&&n<=111)return photoTag(graphic34(n),items[n][0]+' 関係人口協会').replace('<img ','<img onload="print36(this,'+n+')" ');return photoTag(fiction34(n)?graphic34(n):photos[items[n][2]],items[n][0],lazy&&!fiction34(n))}
+function pic(n,lazy=false){if(fiction34(n)&&!storage41(n))return photoTag(graphic34(n),items[n][0]+' 関係人口協会',lazy).replace('<img ','<img onload="print36(this,'+n+')" ');return photoTag(fiction34(n)?graphic34(n):photos[items[n][2]],items[n][0],lazy)}
 function specimen(id,lazy=true){
  let src=compact&&lazy&&id>=31?'school/'+id+'.webp':specimens[id][0]
  return photoTag(src,fishes[id][0],lazy)
@@ -564,19 +575,20 @@ function openRack27(rack){
 }
 function list27(rack,selected=-1){
  const ids=rack===2?[119,121,103,123,128,130]:items.map((_,n)=>n).filter(n=>category27(n)===rack)
+ if(rack===5)ids.splice(0,ids.length,...wearOrder41)
  if(ids.includes(selected))ids.unshift(...ids.splice(ids.indexOf(selected),1))
  catalog27={rack,selected,ids,query:'',offset:0}
  panel27()
 }
 function panel27(){
  let c=catalog27
- pop('<section class="catalog27"><h2>'+sections27[c.rack]+'一覧</h2>'+([6,7,2].includes(c.rack)?guide40():'')+([1,4].includes(c.rack)?btn('迷ったらナギに一本選んでもらう','askRack39('+(c.rack===4?1:0)+')','cta askLure39'):'')+(c.rack===5?'<p>ウェアと小物はゲームオリジナルの架空商品です。</p>':'')+'<div class="find27"><input type="search" id="search27" aria-label="商品名や特徴で検索" placeholder="商品名や特徴で検索" oninput="catalog27.query=this.value;rows27(0)"><button type="button" onclick="dialog.close()">棚を見る</button></div><div id="result27"></div></section>')
+ pop('<section class="catalog27"><h2>'+sections27[c.rack]+'一覧</h2>'+([6,7,2].includes(c.rack)?guide40():'')+([1,4].includes(c.rack)?btn('迷ったらナギに一本選んでもらう','askRack39('+(c.rack===4?1:0)+')','cta askLure39'):'')+(c.rack===5?browse41(c):'')+'<div class="find27"><input type="search" id="search27" aria-label="商品名や特徴で検索" placeholder="商品名や特徴で検索" oninput="catalog27.query=this.value;rows27(0)"><button type="button" onclick="dialog.close()">棚を見る</button></div><div id="result27"></div></section>')
  $('#search27').value=c.query
  rows27(c.offset)
 }
 function rows27(offset){
  const c=catalog27,normalize=v=>v.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,k=>String.fromCharCode(k.charCodeAt(0)+96)),words=normalize(c.query).trim().split(/\s+/)
- let ids=c.ids.filter(n=>{let key=normalize(items[n][0]+' '+items[n][1]+' '+simple25(n));return words.every(word=>key.includes(word))})
+ let ids=c.ids.filter(n=>{if(c.rack===5&&!fits41(n,c.choice41))return false;let key=normalize(items[n][0]+' '+items[n][1]+' '+simple25(n)+search41(n));return words.every(word=>key.includes(word))})
  let limit=12
  c.offset=offset
  const prev=offset?btn('前へ','rows27('+(offset-limit)+')'):''
@@ -586,7 +598,7 @@ function rows27(offset){
  let picked=c.selected===n
  let status=owns(n)?(worn(n)||[lure,rod,reel].includes(n)?'装備中':'所持済み'):money(price(n))
  let hint=n<100?models[n][1]+' g ・ '+simple25(n):simple25(n)
- return btn(pic(n,!picked&&!fiction34(n))+'<span class="copy27">'+(picked?'<span class="picked27">タップした商品</span>':'')+'<b>'+items[n][0]+'</b><span>'+hint+'</span><strong>'+status+'</strong></span><span aria-hidden="true">›</span>','item27('+n+')',picked?'entry27 chosen27':'entry27')
+ return btn(pic(n,!picked)+'<span class="copy27">'+(picked?'<span class="picked27">タップした商品</span>':'')+'<b>'+(n>=131?'<span class="new41">新作</span>':'')+items[n][0]+'</b><span>'+hint+'</span><strong>'+status+'</strong></span><span aria-hidden="true">›</span>','item27('+n+')',picked?'entry27 chosen27':'entry27')
  }).join('')
  $('#result27').innerHTML=pager+(cards||'<p>該当する商品がありません。検索欄を空にすると全商品に戻ります。</p>')+(ids.length>limit?pager:'')
  dialog.scrollTop=0
@@ -599,8 +611,8 @@ function item27(n){
 }
 function back27(){let y=catalog27.scroll;panel27();dialog.scrollTop=y||0}
 
-function show(n,fromList=false){let [name,c,u]=items[n],d=n<4?data[n]:n>=100&&n<104?data[n-96]:null
-pop((receipt39?.tip.n===n?btn('‹ ナギの提案に戻る','returnTip39()','back27'):'')+(fromList?btn('‹ '+sections27[catalog27.rack]+'一覧に戻る','back27()','back27'):'')+'<small style="color:#967043">'+(fiction34(n)?'ふるさと住民釣具店 オリジナル':[121,122,123,129,130].includes(n)?'SHIMANO':[124,128].includes(n)?'DAIWA':'MEGABASS')+'　/　'+c+'</small><h2>'+name+'</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+(fiction34(n)?graphic34(n):localPhoto(photos[u]))+'">'+pic(n)+'</a>'+offer(n)+(d?'<p><strong>'+(d[5]?'竿の長さ 約'+((parseInt(d[1])*12+parseInt(d[1].split('′')[1]))*.0254).toFixed(2)+' m　／　竿本体の重さ '+d[2]+'<br>投げやすいルアー '+rodSpec[n][2]+'〜'+rodSpec[n][3]+' g':'長さ '+d[1]+'　／　重さ '+d[2])+'</strong><br>'+d[4]+'</p>':'')+'<p>'+(n<100?'ゲームの釣り場　'+mode(+(n>=60))+'<br>':'')+(fiction34(n)?'<em>ゲーム内の架空商品です。イラストをタップすると拡大できます。</em></p>':'<em>商品写真。タップで拡大表示。</em></p><a target="_blank" rel="noopener" href="'+url(n)+'">写真の掲載元 ↗</a>'))}
+function show(n,fromList=false,stylist41=-1){let [name,c,u]=items[n],d=n<4?data[n]:n>=100&&n<104?data[n-96]:null
+pop((stylist41>=0?btn('‹ ユキの提案に戻る','talk38(5,'+stylist41+')','back27'):'')+(receipt39?.tip.n===n?btn('‹ ナギの提案に戻る','returnTip39()','back27'):'')+(fromList?btn('‹ '+sections27[catalog27.rack]+'一覧に戻る','back27()','back27'):'')+'<small style="color:#967043">'+(fiction34(n)?'ふるさと住民釣具店 オリジナル':[121,122,123,129,130].includes(n)?'SHIMANO':[124,128].includes(n)?'DAIWA':'MEGABASS')+'　/　'+c+'</small><h2>'+name+'</h2><a class=heroPhoto onclick="return zoomPhoto(this)" href="'+(fiction34(n)?graphic34(n):localPhoto(photos[u]))+'">'+pic(n)+'</a>'+offer(n)+(d?'<p><strong>'+(d[5]?'竿の長さ 約'+((parseInt(d[1])*12+parseInt(d[1].split('′')[1]))*.0254).toFixed(2)+' m　／　竿本体の重さ '+d[2]+'<br>投げやすいルアー '+rodSpec[n][2]+'〜'+rodSpec[n][3]+' g':'長さ '+d[1]+'　／　重さ '+d[2])+'</strong><br>'+d[4]+'</p>':'')+'<p>'+(n<100?'ゲームの釣り場　'+mode(+(n>=60))+'<br>':'')+(fiction34(n)?'<em>ゲーム内の架空商品です。イラストをタップすると拡大できます。</em></p>':'<em>商品写真。タップで拡大表示。</em></p><a target="_blank" rel="noopener" href="'+url(n)+'">写真の掲載元 ↗</a>'))}
 // length mm (soft plastics in inches), mass g, buoyancy, diving depth m or game fall speed m/s, retrieve
 const models=[
 [100,12,'F',.6,0],[124,22,'F',.2,0],[125,21,'F',.8,0],[155,39,'F',.2,0],[98,12,'F',.8,0],[156,39,'F',.8,0],[75,7,'F',1.8,2],[75,7,'F',2.4,2],[75,7,'F',3.2,2],[68,7,'S',.48,2],
@@ -616,26 +628,118 @@ const models=[
 const clothes=[
  [550,0,'雨の日の消耗を抑える'],[750,0,'気温12℃未満の冷えを防ぐ'],[260,0,'気温25℃以上の暑さを軽減'],[180,1,'晴天の日中に日差しを遮る'],
  [680,2,'ルアーの即時交換枠 ＋3'],[180,3,'ルアーの即時交換枠 ＋1'],[350,3,'ルアーの即時交換枠 ＋2']]
-const parts=['トップス','帽子','バッグ','ポーチ']
-let outfit=[null,null,null,null],shortcuts=[0,61],energy=100
+// Preserve original inventory and slot IDs. The game records a specific outfit with each catch.
+const line41=[["若狭レインパーカ", 0, 16, [6, 2, 0, 0], "雨と冷え", "雨を防ぎ、少し冷える日の体力も節約。寒い雨の日は、防寒パンツを合わせよう。"], ["越前フリース", 0, 12, [0, 8, 0, 0], "寒い朝晩", "12℃未満の冷えを抑える赤い上着。特に寒い日はニット帽と一緒に。"], ["水島サンフーディ", 0, 9, [0, 0, 5, 3], "暑さと日差し", "25℃以上の暑さと、晴れた昼の日差しを両方軽減。暑い日は短パンも合わせよう。"], ["若狭レインハット", 1, 5, [3, 0, 0, 2], "雨と日差し", "つばの広い帽子。雨の日はもちろん、晴れた昼にも体力を節約できます。"], ["越前ニットワッチ", 1, 5, [0, 4, 0, 0], "冷え対策", "耳まで覆う厚手のニット帽。雨用の上着を着たまま、寒さにも備えられます。"], ["水島メッシュキャップ", 1, 5, [0, 0, 1, 4], "日差しと暑さ", "晴れた昼の日差しを防ぎます。風を通す生地で、暑さによる消耗も少し抑えます。"], ["若狭レインパンツ", 4, 10, [4, 1, 0, 0], "雨と冷え", "雨と冷えを軽減する防水パンツ。上着をダウンにしたい雨の日にも便利です。"], ["越前キルトパンツ", 4, 11, [0, 6, 0, 0], "防寒", "中にわたを入れた暖かいパンツ。12℃を下回る日の冷えを抑えます。"], ["水島カーゴショーツ", 4, 6, [0, 0, 4, 0], "暑さ対策", "気温25℃以上のときに体力を節約する、ひざ丈の短パンです。"], ["若狭レインブーツ", 5, 8, [3, 1, 0, 0], "雨と冷え", "膝下まで覆う長靴。雨用の帽子と組み合わせると、雨による体力の消耗をすべて抑えられます。"], ["越前スノーブーツ", 5, 9, [0, 4, 0, 0], "冷え対策", "足首まで包む冬のブーツ。防寒パンツと合わせれば、冷えによる体力の消耗をすべて抑えられます。"], ["水島アクアシューズ", 5, 6, [0, 0, 3, 0], "暑さ対策", "水の抜けやすい軽い靴。気温25℃以上の日に暑さによる消耗を抑えます。"]]
+const parts=['トップス','帽子','バッグ','ポーチ','パンツ','靴']
+const looks41=[[131,134,137,140],[132,135,138,141],[133,136,139,142]]
+const setName41=['若狭の雨支度','越前の冬支度','水島の夏支度']
+const wearOrder41=[...looks41.flat(),108,109,110,111,112,113,114]
+const protection41={108:[6,0,0,0],109:[0,10,0,0],110:[0,0,9,0],111:[0,0,0,4]}
+const garments41=new Map(clothes.map((a,i)=>[i+108,a]))
+line41.forEach(([name,slot,base,p,desc],i)=>{
+ const id=131+i
+ items.push([name,parts[slot],'nagi-'+id])
+ garments41.set(id,[base*50,slot,desc])
+ protection41[id]=p
+})
+let newLooks41=true
+function slot41(n){return garments41.get(n)?.[1]}
+function storage41(n){return n>=112&&n<=114}
+function layer41(n,a=outfit){const next=a.slice();next[slot41(n)]=n;return next}
+function protectionText41(n){return ['雨','冷え','暑さ','日差し'].map((s,i)=>protection41[n][i]?s+' −'+protection41[n][i]:'').filter(Boolean).join('　')}
+function remaining41(id,cost,a){
+ for(const n of a)cost-=protection41[n]?.[id-108]||0
+ return Math.max(0,cost)
+}
+function loss41(weather,a){return weather.reduce((total,[id,,cost])=>total+remaining41(id,cost,a),2)}
+function change41(n,f=siteFor(pond),b=pond){
+ if(f.live&&f.air==null&&!f.failed)return '気象情報を取得中。体力への効果は「詳しい性能」で確認できます。'
+ const weather=exposure(f,b),was=loss41(weather,outfit),next=loss41(weather,layer41(n))
+ return '一投の消費体力　'+was+' → '+next+(was>next?'（'+(was-next)+'節約）':was<next?'（'+(next-was)+'増加）':'（変化なし）')
+}
+function bestOwned41(f,b){
+ const w=exposure(f,b),slots=[0,1,4,5]
+ let best=outfit.slice(),loss=loss41(w,best),changes=0
+ const sets=slots.map(k=>[outfit[k],...wearOrder41.filter(n=>slot41(n)===k&&owns(n)&&!worn(n))])
+ function pick(i,a,count){
+  if(loss===2&&count>=changes)return
+  if(i===slots.length){
+   const score=loss41(w,a)
+   if(score<loss||score===loss&&count<changes){best=a.slice();loss=score;changes=count}
+   return
+  }
+  const slot=slots[i]
+  for(const n of sets[i]){a[slot]=n;pick(i+1,a,count+Number(n!==outfit[slot]))}
+ }
+ pick(0,outfit.slice(),0)
+ return {best,loss,changes}
+}
+function applyOwned41(){
+ if(phase!=='idle')return
+ const f=siteFor(pond),choice=bestOwned41(f,pond)
+ if(choice.changes){outfit=choice.best;storeGame();kitRefresh()}
+ talk38(5,0)
+}
+function wardrobeAdvice41(f,item,ask){
+ const pending=f.live&&f.air==null&&!f.failed
+ if(pending){
+  requestWeather(f,pond)
+  return ['気温を確認中だよ。今の場所で着る服を一緒に選ぼう。','<span data-pending41></span>'+ask('天気を再確認',0)]
+ }
+ const w=exposure(f,pond),now=loss41(w,outfit),{best,loss,changes}=bestOwned41(f,pond)
+ let speech=siteName(f,pond)+'は'+skyOf(f,pond)+'、'+temps(f,pond).air+'℃'+(f.failed?'（推定）':'')+'。今の服だと一投で体力を'+now+'使うよ。',extra=''
+ const need=w.filter(x=>remaining41(x[0],x[2],outfit)>0).map(x=>x[1])
+ if(!need.length)return [speech+(w.some(x=>x[2])?'今の服で天候の対策はばっちり！':'今日は好きな服で大丈夫！')+' 買い足さなくていいよ。',ask('新作の組み合わせを見る',1)]
+ if(changes){
+  const swap=best.filter((n,i)=>n!==outfit[i])
+  speech+='手持ちの'+swap.map(n=>'「'+items[n][0]+'」').join('と')+'に替えると、一投の消費が'+loss+'になるよ。'
+  extra=btn('手持ちで着替える（無料）','applyOwned41()','cta')+swap.map(item).join('')
+ }else{
+  const choices=wearOrder41.filter(n=>!storage41(n)&&!owns(n)).map(n=>[n,now-loss41(w,layer41(n))]).filter(([,saved])=>saved>0).sort((a,b)=>b[1]-a[1]||price(a[0])-price(b[0]))
+  const [n,saving]=choices[0]||[]
+  if(n!==undefined){
+   speech+='まずは'+need.join('と')+'の対策だね。「'+items[n][0]+'」にすると、一投で体力を'+saving+'節約できるよ。'
+   const less=choices.filter(([m])=>price(m)<price(n)).sort((a,b)=>price(a[0])-price(b[0])||b[1]-a[1])[0]
+   extra=item(n)+(less?'<small>安く試すならこちら。一投で'+less[1]+'節約</small>'+item(less[0]):'')
+  }else speech+='手持ちの中では、今の組み合わせがぴったりだよ。'
+ }
+ return [speech,extra]
+}
+function combo41(look,item){
+ const advice=['冷たい雨なら、上着を雨用にして、パンツを冬用に替えるのもおすすめだよ。','気温が12℃より低い日の組み合わせ。暖かい上着を持っていれば、まずはそれだけ試してね。','気温が25℃以上の暑い日向き。晴れた昼は帽子で日差しも防ごう。']
+ return '<div class="modes41">'+['雨の日','冬の寒さ','夏の暑さ'].map((t,i)=>btn(t,'talk38(5,'+(i+1)+')',i===look?'on41':'')).join('')+'</div><p><b>'+setName41[look]+'</b><br>'+advice[look]+'</p>'+looks41[look].map(item).join('')
+}
+function browse41(c){
+ return '<p class="intro41">新作12点。上着・帽子・パンツ・靴を自由に組み合わせよう。すべてゲーム内の架空商品です。</p><div class="modes41">'+['すべて','雨の日','防寒','夏向き','帽子','パンツ','靴','収納'].map((label,i)=>btn(label,'filter41('+i+')',i===(c.choice41||0)?'on41':'')).join('')+'</div>'
+}
+function filter41(i){const c=catalog27;c.choice41=i;c.selected=-1;c.query='';c.offset=0;c.ids=wearOrder41.slice();panel27()}
+function fits41(n,i){return !i||i<4&&[...looks41[i-1],107+i,...(i===3?[111]:[])].includes(n)||i>=4&&(i===7?storage41(n):slot41(n)===[1,4,5][i-4])}
+function search41(n){return fiction34(n)?' '+parts[slot41(n)]+' '+(storage41(n)?'収納':protectionText41(n))+(n>=131?' 新作 '+setName41[(n-131)%3]:''):''}
+function swapLooks41(){
+ if(page!==0||!shopReady||dialog.open)return
+ newLooks41=!newLooks41
+ clearRoom29();viewShop(5)
+}
+
+let outfit=parts.map(()=>null),shortcuts=[0,61],energy=100
 const worn=n=>outfit.includes(n),capacity=()=>2+(worn(112)?3:0)+(worn(113)?1:worn(114)?2:0)
 function keep(n){shortcuts=[n,...shortcuts.filter(x=>x!==n)].slice(0,capacity())}
 function exposure(f,b){
  let t=temps(f,b).air
- return [[108,'雨',f.w===2?6:0],[109,'冷え',t<12?Math.min(10,Math.ceil((12-t)*.8)):0],[110,'暑さ',t>=25?Math.min(9,t-22):0],[111,'日差し',f.w===0&&f.h===1?4:0]]
+ return [[108,'雨',f.w===2?6:0],[109,'冷え',t<12?Math.min(10,Math.ceil((12-t)*.8)):0],[110,'暑さ',t>=25?Math.min(9,Math.round(t-22)):0],[111,'日差し',f.w===0&&f.h===1?4:0]]
 }
-function drain(f,b){return exposure(f,b).reduce((s,[n,,v])=>s+(worn(n)?0:v),2)}
+function drain(f,b){return loss41(exposure(f,b),outfit)}
 function rest(){if(phase!=='idle')return;energy=100;streak=0;storeGame();enter(2);ready('休憩完了　体力が回復しました')}
 function wardrobe(){
- return '<h3>ウェア・収納　／　即時交換 '+capacity()+' 枠</h3><p>一投で体力 −'+drain(field,pond)+'。体力が減ると飛距離が最大15%短くなります。休憩は無料で連続記録がリセットされます。</p>'+parts.map((p,k)=>'<h4>'+p+'</h4>'+clothes.map(([cost,slot,desc],i)=>{
- let n=i+108;if(slot!==k)return ''
+ return '<h3>ウェア・収納　／　即時交換 '+capacity()+' 枠</h3><p>一投で体力 −'+drain(field,pond)+'。体力が減ると飛距離が最大15%短くなります。休憩は無料で連続記録がリセットされます。</p>'+btn('新作と定番を一覧で見る','list27(5)')+[0,1,4,5,2,3].map(k=>'<h4>'+parts[k]+'</h4>'+wearOrder41.filter(n=>slot41(n)===k).map(n=>{
+ const cost=price(n),desc=garments41.get(n)[2]
  return btn(pic(n,true)+items[n][0]+'<br>'+desc+'　'+(worn(n)?'✓ 装備中':owns(n)?'装備する':money(cost)),owns(n)?'equip('+n+')':'show('+n+')','row')+(worn(n)?btn('外す','removeWear('+k+')'):'')
  }).join('')).join('')
 }
 function removeWear(k){outfit[k]=null;shortcuts=shortcuts.slice(0,capacity());storeGame();enter(2);bag()}
 function quick(n){if(phase==='idle'&&shortcuts.includes(n)&&owns(n))equip(n)}
 function kit(){
- let weather=exposure(field,pond).filter(x=>x[2]).map(([n,t,v])=>t+(worn(n)?'対策済み':' −'+v)).join('　')
+ let weather=exposure(field,pond).filter(x=>x[2]).map(([n,t,v])=>{const left=remaining41(n,v,outfit);return t+(left?' −'+left:'対策済み')}).join('　')
  return '<div class=kit>'+btn('今のルアーの使い方','show(lure)')+btn('竿の選び方','show(rod)')+btn('リールの使い方','show(reel)')+'<div><b>体力 '+energy+' / 100</b>　次の一投 −'+drain(field,pond)+'　'+weather+'</div><progress max=100 value='+energy+'></progress>'+btn('休憩・連続記録リセット','rest()')+'<p>'+outfit.filter(Number.isInteger).map(n=>items[n][0]).join(' ／ ')+(!outfit.some(Number.isInteger)?'ウェア未装備':'')+'</p><strong>最近のルアー　'+shortcuts.length+' / '+capacity()+'</strong>　待機中に交換<br>'+shortcuts.map(n=>btn(items[n][0],'quick('+n+')',n===lure?'cta':'')).join('')+'</div>'
 }
 function kitRefresh(){let el=$('#equipment');if(el)el.innerHTML=kit()}
@@ -657,7 +761,7 @@ function compare(n,b,f){
  return '<div class=spec><b>'+modelLabel(n)+'</b><br>予想飛距離 '+reach(n,f,b)+' m　'+(models[n][1]>rodSpec[rod][3]?'重量上限超過・ゲーム用貸出竿で距離短縮':'ロッド上限 '+rodSpec[rod][3]+' g')+(m===n?'<p>現在の装備</p>':'<p>比較　'+items[m][0]+' ／ '+reach(m,f,b)+' m<br>'+modelLabel(m)+'</p>狙える魚の違い　'+(add.map(id=>fishes[id][0]).join('・')||'追加なし')+'<br>現地で比率が上がる魚　'+(gains.map(([id,v])=>fishes[id][0]+' +'+v+'pt').join(' ／ ')||'なし'))+'<p>メーカー仕様から代表サイズを採用。仕掛け重量・沈下速度・飛距離・誘い方・魚種比率はゲーム設定。比率は誘い方や泳層を加味する前の目安です。</p></div>'
 }
 
-const slots='nagi-fishing-gear.harbor.v1',initial=[0,61,100,104],stock=new Set(initial)
+const previous41='nagi-fishing-gear.harbor.v1',slots=previous41+'.wear41',initial=[0,61,100,104],stock=new Set(initial)
 let coins=100,casts=0,cache=[0,61],target=0,lengthCM=0,stats,miss=0,step=0,when=0,base=0,needle=0,streak=0,onlyMine=false
 const rods=[[2,4,'軽さと感度を優先。小魚向き'],[4,4,'遠投と感度のバランス型'],[5,3,'ベイト専用。巻き取りが速い'],[7,1,'強い引きに耐える大物専用']],reels=[[0,0,'標準ドラグ'],[1,1,'糸の張りの変化が緩やかになる'],[2,2,'テンションが安定する'],[1,2,'ベイト専用。巻き取り速度アップ']]
 const money=n=>n.toLocaleString('ja-JP')+' C'
@@ -766,6 +870,7 @@ function retryWeather(){
 }
 function refreshTime(){
  if(dialog.open){
+ if(info.querySelector('[data-pending41]')?.hasAttribute?.('data-pending41')){const f=siteFor(pond);if(f.air!=null||f.failed)talk38(5,0);return}
  if(help39?.waiting&&info.querySelector('.advice39')){
   const {f,tab,id,sp,view}=help39
   const now=liveAt(f,f.b)
@@ -937,7 +1042,7 @@ function clean(f){
  let out={...fieldDefault};if(Number.isInteger(f?.sp)&&spots[f.sp])out.sp=f.sp
  for(let [k,min,max] of [['p',1,47],['m',1,12],['z',0,3],['h',0,3],['w',0,2],['air',-15,42],['wt',0,35]])if(Number.isInteger(f?.[k])&&f[k]>=min&&f[k]<=max)out[k]=f[k]
  if(Array.isArray(f?.trip)&&f.trip.length===5&&f.trip.every(v=>Number.isInteger(v)&&v>=0&&v<10000)&&f.trip[2]<3)out.trip=f.trip
- if(Array.isArray(f?.wear))out.wear=f.wear.filter(n=>Number.isInteger(n)&&n>=108&&n<115).slice(0,4)
+ if(Array.isArray(f?.wear))out.wear=f.wear.filter(n=>Number.isInteger(n)&&fiction34(n)).slice(0,parts.length)
  if(f?.live===true){
  out.live=true
  if(typeof f.stamp==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(f.stamp))out.stamp=f.stamp
@@ -1355,7 +1460,7 @@ function switchPond(i){
 }
 
 function guideHere(id){if(!validSpot(draft,draft.b))return plan();field=clean(draft);pond=draft.b;lure=cache[pond];storeGame();enter(2);hunt(id)}
-function price(n){if(isRod(n))return rodSpec[n][5];if(isReel(n))return reelSpec[n][3];if(n>=108)return clothes[n-108][0];return initial.includes(n)?0:n<100?100+50*((n*7)%5)+(targets(n).some(i=>i===7||i===15)?150:0):[0,500,1200,1450,0,400,900,1200][n-100]}
+function price(n){if(isRod(n))return rodSpec[n][5];if(isReel(n))return reelSpec[n][3];if(fiction34(n))return garments41.get(n)[0];return initial.includes(n)?0:n<100?100+50*((n*7)%5)+(targets(n).some(i=>i===7||i===15)?150:0):[0,500,1200,1450,0,400,900,1200][n-100]}
 function pair(n){return n===102?[102,107]:n===107?[107,102]:[n]}
 function owns(n){return stock.has(n)}
 function payout(id,cm,first,record,combo){
@@ -1370,7 +1475,7 @@ function loadGame(s){
  if(!s||s.v!==1||!Array.isArray(s.log)||!s.log.every(valid)||!Number.isSafeInteger(s.coins)||s.coins<0||!Array.isArray(s.stock)||!s.stock.every(n=>Number.isInteger(n)&&n>=0&&n<items.length)||!initial.every(n=>s.stock.includes(n))||s.stock.includes(102)!==s.stock.includes(107)||!Array.isArray(s.gear)||s.gear.length!==3||!s.gear.every((n,i)=>s.stock.includes(n)&&gearValid(n,i))||bait(s.gear[1])!==bait(s.gear[2]))throw Error()
  stock.clear();s.stock.forEach(n=>stock.add(n));log=s.log;coins=s.coins;[lure,rod,reel]=s.gear;pond=+(lure>=60);casts=Number.isSafeInteger(s.casts)?s.casts:0
  cache=[0,61].map((n,j)=>{let x=s.cache?.[j];return owns(x)&&x<100&&+(x>=60)===j?x:n});cache[pond]=lure;streak=0
- outfit=parts.map((_,k)=>{let n=s.outfit?.[k];return Number.isInteger(n)&&owns(n)&&clothes[n-108]?.[1]===k?n:null})
+ outfit=parts.map((_,k)=>{let n=s.outfit?.[k];return Number.isInteger(n)&&owns(n)&&slot41(n)===k?n:null})
  energy=Number.isInteger(s.energy)&&s.energy>=0&&s.energy<=100?s.energy:100
  shortcuts=[...new Set([lure,...(Array.isArray(s.shortcuts)?s.shortcuts:cache)])].filter(n=>owns(n)&&n<100).slice(0,capacity())
  field=safeSpot(clean(s.field),pond);field=liveAt(field,pond)
@@ -1381,8 +1486,8 @@ function legacy(rows){
  for(let r of rows)if(!known.has(r.join())){known.add(r.join());log.push(r);r.slice(3).forEach(n=>pair(n).forEach(x=>stock.add(x)))}
  log.sort((a,b)=>b[2]-a[2])
 }
-try{let raw=localStorage.getItem(slots);if(raw)loadGame(JSON.parse(raw));else{let previous=log;log=[];legacy(previous)}storeGame()}catch{saved=false}
-function wallet(){return '<div class=wallet><button onclick="go22()">福井共通版へ</button> <b>旧版 ◈ '+money(coins)+'</b>　'+stock.size+' / 131 装備　 ·　'+new Set(log.map(r=>r[0])).size+' / '+fishes.length+' 種'+(saved?'':'　自動保存不可。終了前に書き出してください')+'</div>'}
+try{let raw=localStorage.getItem(slots)??localStorage.getItem(previous41);if(raw)loadGame(JSON.parse(raw));else{let previous=log;log=[];legacy(previous)}storeGame()}catch{saved=false}
+function wallet(){return '<div class=wallet><button onclick="go22()">福井共通版へ</button> <b>旧版 ◈ '+money(coins)+'</b>　'+stock.size+' / '+items.length+' 装備　 ·　'+new Set(log.map(r=>r[0])).size+' / '+fishes.length+' 種'+(saved?'':'　自動保存不可。終了前に書き出してください')+'</div>'}
 const rodTips25={
 100:'港で近くを探るならこの竿。最初から持っているので、まずは買い足さずに投げてみましょう。',
 101:'河口の向こう側に波紋が見えたら。少し重めのルアーを遠くまで投げやすい竿です。',
@@ -1416,7 +1521,7 @@ function simple25(n){
  }
  if(isRod(n)){let [p,s,l,h]=rodSpec[n];return type40(n)+'（'+position40(n)+'）・ ルアー '+l+'〜'+h+' g ・ '+(s>=5?'小さな反応に強い':p>=6?'大物向き':n===100?'最初の一本':rodSpec[n][4]>1?'遠投向き':'魚を寄せやすい')}
  if(isReel(n)){let [d,b,v]=reelSpec[n];return type40(n)+'（'+position40(n)+'）・ '+(v>1.12?'速く巻ける':v<1?'ゆっくり巻ける':'標準の巻き速さ')+(b>=2?' ・ 糸が安定':'')}
- return ['雨の日用','寒い日用','暑い日用','晴れた日用','交換枠を3つ追加','交換枠を1つ追加','交換枠を2つ追加'][n-108]
+ return parts[slot41(n)]+' ・ '+garments41.get(n)[2]
 }
 function match25(w,r){
  let [,,lo,hi]=rodSpec[r]
@@ -1479,10 +1584,11 @@ function advice25(n){
   how=isRod(n)?'今のルアーは'+w+' g。'+match25(w,r):'魚が強く引いたら指を離し、落ち着いたら「巻く」を長押しします。'
   check=pairNote40(n,other)
  }else{
-  heading=parts[clothes[n-108][1]]+'の使い方'
-  why=['雨の日に投げるたびに減る体力を節約します。','気温が12℃を下回る日、寒さで体力を失うのを防ぎます。','気温が25℃以上の日に、暑さによる体力の消耗を抑えます。','晴れた日の昼間に日差しで体力が減るのを抑えます。','ルアーをすぐに交換できる枠が3つ増えます。','ルアーをすぐに交換できる枠が1つ増えます。','ルアーをすぐに交換できる枠が2つ増えます。'][n-108]
-  how=n<112?'釣り場の天気と気温を見て、投げる前に装備しましょう。':'投げる前に「最近のルアー」から使いたいものを選べます。'
-  check='同じ部位に着けているものとは入れ替わります。'
+  const slot=slot41(n),old=outfit[slot]
+  heading=(n>=131?setName41[(n-131)%3]+'　／　':'')+parts[slot]
+  why=n>=131?line41[n-131][5]:['雨の日に投げるたびに減る体力を節約します。','気温が12℃を下回る日の冷えを防ぎます。','気温が25℃以上の日の暑さによる消耗を抑えます。','晴れた昼の日差しによる消耗を防ぎます。','ルアーをすぐに交換できる枠が3つ増えます。','ルアーをすぐに交換できる枠が1つ増えます。','ルアーをすぐに交換できる枠が2つ増えます。'][n-108]
+  how=storage41(n)?'投げる前に「最近のルアー」から使いたいものを選べます。':change41(n)
+  check=worn(n)?'今、装備しています。':old!=null?'今の「'+items[old][0]+'」と入れ替わります。':'ほかの部位の装備と一緒に使えます。'
  }
  return '<section class="advice25"><strong>'+heading+'</strong><p>'+why+'</p><p>'+how+'</p><div>'+check+'</div></section>'
 }
@@ -1497,13 +1603,13 @@ function explain25(n){
 function perf(n){
  if(n<100){let b=+(n>=60),f=siteFor(b);return compare(n,b,f)+'ゲーム内の動き　'+swimType(n)[0]+'<br>対応魚　'+targets(n).map(i=>fishes[i][0]).join('・')+'<br>'+report(f,b)+'<br>'+odds(n,f)}
  if(isRod(n)||isReel(n))return tacklePanel(n)
- if(n>=108){
- let [,slot,desc]=clothes[n-108],old=outfit[slot],saving=exposure(field,pond).find(x=>x[0]===n)?.[2]||0
- return '<b>'+parts[slot]+'　／　'+desc+'</b><br>現在　'+(old===null?'未装備':items[old][0])+'<br>'+(slot<2?'現在地で一投あたり '+saving+' の消耗を防止':'装備後の即時交換枠　'+(capacity()+([3,1,2][n-112])-([3,1,2][old-112]||0)))+'<br>同じ部位は入れ替え。効果はゲーム内設定です。'
+ if(fiction34(n)){
+ const [,slot,desc]=garments41.get(n),old=outfit[slot]
+ return '<b>'+parts[slot]+'　／　'+desc+'</b><br>現在　'+(old===null?'未装備':items[old][0])+'<br>'+(storage41(n)?'装備後の即時交換枠　'+(capacity()+([3,1,2][n-112])-([3,1,2][old-112]||0)):'一投ごとに軽減できる体力の消耗（最大）<br>'+protectionText41(n)+'<br>ほかの服と効果を足せます。天候による消耗がなくなっても、投げるたびに体力を2使います。')+'<br>効果はゲーム内設定です。'
  }
 }
 function offer(n){
- if(worn(n))return explain25(n)+btn('装備を外す','removeWear('+clothes[n-108][1]+')')
+ if(worn(n))return explain25(n)+btn('装備を外す','removeWear('+slot41(n)+')')
  if(n>=115&&bait(n)&&!owns(102))return explain25(n)+btn('先にベイト入門セットを見る','show(102)','cta')
  let cost=price(n),say=owns(n)?btn('装備して釣る','equip('+n+')','cta'):coins>=cost?btn(money(cost)+' で購入して装備','purchase('+n+')','cta'):btn('あと '+money(cost-coins)+'　釣りに行く','enter(2)','cta')
  return '<div class=deal>'+(luxury(n)?'<strong style="color:#915819">◆　店長おすすめ　◆</strong>':'')+wallet()+explain25(n)+(pair(n).length===2?'<p>ベイト入門セット　竿（CK-810MC）とリール（MONOBLOCK SPECIALE）の2点です。</p>':'')+'<small>ゲーム内設定　／　'+(owns(n)?'所有済み':money(cost))+'</small><br>'+say+'</div>'
@@ -1515,7 +1621,7 @@ function equip(n){if(!owns(n))return
  }
  route39=null
 
- if(n>=108&&n<115){outfit[clothes[n-108][1]]=n;shortcuts=shortcuts.slice(0,capacity())}
+ if(fiction34(n)){outfit[slot41(n)]=n;shortcuts=shortcuts.slice(0,capacity())}
  else if(n<100){keep(n);field=siteFor(+(n>=60));lure=n;pond=+(n>=60);cache[pond]=n}
  else [rod,reel]=setupFor(n)
  storeGame();enter(2)
@@ -2100,7 +2206,7 @@ function challenge(){
  return '<div class=quest>'+btn('魚図鑑・攻略','book()')+btn('新着50種','book(true)')+'<div><b>'+(next?'図鑑 '+next+' 種で +'+money(next*40):'全'+fishes.length+'種コンプリート！')+'</b><progress max='+fishes.length+' value='+unique.size+'></progress></div></div>'
 }
 
-function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+btn('初めての道具選び　／　手持ちで一匹釣る','first25()','help25')+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド（釣り竿）12本・リール（糸を巻く道具）12台。迷ったら最初のセットで始めよう。購入した道具で初めて釣ると各 +80 C。','気温と天気で着替えよう。バッグとポーチで即時交換枠を最大7枠に拡張。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===1?guide40():'')+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div id=pager26 style="text-align:center;padding:10px"></div><div class=note>'+(floor===2?'ウェアと小物はすべてゲームオリジナルの架空商品です。':'商品画像はタップで拡大できます。掲載元を開くには通信が必要です。')+'</div></div>';shelves('');app.scrollTop=0}
+function storefront(){app.innerHTML='<div class=wrap>'+head('TACKLE HOUSE','店内売り場',btn(shopFailed18?'釣り場へ':'3D店内へ',shopFailed18?'enter(2)':'enter(0)'))+wallet()+btn('初めての道具選び　／　手持ちで一匹釣る','first25()','help25')+'<div class=tabs>'+btn('所持品','bag()')+title.map((t,i)=>btn(t,'floor='+i+';storefront()',i===floor?'sel':'')).join('')+'</div><p class=note>'+['全100種　海用60種 ／ 淡水用40種','ロッド（釣り竿）12本・リール（糸を巻く道具）12台。迷ったら最初のセットで始めよう。購入した道具で初めて釣ると各 +80 C。','雨・冬・夏の新作12点。帽子から靴まで自由に組み合わせよう。','メーカーのデザイン年表から選んだ5点。年は年表の掲載年です。'][floor]+'</p>'+(floor===1?guide40():floor===2?btn('天気や種類でウェアを絞り込む','list27(5)','help25'):'')+(floor===3?'<a style="display:inline-block" target="_blank" rel="noopener" href="https://www.megabass.co.jp/site/ito-design-history/">公式年表 ↗</a>':'')+(floor===0?'<div class=tabs>'+['すべて','海用','淡水用','ワーム'].map((t,i)=>btn(t,'filter='+(i-1)+';storefront()',filter===i-1?'sel':'')).join('')+'</div><input id=query type=search placeholder="商品名・タイプで検索" oninput="shelves(this.value)">':'')+'<div class=grid id=cards></div><div id=pager26 style="text-align:center;padding:10px"></div><div class=note>'+(floor===2?'ウェアと小物はすべてゲームオリジナルの架空商品です。':'商品画像はタップで拡大できます。掲載元を開くには通信が必要です。')+'</div></div>';shelves('');app.scrollTop=0}
 function luxury(n){return price(n)>=(n<100?350:900)}
 const bounds35=[[700,467,122,170,648,300],[700,467,76,175,626,322],[700,467,81,169,661,326],[700,467,39,168,671,332],[700,467,108,160,657,313],[700,467,23,162,679,333],[700,467,66,110,652,364],[700,467,71,127,660,356],[700,467,48,110,658,353],[700,467,30,134,657,370],[700,467,18,166,672,445],[700,467,18,137,636,445],[700,467,18,131,664,445],[700,467,17,124,688,445],[700,467,54,149,620,305],[700,467,11,198,677,316],[700,467,107,166,635,310],[700,467,116,149,634,311],[700,467,49,159,649,309],[700,467,98,104,588,374],[700,467,155,149,595,365],[700,467,93,112,645,362],[700,467,115,144,595,327],[700,467,33,99,687,326],[700,467,76,165,608,306],[700,467,36,101,675,356],[700,467,76,177,660,300],[700,467,21,159,680,329],[700,467,51,136,665,387],[700,467,108,179,608,296],[700,467,17,119,626,446],[700,467,17,145,629,446],[700,467,18,156,672,446],[700,467,44,146,670,321],[700,467,18,119,686,446],[700,467,50,167,651,375],[700,467,39,125,673,389],[700,467,32,150,684,348],[700,467,29,151,683,352],[700,467,31,146,676,353],[700,467,38,98,679,412],[700,467,100,107,595,348],[700,467,73,26,623,444],[700,467,94,132,614,380],[700,467,90,74,611,386],[700,467,90,124,625,380],[700,467,36,129,666,332],[700,467,18,138,684,367],[700,467,33,130,672,366],[700,467,104,169,599,326],[700,467,73,171,620,308],[700,467,11,184,696,355],[700,467,56,115,650,391],[700,467,39,101,671,367],[700,467,56,108,638,365],[700,467,39,49,680,404],[700,467,19,148,650,321],[700,467,66,96,642,377],[700,467,73,72,631,396],[700,467,68,31,610,439],[700,467,14,164,672,332],[700,467,39,25,691,363],[700,467,16,127,677,445],[700,467,92,151,642,328],[700,467,80,155,630,336],[700,467,68,160,665,345],[700,467,46,174,668,368],[700,467,84,160,644,352],[700,467,59,150,676,340],[700,467,28,143,687,366],[700,467,55,136,643,308],[700,467,46,175,666,324],[700,467,46,125,659,352],[700,467,49,130,655,353],[700,467,50,122,671,372],[700,467,18,139,677,445],[700,467,17,165,683,445],[700,467,18,142,634,445],[700,467,17,133,651,445],[700,467,18,175,683,445],[700,467,132,75,622,368],[700,467,50,120,655,343],[700,467,88,120,629,348],[700,467,128,124,600,348],[700,467,93,127,611,370],[700,467,25,148,684,351],[700,467,19,161,682,362],[700,467,45,150,648,367],[700,467,22,152,683,393],[700,467,13,161,692,397],[700,467,63,80,599,412],[700,467,114,65,583,412],[700,467,110,164,647,300],[700,467,104,144,625,309],[700,467,75,67,624,338],[700,467,31,36,664,428],[700,467,16,166,697,445],[700,467,36,72,658,404],[700,467,24,129,676,353],[700,467,105,26,617,431]]
 function showcase32(n,featured,lite=false){
@@ -2127,7 +2233,7 @@ function retail(n,year){
 let [name,c]=items[n],pole=n>=100&&n<104
 return btn((n<100?'<div class=unit>'+packet(n,true)+'</div>':pole?pic(n,true):'<div class=plain>'+pic(n,true)+'</div>')+'<span class=tagline>'+(n>=115?'<b style="color:#ab311c">NEW　</b>':'')+(year?year+'　':n<100?(n<60?'海用　':'淡水用　'):'')+name+'<br><span class=tag25>'+simple25(n)+'</span>'+'<strong>'+(owns(n)?(worn(n)||[lure,rod,reel].includes(n)?'装備中':'所持済み'):money(price(n)))+'</strong></span>','show('+n+')',(pole?'peg rod':'peg')+(luxury(n)?' high':''))
 }
-function shelves(q,start=0){let history={61:1997,66:1999,82:1999,79:2001,62:2003};let cards=items.map((_,i)=>i).sort((a,b)=>floor===1?Number(isRod(b))-Number(isRod(a)):0).map(i=>{let [n,c]=items[i];if(!(floor===0?i<100&&(filter<0||(filter===2?c==='SOFT BAIT':+(i>=60)===filter))&&(n+' '+c).toLowerCase().includes(q.toLowerCase()):floor===1?isRod(i)||isReel(i):floor===2?i>=108&&i<115:history[i]))return '';return i}).filter(i=>i!=='')
+function shelves(q,start=0){let history={61:1997,66:1999,82:1999,79:2001,62:2003};let cards=items.map((_,i)=>i).sort((a,b)=>floor===1?Number(isRod(b))-Number(isRod(a)):floor===2?wearOrder41.indexOf(a)-wearOrder41.indexOf(b):0).map(i=>{let [n,c]=items[i];if(!(floor===0?i<100&&(filter<0||(filter===2?c==='SOFT BAIT':+(i>=60)===filter))&&(n+' '+c).toLowerCase().includes(q.toLowerCase()):floor===1?isRod(i)||isReel(i):floor===2?fiction34(i):history[i]))return '';return i}).filter(i=>i!=='')
  let count=compact?12:items.length,host=$('#cards')
  host.innerHTML=cards.slice(start,start+count).map(i=>retail(i,floor===3?history[i]:0)).join('')||'該当する商品がありません'
  $('#pager26').innerHTML=cards.length<=count?'':(start?btn('前へ','page26('+(start-count)+')'):'')+'　'+(start+1)+'〜'+Math.min(start+count,cards.length)+' / '+cards.length+'　'+(start+count<cards.length?btn('次へ','page26('+(start+count)+')'):'')
@@ -2247,7 +2353,7 @@ function moveBay(i,wide=false){
  enter(3)
 }
 function roomGear(){
- const groups=[['ロッド',isRod,1],['リール',isReel,1],['ルアー',n=>n<100,0],['ウェア・収納',n=>n>=108&&n<115,2]]
+ const groups=[['ロッド',isRod,1],['リール',isReel,1],['ルアー',n=>n<100,0],['ウェア・収納',fiction34,2]]
  return groups.map(([title,test,department],k)=>{
  let owned=[...stock].filter(test).sort((a,b)=>a-b)
  return '<section class="wall wall'+k+'"><div class="rail"><b>'+title+'　'+owned.length+'</b>'+btn('売り場へ ↗','floor='+department+';filter=-1;enter(1)')+'</div><div class=inventory>'+owned.map(n=>{
@@ -3475,8 +3581,133 @@ function cap33(p,x,y,z){
  form(h,0x182f35,[[0,.112,.125],[.04,.113,.132],[.088,.087,.101],[.107,.046,.051],[.11,.01,.012]])
  oval(h,0,.001,.128,.108,.012,.088,0x203939).rotation.x=.11
 }
+function mannequinHead41(head){
+ form(head,pearl,[[0,.035,.042,.054],[.021,.062,.074,.035],[.083,.092,.101,.014],[.142,.102,.116],[.198,.096,.11,-.004],[.236,.064,.078,-.007],[.249,.024,.032,-.01],[.25,.004,.01,-.01]])
+}
+
+// One baked, ray-selectable mesh per garment. Badges share the room's thread texture.
+function season41(body,j,n){
+ const rain=j===0,winter=j===1,sun=j===2
+ const fabric=[0x08727b,0xc52f4b,0xd9f5ff][j],panel=[0x15272f,0x6e1832,0x175ab7][j]
+ const trim=[0xffdf35,0xffba49,0x2463b9][j],pants=[0x263d46,0x22334c,0xc9ac77][j]
+ const hat=[0x097780,0xe4a330,0xfff9ed][j],shoe=[0x07484e,0xb16a36,0xfffefa][j]
+ const hatId=n+3,bottomId=n+6,bootId=n+9
+ const top=add(body,new T.Group(),0,0,0),leg=add(body,new T.Group(),0,0,0),foot=add(body,new T.Group(),0,0,0)
+ const head=add(body,new T.Group(),0,1.56,.008);head.rotation.y=(j-1)*.3
+ mannequinHead41(head)
+ if(rain){
+  form(head,0x104048,[[.125,.173,.188],[.133,.177,.19],[.161,.123,.139]])
+  form(head,hat,[[.133,.177,.19],[.164,.124,.14],[.182,.121,.137],[.255,.112,.119],[.264,.102,.112],[.268,.025,.028]])
+  form(head,panel,[[.162,.125,.142],[.184,.123,.139]])
+  form(head,trim,[[.162,.126,.143],[.166,.126,.143]])
+ }else if(winter){
+  const knit=form(head,hat,[[.122,.106,.123],[.128,.12,.138],[.186,.122,.139],[.194,.114,.131],[.227,.112,.122],[.275,.094,.106,-.012],[.308,.055,.07,-.024],[.32,.012,.019,-.031]])
+  const points=knit.geometry.attributes.position
+  for(let i=0;i<points.count;i+=2)points.setXYZ(i,points.getX(i)*.965,points.getY(i),points.getZ(i)*.965)
+  points.needsUpdate=true;knit.geometry.computeVertexNormals()
+ }else{
+  form(head,hat,[[.151,.112,.125],[.19,.113,.132],[.232,.098,.114],[.26,.069,.084],[.277,.027,.03],[.28,.006,.01]])
+  form(head,panel,[[.147,.113,.127],[.16,.114,.128]])
+  oval(head,0,.147,.137,.109,.011,.092,panel).rotation.x=.11
+  cyl(head,0,.281,0,.016,.011,panel)
+  for(const side of [-1,1])seam(head,[side*.094,.159,.068],[side*.057,.249,.07],.004,panel)
+ }
+ bake(head,hatId)
+ stitch36(head,0,rain?.211:winter?.157:.191,.147,rain?.12:winter?.121:.112,rain?.136:winter?.141:.136,hatId)
+
+ for(const side of [-1,1]){
+  const x=side*(winter?.136:.15),z=side*(rain?.061:winter?-.038:.058)
+  const boot=add(foot,new T.Group(),x,0,z);boot.rotation.y=side*.14
+  form(boot,sun?panel:sole,[[0,.073,.142,.046],[.014,.082,.155,.046],[.038,.081,.16,.047],[.047,.078,.158,.047]])
+  form(boot,shoe,[[.042,.078,.155,.047],[.068,.08,.153,.044],[.093,.076,.142,.032],[.115,.071,.109,.009],[.138,.071,.081,-.004]])
+  if(rain){
+   form(boot,shoe,[[.112,.072,.109,.009],[.177,.073,.084],[.28,.089,.096,-.004,-side*.008],[.363,.094,.105,-.006,-side*.012]])
+   form(boot,trim,[[.344,.095,.106,-.006,-side*.012],[.359,.096,.107,-.006,-side*.012]])
+   form(boot,coal,[[.359,.096,.107,-.006,-side*.012],[.377,.096,.108,-.006,-side*.012]])
+   form(boot,trim,[[.033,.083,.161,.047],[.041,.083,.161,.047]])
+  }else{
+   const ankle=winter?.228:.151
+   form(boot,winter?0x91502a:panel,[[.112,.072,.111,.009],[ankle,.079,.082,-.004]])
+   form(boot,winter?0xf2dabc:0x9bd5ed,[[ankle-.022,.08,.083,-.004],[ankle-.011,.083,.084,-.004],[ankle+.012,.078,.082,-.004]])
+   for(let i=0;i<(winter?5:3);i++){
+    const y=.102+i*.022,depth=.137-i*.026
+    box(boot,0,y,Math.max(.087,depth),.084,.008,.009,winter?0xe7b25d:0x375aa0)
+   }
+  }
+  const knee=[.523,.083,.095,z*.7+.02,x*.84]
+  if(sun){
+   form(leg,pearl,[[.146,.05,.057,z,x],[.21,.047,.054,z,x],[.356,.065,.069,z*.86,x*.93],[.46,.055,.065,z*.82+.012,x*.87],[.56,.07,.072,z*.64+.02,x*.81]])
+   form(leg,0xa88b5d,[[.502,.094,.107,z*.7+.02,x*.84],[.529,.095,.108,z*.7+.02,x*.84]])
+  }else{
+   const folds=[]
+   if(winter)for(let k=0;k<4;k++){
+    const t=k/4,y=.225+t*.284
+    folds.push([y,.078,.083,z*(1-t*.23),x*(1-t*.15)],[y+.033,.085,.09,z*(1-t*.23),x*(.99-t*.15)])
+   }
+   form(leg,pants,[...folds,[rain?.34:.51,.083,.092,z*(rain?.86:.77),x*(rain?.92:.85)],knee])
+  }
+  const thighs=winter?[[.584,.091,.103,z*.58+.01,x*.79],[.61,.09,.1,z*.52,x*.78],[.656,.099,.11,z*.42,x*.74],[.688,.094,.105,z*.35,x*.73]]:[]
+  form(leg,pants,[sun?[.521,.094,.107,z*.7+.02,x*.84]:knee,...thighs,[.75,.103,.114,z*.28,x*.69],[.836,.098,.113,0,side*.095],[.913,.081,.091,0,side*.084]])
+  if(!winter){
+   const pocket=add(leg,new T.Group(),side*.187,.68,z*.36+.067);pocket.rotation.y=side*.77
+   box(pocket,0,0,0,.102,.144,.029,rain?fabric:0xb29663)
+   box(pocket,0,.046,.015,.108,.042,.017,rain?panel:0xd8bb85)
+   box(pocket,0,.04,.025,.02,.01,.005,rain?trim:brass)
+  }
+ }
+ oval(leg,0,.853,0,.184,.102,.114,pants)
+ bake(leg,bottomId);bake(foot,bootId)
+
+ cyl(top,0,1.53,0,.071,.19,pearl,.066)
+ const w=winter?1.07:1
+ const torso=add(top,new T.Group(),0,0,0);torso.scale.set(w,1,w)
+ form(torso,fabric,[[.858,.208,.143],[.886,.214,.144],[.924,.206,.14],[.95,.212,.146],[1.057,.194,.131],[1.138,.193,.126],[1.245,.211,.141],[1.36,.237,.15],[1.4,.236,.14]])
+ form(torso,sun?fabric:panel,[[1.4,.236,.14],[1.444,.216,.121],[1.496,.109,.092]])
+ form(torso,panel,[[.844,.207,.145],[.862,.212,.147],[.878,.215,.146]])
+ if(winter){
+  form(torso,panel,[[1.438,.139,.119],[1.516,.12,.114],[1.539,.112,.111]])
+  const pocket=add(torso,new T.Group(),.104,1.28,.127);pocket.rotation.y=.314
+  box(pocket,0,0,0,.132,.151,.015,panel)
+  box(pocket,0,.053,.009,.12,.008,.006,trim)
+ }else{
+  oval(torso,0,1.455,-.115,.179,.129,.118,rain?panel:0x7cb7d8)
+  oval(torso,0,1.486,-.106,.16,.108,.109,fabric)
+  form(torso,fabric,[[1.433,.143,.117],[1.498,.13,.123],[1.545,.114,.11]])
+  for(const side of [-1,1]){
+   seam(torso,[side*.039,1.488,.125],[side*.046,1.324,.15],.004,panel)
+   cyl(torso,.046*side,1.316,.15,.006,.025,trim)
+  }
+ }
+ if(!sun){
+  const zip=[[1.209,.144],[1.36,.156],[1.417,.144],[1.462,.125],[1.532,.114]]
+  if(rain)zip.unshift([.853,.15],[.954,.153],[1.09,.138])
+  for(let i=1;i<zip.length;i++)seam(torso,[0,...zip[i-1]],[0,...zip[i]],.0065,rain?trim:panel)
+  box(torso,0,1.481,.134,.018,.045,.013,trim)
+ }
+ for(const side of [-1,1]){
+  if(!sun)seam(torso,[side*.109,.955,.127],[side*.154,1.096,.092],.008,panel)
+  const bend=.088+(side===1?.022:0),arm=add(top,new T.Group(),.216*w*side,1.36,0)
+  arm.rotation.z=side*(winter?.18:.153)
+  const r=winter?.093:.082
+  oval(arm,0,0,0,r,r*.99,r*1.06,sun?fabric:panel)
+  form(arm,fabric,[[-.535,.056,.056,bend],[-.489,.067,.069,bend*.82],[-.395,.072,.078,bend*.46],[-.309,.075,.079,.013],[-.285,.069,.074,.009],[-.231,r*.92,r*.96],[-.095,r,r*1.06]])
+  form(arm,sun?fabric:panel,[[-.095,r,r*1.06],[0,r,r*1.06],[.03,r*.9,r]])
+  cyl(arm,0,-.528,bend,.057,.052,panel)
+  if(sun){
+   for(const y of [-.125,-.179])cyl(arm,0,y,0,r+.002,.029,panel)
+  }else if(rain)cyl(arm,0,-.509,bend,.059,.012,trim)
+  oval(arm,0,-.605,bend+.009,.037,.089,.048,pearl)
+  oval(arm,-side*.028,-.59,bend+.041,.019,.046,.02,pearl).rotation.x=-.38
+ }
+ bake(top,n)
+ const chest=add(top,new T.Group(),0,0,0);chest.scale.set(w,1,w)
+ if(sun)stitch36(chest,0,1.252,.31,.214,.152,n)
+ else stitch36(chest,winter?-.113:.122,1.326,.133,.234,.154,n)
+ stitch36(chest,0,1.235,.302,.215,.147,n,true)
+}
+
 function dress(j){
- const rain=j===0,winter=j===1,tee=j===2,n=108+j
+ const rain=j===0,winter=j===1,tee=j===2,n=(newLooks41?131:108)+j
  const cloth=[0xe55418,0x63713a,0x142a44][j],shadow=[0xa7300a,0x3c4823,0x101d32][j],pant=[0x263136,0x292e2b,0xb59b72][j]
  const stand=add(island,new T.Group(),(j-1)*1.13,0,winter?-.09:.08)
  const h=winter?.39:.27
@@ -3485,10 +3716,11 @@ function dress(j){
  disk(stand,.074,.537,.013,glint)
  disk(stand,h-.025,.544,.052,brass)
  disk(stand,h,.536,.02,0x534133)
- const plaque=label(stand,0,h*.52,.54,.82,.151,['雨の日   /   SHELL','防寒   /   12℃未満','暑さ対策   /   25℃以上'][j],'#102325','#ffe8b0')
+ const plaque=label(stand,0,h*.52,.54,.82,.151,newLooks41?['雨の日  /  RAIN','寒い日  /  WINTER','暑い日  /  SUMMER'][j]:['雨の日   /   SHELL','防寒   /   12℃未満','暑さ対策   /   25℃以上'][j],'#102325','#ffe8b0')
  plaque.userData.n=n;plaque.userData.allSides=true;hits.push(plaque)
  const body=add(stand,new T.Group(),0,h+.012,0)
  body.rotation.y=(1-j)*.21;body.scale.setScalar(1.075)
+ if(newLooks41)return season41(body,j,n)
  for(const s of [-1,1]){
   const x=s*(winter?.135:.158),z=s*(j===0?.078:j===1?-.038:.065)
   const boot=add(body,new T.Group(),x,0,z);boot.rotation.y=s*.14
@@ -3502,7 +3734,7 @@ function dress(j){
  oval(body,0,.865,0,.182,.107,.113,pant)
  cyl(body,0,1.53,0,.071,.19,pearl,.066)
  const head=add(body,new T.Group(),0,1.56,.008);head.rotation.y=(j-1)*.34
- form(head,pearl,[[0,.035,.042,.054],[.021,.062,.074,.035],[.083,.092,.101,.014],[.142,.102,.116],[.198,.096,.11,-.004],[.236,.064,.078,-.007],[.249,.024,.032,-.01],[.25,.004,.01,-.01]])
+ mannequinHead41(head)
  if(tee)cap33(head,0,.163,0)
  if(winter||rain){
   oval(body,0,1.453,-.117,.185,.132,.113,shadow)
@@ -3678,7 +3910,10 @@ function go(i){
  if(!i)i=1
  loadRoom29(i===3||i===8?1:roomOf(i)||active29||1)
  for(const b of buttons){
-  if(b.dataset.room){
+  if(b.id==='swap41'){
+   b.hidden=active29!==5;b.textContent=newLooks41?'定番展示':'新作展示'
+   b.setAttribute('aria-label',b.textContent+'に切り替え')
+  }else if(b.dataset.room){
    const selected=+b.dataset.room===active29
    b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected))
   }else{
@@ -3849,7 +4084,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=40'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=41'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
