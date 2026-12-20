@@ -85,7 +85,7 @@ body{font-family:system-ui,sans-serif}button{touch-action:manipulation}nav{z-ind
 @media(max-width:1260px){body #focus{top:75px}}
 @media(max-width:780px){body #focus{width:96vw;flex-wrap:wrap;border-radius:17px;justify-content:center}body #focus button{font-size:11px;padding:7px 8px}}
 @media(max-height:540px){body #focus{top:51px}}
-</style><div id=focus><div id=rooms29><button data-room="1" onclick="viewShop(1)">ルアー室</button><button data-room="6" onclick="viewShop(6)">ロッド・リール室</button><button data-room="5" onclick="viewShop(5)">ウェア室</button></div><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button></div>
+</style><div id=focus><div id=rooms29 aria-label="海を正面にした配置・部屋へ直接移動"><button data-room="6" onclick="jump30(6)">ロッド・リール室</button><button data-room="1" onclick="jump30(1)">ルアー室</button><button data-room="5" onclick="jump30(5)">ウェア室</button></div><button data-rack="1" onclick="openRack27(+this.dataset.rack)">海ルアー</button><button data-rack="4" onclick="openRack27(+this.dataset.rack)">淡水ルアー</button><button data-rack="6" onclick="openRack27(+this.dataset.rack)">ロッド</button><button data-rack="7" onclick="openRack27(+this.dataset.rack)">リール</button><button data-rack="2" onclick="openRack27(+this.dataset.rack)">特選</button><button data-rack="5" onclick="openRack27(+this.dataset.rack)">ウェア</button><button data-rack="8" onclick="openRack27(+this.dataset.rack)">雑誌</button><button data-rack="3" onclick="openRack27(+this.dataset.rack)">出入口</button></div>
 <style>#focus{position:fixed;top:91px;left:50%;transform:translateX(-50%);display:flex;gap:5px;white-space:nowrap}#focus button{padding:9px 13px;font-size:12px;background:#112729cd}@media(max-height:560px){#focus{top:68px}}#app .grid [hidden]{display:none}</style>
 <style>
 #exhibits{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}header,#focus,#pad,#tip{z-index:2}
@@ -245,14 +245,14 @@ body #focus button[data-rack]{font-size:14px;padding:9px 10px;font-weight:650}
 @media(max-width:650px){body #focus{top:66px;width:96vw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px}body #focus button[data-rack]{font-size:14px;min-height:39px;padding:7px 1px}}
 @media(max-height:520px){body #focus{top:52px}body #focus button[data-rack]{font-size:13px;padding:6px 4px}}
 body #focus{display:flex;flex-wrap:wrap;width:min(96vw,430px);justify-content:center;border-radius:16px;gap:2px;background:#071b1dfa}
-#rooms29{display:grid;grid-template-columns:1fr 1.45fr 1fr;width:100%;gap:3px}
+#rooms29{display:grid;grid-template-columns:1.55fr 1fr 1fr;width:100%;gap:3px}
 body #rooms29 button{font-size:14px;padding:10px 0;border-radius:12px;background:#224041;color:#fff}
 body #rooms29 button.on{background:#ecc889;color:#172725}
 body #focus button[data-rack]{font-size:13px;padding:7px 5px;min-height:34px;flex:1}
 body #focus button[data-rack].on{background:#294746;color:#ffe3ab}
 body #focus button[hidden]{display:none}
 @media(max-width:360px){body #focus button[data-rack]{padding:6px 2px;font-size:12px}}
-@media(max-height:520px){body #focus{width:96vw;flex-wrap:nowrap}body #rooms29{width:44%}body #rooms29 button,body #focus button[data-rack]{font-size:12px;padding:6px 2px}}
+@media(max-height:520px){body #focus{width:96vw;flex-wrap:nowrap}body #rooms29{width:44%}body #rooms29 button,body #focus button[data-rack]{font-size:12px;padding:6px 2px}body #rooms29{width:51%}}
 </style><script>
 const data=[
 ['100F','100 mm','12 g','kagelou100f','小さなイワシなどを水面近くで追う場面に。展示中の4本のうち最も軽いモデル。'],
@@ -338,7 +338,7 @@ $('#zoomView').addEventListener('close',()=>$('#zoomView img')?.removeAttribute(
 function pop(h){info.innerHTML=h;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 $('#close').onclick=()=>dialog.close()
 function head(k,t,right=''){return '<div class=bar><div><small>ふるさと住民釣具店 / '+k+'</small><h2>'+t+'</h2></div>'+right+'</div>'}
-let clearRoom29
+let clearRoom29,jump30
 function enter(i){
  if(i===0&&shopFailed18)i=1
  const serial=++route18
@@ -2195,7 +2195,7 @@ for(let s of [-1,1]){box(S,s*5.1,2,0,.2,4,12,dark);for(let i=-20;i<=20;i++)box(S
 box(S,0,2,5.9,11,4,.2,dark);
 const homePoint=moveToSpot(fieldDefault,spots.find(s=>s.label==='茅ヶ崎漁港'))
 let coast=liveAt(homePoint,0),lastUpdate=-1e6,lastOcean=-1e6,slide=0
-const skyUniform={tm:{value:0},daylight:{value:0},dusk:{value:0},cloud:{value:.55},rain:{value:0},snow:{value:0},sunX:{value:.5},sunY:{value:.3},foggy:{value:0}}
+const skyUniform={roomX:{value:0},tm:{value:0},daylight:{value:0},dusk:{value:0},cloud:{value:.55},rain:{value:0},snow:{value:0},sunX:{value:.5},sunY:{value:.3},foggy:{value:0}}
 function localConditions(now){
  const f=liveAt(homePoint,0,now);coast=f
  let u=skyUniform,min=toMin(f.stamp),[rise,set]=forecast.get(weatherKey(f,0))?.sun||solarTime(f,0,now),elev=Math.min(min-rise,set-min)
@@ -2215,7 +2215,7 @@ function localConditions(now){
  requestWeather(homePoint,0)
 }
 const noiseGL=`
-uniform float tm,daylight,dusk,cloud,rain,snow,sunX,sunY,foggy;
+uniform float roomX,tm,daylight,dusk,cloud,rain,snow,sunX,sunY,foggy;
 float hash21(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
 float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1)),f.x),f.y);}
 float haze(vec2 p){return .55*noise2(p)+.27*noise2(p*2.1)+.13*noise2(p*4.42)+.05*noise2(p*9.1);}
@@ -2259,7 +2259,7 @@ void main(){
 varying vec3 pos;
 void main(){
  vec3 ray=normalize(pos-cameraPosition);float x=atan(ray.x,-ray.z);
- vec2 q=pos.xz;float d=length(cameraPosition-pos);float depth=smoothstep(3.,49.,d);
+ vec2 q=pos.xz+vec2(roomX,0.);float d=length(cameraPosition-pos);float depth=smoothstep(3.,49.,d);
  float n=haze(q*vec2(.8,3.)+vec2(.26,-1.2)*tm);
  float n2=noise2(q*vec2(2.3,11.)+vec2(-.66,-2.8)*tm);
  float k=n*.66+n2*.34+(pos.y+.54)*.84;
@@ -2274,7 +2274,7 @@ void main(){
  col+=vec3(.49,.75,.92)*smoothstep(.71,.85,k)*(.24+.76*daylight);
  col=mix(col,mix(vec3(.018,.081,.12),vec3(.13,.4,.52),daylight),smoothstep(34.,54.,d));gl_FragColor=vec4(mix(col,horizon(),foggy*depth*.72),1.);
 }`})
-const ocean=mesh(S,new T.PlaneGeometry(86,50,compact?60:232,compact?64:242),surf,0,-.54,-32);ocean.rotation.x=-Math.PI/2
+const ocean=mesh(S,new T.PlaneGeometry(86,56,compact?60:232,compact?64:242),surf,0,-.54,-32);ocean.rotation.x=-Math.PI/2
 let precip=new T.BufferGeometry(),drops=new Float32Array(660*6)
 precip.setAttribute('position',new T.BufferAttribute(drops,3))
 let shower=new T.LineSegments(precip,new T.LineBasicMaterial({color:0xddecff,transparent:true,opacity:.48}));shower.frustumCulled=false;S.add(shower)
@@ -2290,27 +2290,41 @@ function weatherFrame(t){
  precip.attributes.position.needsUpdate=true
 }
 // Ocean-facing double sliding doors and the landing
+const main30=add(S,new T.Group(),0,0,0),pier30=add(S,new T.Group(),0,0,0)
+// A single breakwater, port beacon and mooring piles remain fixed across all windows.
+box(pier30,-15,-.41,-24,19,.89,1.6,0x465358)
+box(pier30,-15,.065,-24,19.1,.1,1.67,0x89918b)
+for(let j=0;j<6;j++)cyl(pier30,-6.5-j*3,.25,-23.7,.12,.34,dark)
+cyl(pier30,-6.45,.42,-24,.76,.64,0x686d69)
+cyl(pier30,-6.45,1.86,-24,.52,2.4,0xa53527,.35)
+cyl(pier30,-6.45,3.1,-24,.62,.15,0x442d26)
+cyl(pier30,-6.45,3.39,-24,.28,.48,light(0xff6a4c))
+cyl(pier30,-6.45,3.72,-24,.43,.21,0xb8402d,.12)
+for(const x of [6.4,9.4,12.4]){
+ cyl(pier30,x,-.16,-11.5,.17,1.88,wood)
+ cyl(pier30,x,.81,-11.5,.18,.14,0xe3c799)
+}
 const doorLeaves=[],doorGlass=new T.MeshBasicMaterial({color:0xc1e6ec,transparent:true,opacity:.083,depthWrite:false})
 for(let side of [-1,1]){
  box(S,side*3.13,1.83,-5.34,3.68,3.48,.036,doorGlass)
  box(S,side*3.13,.21,-5.31,3.7,.42,.16,wood)
  for(let x of [1.28,2.67,4.09])box(S,side*x,1.92,-5.29,.086,3.88,.16,dark)
  box(S,side*3.12,1.07,-5.25,3.65,.048,.076,0xcaac76)
- let leaf=add(S,new T.Group(),side*.61,0,-5.12);doorLeaves.push(leaf)
+ let leaf=add(main30,new T.Group(),side*.61,0,-5.12);doorLeaves.push(leaf)
  box(leaf,0,1.41,0,1.2,2.79,.026,doorGlass)
  for(let x of [-.595,.595])box(leaf,x,1.41,0,.043,2.82,.067,dark)
  for(let y of [.10,2.77])box(leaf,0,y,0,1.21,.107,.063,dark)
  box(leaf,0,1.08,.028,1.2,.026,.02,light(0xd5ba86))
  label(leaf,0,1.31,.052,.53,.104,side<0?'◀   AUTO':'AUTO   ▶','#142424','#ffedc0')
- for(let z of [-5.88,-7.45]){cyl(S,side*1.36,.41,z,.049,.91,dark);cyl(S,side*1.36,.9,z,.067,.074,light(0xffcb85))}
- box(S,side*1.36,.77,-6.65,.053,.068,1.74,wood)
+ for(let z of [-5.88,-7.45]){cyl(pier30,side*1.36,.41,z,.049,.91,dark);cyl(pier30,side*1.36,.9,z,.067,.074,light(0xffcb85))}
+ box(pier30,side*1.36,.77,-6.65,.053,.068,1.74,wood)
 }
-for(let j=0;j<14;j++)box(S,0,-.04,-5.14-.179*j,2.91,.077,.173,j%2?0x60412d:0x6f4a36)
+for(let j=0;j<14;j++)box(pier30,0,-.04,-5.14-.179*j,2.91,.077,.173,j%2?0x60412d:0x6f4a36)
 box(S,0,3.78,-5.31,10,.55,.24,wood)
-box(S,0,3.19,-5.22,2.67,.74,.32,dark)
-label(S,0,3.19,-5.04,2.61,.38,'出入口     /     釣り場へ    ↑','#10221f','#ffe3a4')
-box(S,0,2.83,-5,2.57,.023,.1,light(0xffe5ae))
-box(S,0,.021,-5.13,2.55,.03,.3,0xa79367)
+box(main30,0,3.19,-5.22,2.67,.74,.32,dark)
+label(main30,0,3.19,-5.04,2.61,.38,'出入口     /     釣り場へ    ↑','#10221f','#ffe3a4')
+box(main30,0,2.83,-5,2.57,.023,.1,light(0xffe5ae))
+box(main30,0,.021,-5.13,2.55,.03,.3,0xa79367)
 for(let x of [-4,-2,2,4])box(S,x,3.84,0,.036,.045,11,light(0xffdfaa))
 for(let z of [-3,0,3])for(let x of [-3,0,3]){cyl(S,x,3.75,z,.018,.65,dark);cyl(S,x,3.39,z,.32,.24,dark,.09);cyl(S,x,3.26,z,.29,.03,light(0xffe3a0))}
 box(S,0,.009,1.2,2.38,.01,5.2,dark);for(let x of [-1.12,1.12])box(S,x,.018,1.2,.018,.01,5.1,gold)
@@ -2342,6 +2356,10 @@ if(hide){if(el.style.display!=='none')el.style.display='none';continue}
 el.style.display='grid'
 if(!hide){if(!el.firstChild){let n=+el.dataset.item;el.innerHTML=n<100?packet(n,compact):cabinet(n)}el.style.transform='matrix3d('+e.join(',')+')';el.style.zIndex=String(Math.round(10000/(z+end)))}
 }}
+// World X grows to the right when facing the sea. Each room uses local coordinates.
+const plan30=[6,1,5],span30=10.2,passage30=3.12
+const world30=id=>(plan30.indexOf(id)-1)*span30
+let step30=0,walk30=0,approach30=null
 const racks=[],departments={1:[1,4],6:[6,7,2],5:[5]},names29={1:'ルアー室',6:'ロッド・リール室',5:'ウェア室'}
 const roomOf=k=>[1,6,5].find(id=>departments[id].includes(k))
 let active29=0,display29=null,pending29=[]
@@ -2369,16 +2387,29 @@ function loadRoom29(id){
  const tone={1:0x123f48,6:0x402c21,5:0x283e31}[id]
  box(display29,0,2,5.79,9.92,4,.02,tone)
  label(display29,0,3.53,5.74,3.9,.39,'NAGI   /   '+names29[id]).rotation.y=Math.PI
- const links=[1,6,5].filter(k=>k!==id)
+ const offset=world30(id)
+ main30.visible=id===1
+ pier30.position.x=-offset
+ ocean.position.x=-offset;skyUniform.roomX.value=offset
+ if(id!==1){
+  box(display29,0,1.83,-5.34,2.56,3.48,.036,doorGlass.clone())
+  box(display29,0,.21,-5.31,2.58,.42,.16,wood)
+  box(display29,0,1.07,-5.25,2.58,.048,.076,0xcaac76)
+  box(display29,0,1.92,-5.29,.075,3.88,.16,dark)
+ }
+ const links=plan30.filter(k=>Math.abs(plan30.indexOf(k)-plan30.indexOf(id))===1)
  links.forEach((to,j)=>{
-  const door=add(display29,new T.Group(),j?-3.28:3.28,0,5.69);door.rotation.y=Math.PI
+  const side=Math.sign(world30(to)-offset)
+  const door=add(display29,new T.Group(),side*4.86,0,passage30);door.rotation.y=-side*Math.PI/2
+  box(door,0,.026,.38,1.85,.03,.74,0xab8550)
+  label(door,0,3.17,.08,2.04,.29,to===1?'中央　/　桟橋へ':to===6?'01    RODS & REELS':'03    WEAR & BAGS')
   box(door,0,1.46,0,1.98,2.92,.12,wood)
   box(door,0,1.4,.08,1.75,2.8,.07,dark)
   for(const side of [-1,1])box(door,side*.88,1.42,.14,.025,2.84,.035,gold)
-  box(door,.65,1.13,.21,.055,.52,.1,gold)
+  box(door,side*.65,1.13,.21,.055,.52,.1,gold)
   label(door,0,1.85,.15,1.7,.34,names29[to])
-  label(door,0,1.49,.15,1.22,.24,'入室する  ›','#122228','#ffdb90')
-  const portal=box(door,0,1.48,.28,2,2.96,.01,new T.MeshBasicMaterial({visible:false}))
+  label(door,0,1.49,.15,1.22,.24,'タップで移動','#122228','#ffdb90')
+  const portal=box(door,0,1.48,.18,2,2.96,.01,new T.MeshBasicMaterial({visible:false}))
   portal.userData.to29=to;hits.push(portal)
  })
 
@@ -2413,6 +2444,8 @@ function packed(p,start,cols,rows){
  }}
 }
 if(id===1){
+ label(display29,0,1.9,5.72,5.6,.46,'‹  ウェア室　　　|　　　ロッド・リール室  ›').rotation.y=Math.PI
+ label(display29,0,1.35,5.72,3.1,.27,'振り返ると桟橋への出入口').rotation.y=Math.PI
 packed(frameRack(1,-4.48,0,Math.PI/2,'01    /    SALTWATER     •     海水  60'),0,12,5)
 packed(frameRack(4,4.48,0,-Math.PI/2,'03    /    FRESHWATER     •     淡水  40'),60,10,4)
 }else if(id===6){
@@ -2584,7 +2617,7 @@ function glassCase(p,ids,left,right,cols){
  if(cols>1)box(p,mid,1.48,.824,.013,2.34,.016,light(0xd3e3dc))
  for(let s of (cols===1?[1]:[-1,1])){let lock=cols===1?right-.15:mid;box(p,lock+s*.04,1.47,.856,.018,.25,.03,brass);for(let y of [1.36,1.58])box(p,lock+s*.04,y,.841,.017,.017,.055,ebony)}
 }
-let rodsWall=fixture(6,-4.48,0,Math.PI/2,'RODS     /     ロッド 12本      ·      PREMIUM  4')
+let rodsWall=fixture(6,-4.48,2.78,Math.PI/2,'RODS     /     ロッド 12本      ·      PREMIUM  4')
 rodBank(rodsWall,[115,122,116,118,100,101,117,102],-1.51,.13,false)
 rodBank(rodsWall,[120,103,119,121],.13,1.51,true)
 const reelWall=fixture(7,4.48,0,-Math.PI/2,'REELS     /     リール 12台')
@@ -2608,7 +2641,7 @@ box(featured,.714,.515,.399,1.39,.398,.42,wood)
 box(featured,.714,.709,.416,1.415,.022,.464,brass)
 glassCase(insetCase,[123,128,130],-.767,.767,1)
 }else{
-let p=frameRack(5,0,5.61,Math.PI,'04    /    WEAR    &    BAGS')
+let p=frameRack(5,4.48,2.78,-Math.PI/2,'04    /    WEAR    &    BAGS')
 for(let j=0;j<3;j++)exhibit(p,108+j,(j-1)*.95,1.988,.89,1.08)
 for(let j=0;j<4;j++)exhibit(p,111+j,(j-1.5)*.71,.86,.66,1.02)
 box(p,0,1.414,.35,2.89,.055,.38,wood)
@@ -2622,7 +2655,7 @@ for(const k of departments[id]){
 }
 
 }
-const magazineStand=add(S,new T.Group(),-2.22,0,-4.54)
+const magazineStand=add(main30,new T.Group(),-2.22,0,-4.54)
 magazineStand.rotation.y=.225;racks[8]=magazineStand
 const rackInk=0x101d20
 box(magazineStand,0,.49,.04,.54,.98,.36,wood)
@@ -2660,13 +2693,18 @@ const pad=$('#pad'),buttons=[...document.querySelectorAll('#focus button')],scre
 let cameraMode=0
 function go(i){
  if(page!==0&&shopReady)return
- if(!i)i=active29||1
- loadRoom29(roomOf(i)||active29||1)
+ walk30=0;step30=0;approach30=null
+ if(!i)i=1
+ loadRoom29(i===3||i===8?1:roomOf(i)||active29||1)
  for(const b of buttons){
   if(b.dataset.room){
    const selected=+b.dataset.room===active29
    b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected))
-  }else b.hidden=!!roomOf(+b.dataset.rack)&&roomOf(+b.dataset.rack)!==active29
+  }else{
+   const k=+b.dataset.rack
+   b.hidden=(k===8&&active29!==1)||!!roomOf(k)&&roomOf(k)!==active29
+   if(k===3)b.textContent=active29===1?'出入口':'中央の出入口'
+  }
  }
  cameraMode=i;lastDoor=null;document.body.classList.toggle("inspect",[2,6,7].includes(i))
  let asp=C.aspect,small=asp<1
@@ -2684,10 +2722,44 @@ function go(i){
  }
  dirty=true
 }
-viewShop=go;
+viewShop=go
+function land30(id,direction,z,heading,tilt){
+ go(id)
+ cameraMode=-1
+ buttons.forEach(b=>{if(b.dataset.rack)b.classList.remove('on')})
+ C.position.set(-direction*4.06,1.56,z)
+ yaw=heading;pitch=tilt
+ step30=direction;walk30=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?0:.65
+ dirty=true
+}
+function cross30(id,walking){
+ const delta=plan30.indexOf(id)-plan30.indexOf(active29)
+ if(Math.abs(delta)!==1)return
+ land30(id,delta,walking?C.position.z:passage30,walking?yaw:-delta*Math.PI/2,walking?pitch:0)
+}
+jump30=id=>{
+ if(page!==0||!active29)return
+ if(id===active29){go(id);return}
+ const dir=Math.sign(world30(id)-world30(active29))
+ land30(id,dir,passage30,-dir*Math.PI/2,0)
+ if(id===1)yaw=-dir*.70
+}
+function walkDoor30(x,z){
+ if(Math.abs(z-passage30)>.75||Math.abs(x)<4.38||Math.abs(x)<=Math.abs(C.position.x))return false
+ const next=plan30[plan30.indexOf(active29)+Math.sign(x)]
+ if(!next)return false
+ cross30(next,true);return true
+}
 screen3.onpointerdown=e=>{screen3.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}
-screen3.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.005;pitch=Math.max(-1,Math.min(1,drag[3]+(e.clientY-drag[1])*.005));dirty=true}
-screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m?.object.userData.to29){drag=null;go(m.object.userData.to29);return}if(m){let {n,section27}=m.object.userData;if(section27)list27(section27);else list27(category27(n),n)}}drag=null}
+screen3.onpointermove=e=>{if(!drag)return;approach30=null;walk30=0;yaw=drag[2]+(e.clientX-drag[0])*.005;pitch=Math.max(-1,Math.min(1,drag[3]+(e.clientY-drag[1])*.005));dirty=true}
+screen3.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<7){let ray=new T.Raycaster();ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},C);let m=ray.intersectObjects(hits).find(hit=>hit.object.parent.worldToLocal(C.position.clone()).z>.4);let magHit=active29===1&&ray.intersectObject(magazineHit)[0];if(magHit&&(!m||m.distance>magHit.distance)){drag=null;issue16();return}if(!m&&doorTap(ray)){drag=null;return}if(m?.object.userData.to29){drag=null
+ const to=m.object.userData.to29,dir=Math.sign(world30(to)-world30(active29))
+ if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+  const turn=-dir*Math.PI/2-yaw
+  approach30={to,dir,t:0,start:C.position.clone(),angle:yaw,turn:Math.atan2(Math.sin(turn),Math.cos(turn)),tilt:pitch}
+  walk30=0
+ }else cross30(to,false)
+ return}if(m){let {n,section27}=m.object.userData;if(section27)list27(section27);else list27(category27(n),n)}}drag=null}
 screen3.onpointercancel=()=>drag=null
 pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
 pad.onpointermove=e=>{if(!pad.hasPointerCapture(e.pointerId))return;let r=pad.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.max(r.width*.28,Math.hypot(x,y));dx=x/d;dz=y/d;$('i').style.transform='translate('+dx*25+'px,'+dz*25+'px)'}
@@ -2695,6 +2767,7 @@ pad.onlostpointercapture=()=>{dx=dz=0;$('i').style.transform=''}
 onkeydown=e=>keys[e.code]=1;onkeyup=e=>keys[e.code]=0;onblur=()=>keys={}
 const threshold=new T.Plane(new T.Vector3(0,0,1),5.12)
 function doorTap(ray){
+ if(active29!==1)return false
  let pt=ray.ray.intersectPlane(threshold,new T.Vector3())
  if(!pt||Math.abs(pt.x)>1.26||pt.y<0||pt.y>3.52)return false
  if(C.position.z< -5.25)go(0)
@@ -2703,8 +2776,9 @@ function doorTap(ray){
  return true
 }
 function ok(x,z){
- if(Math.abs(x+2.22)<.52&&Math.abs(z+4.50)<.46)return false
- if(z>4.22||z< -7.16||Math.abs(x)>4.61)return false
+ if(active29===1&&Math.abs(x+2.22)<.52&&Math.abs(z+4.50)<.46)return false
+ if(active29!==1&&z< -4.87)return false
+ if(z>4.22||z< -7.16||Math.abs(x)>4.40)return false
  if(z< -4.87&&(Math.abs(x)>1.04||slide<.86&&C.position.z>=-4.87))return false
  for(let i of departments[active29]){
  let rack=racks[i],a=rack.rotation.y,u=x-rack.position.x,v=z-rack.position.z
@@ -2718,11 +2792,11 @@ function ok(x,z){
 }
 let lastDoor='none'
 function entrance(dt){
- let near=C.position.z< -2.74&&Math.abs(C.position.x)<1.85
+ let near=active29===1&&C.position.z< -2.74&&Math.abs(C.position.x)<1.85
  let aim=near?1:0,prev=slide
  slide=bound(slide+Math.sign(aim-slide)*dt*1.42)
  if(slide!==prev){doorLeaves.forEach((o,j)=>o.position.x=(j?1:-1)*(.61+slide*1.22));dirty=true}
- let state=cameraMode===8?'mag':C.position.z< -5.2?'out':near?'near':cameraMode===0?'hall':'none'
+ let state=cameraMode===8?'mag':C.position.z< -5.2?'out':near?'near':'none'
  if(lastDoor!==state){
  lastDoor=state;$('#portActions').hidden=state==='none'
  $('#portActions').innerHTML=state==='mag'?btn('表紙を拡大','issue16()'):state==='hall'?btn('出入口へ　↑','viewShop(3)'):btn('釣り場を選ぶ　›','plan()','depart')+btn('店内へ','viewShop(0)')
@@ -2731,8 +2805,21 @@ function entrance(dt){
 
 go(0)
 function draw(t){if(shopFailed18)return;let dt=Math.min(.05,(t-last)/1000);last=t;let a=dx+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=dz+(keys.KeyS||keys.ArrowDown||0)-(keys.KeyW||keys.ArrowUp||0)
-if(!page&&(a||b)&&!dialog.open){let p=C.position,x=p.x+(a*Math.cos(yaw)+b*Math.sin(yaw))*dt*2.3,z=p.z+(b*Math.cos(yaw)-a*Math.sin(yaw))*dt*2.3;if(ok(x,p.z))p.x=x;if(ok(p.x,z))p.z=z;if(cameraMode===8)cameraMode=0;dirty=true;buttons.forEach(b=>b.classList.remove('on'))}
+if(!page&&(a||b)&&!dialog.open){let p=C.position,x=p.x+(a*Math.cos(yaw)+b*Math.sin(yaw))*dt*2.3,z=p.z+(b*Math.cos(yaw)-a*Math.sin(yaw))*dt*2.3;approach30=null;walk30=0;if(!walkDoor30(x,z)){if(ok(x,p.z))p.x=x;if(ok(p.x,z))p.z=z}
+ cameraMode=-1;dirty=true;buttons.forEach(b=>{if(b.dataset.rack)b.classList.remove('on')})}
 if(!page&&!document.hidden&&!dialog.open){
+ if(approach30){
+  const a=approach30
+  a.t=Math.min(1,a.t+dt/.38)
+  const f=a.t*a.t*(3-2*a.t)
+  C.position.set(a.start.x+(4.34*a.dir-a.start.x)*f,a.start.y+(1.56-a.start.y)*f,a.start.z+(passage30-a.start.z)*f)
+  yaw=a.angle+a.turn*f;pitch=a.tilt*(1-f);dirty=true
+  if(a.t===1)cross30(a.to,false)
+ }
+ if(walk30>0){
+  const shift=Math.min(walk30,dt*2.4)
+  C.position.x+=step30*shift;walk30-=shift;dirty=true
+ }
  entrance(dt)
  if(t>1&&t-lastUpdate>1500){lastUpdate=t;localConditions(Date.now())}
  let visible=C.position.z< -4.8||Math.cos(yaw)>-.46
@@ -2741,7 +2828,7 @@ if(!page&&!document.hidden&&!dialog.open){
  }
 }
 requestAnimationFrame(draw)}
-onresize=()=>{resize();if(!page)go(cameraMode);dirty=true};draw(0);shopReady=true
+onresize=()=>{resize();dirty=true};draw(0);shopReady=true
 }
 let resize26
 window.addEventListener('resize',()=>{clearTimeout(resize26);resize26=setTimeout(()=>{if(page===2)surface();else if(page===3)sizeBays()},compact?150:30)})
@@ -2751,7 +2838,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='2'){floor=1;enter(1)}
  if(ev.key==='3')enter(2)
 })
-if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=29'
+if(compact){tabs[0].textContent='3D店内';document.body.classList.toggle('lite18',true)};const commonURL='https://kankeijinko.jp/wp-content/plugins/kja-nagi-coins/index.html?v=30'
 let child22=null
 function transfer22(){
  child22=window.open(commonURL+'#import','_blank')
